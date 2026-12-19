@@ -469,35 +469,55 @@
   var LAND = {
     day: {
       orb: "#ffe27a", orbCore: "#fff3b8", orbRim: "#fbf1c8", halo: null, orbShade: null, spot: null, bird: "#5b7584",
-      far: "#b7d4e4", farLight: "#c9e1ee", farShadow: "#a8c8da", snow: "#f6fbfe", snowShadow: "#d9e8f1", haze: "#cfe5ef",
-      hill: "#9fcdb8", hillLight: "#b6dbc8", hillShadow: "#89bfa8",
-      forest: "#6aad86", forestLight: "#80bd97", forestDark: "#58997a",
-      pine: ["#256f48", "#2f8a57", "#4aa56f"], leaf: ["#2f8550", "#43a061", "#6cc082"], trunk: ["#5e4430", "#7a5a3e"],
+      far: ["#8fb2cc", "#a2c1d8", "#bcd6e6", "#d6e8f2"], snow: ["#c4d7e6", "#dde9f3", "#ffffff"], haze: "#cfe5ef",
+      mid: ["#6aa294", "#77ad9f", "#8fc2b4", "#a9d3c6"], midSpeck: "#5f9a86",
+      hill: ["#5fa070", "#6db37a", "#86c889", "#9fd59d"],
+      clump: ["#245c3e", "#2f6f4c", "#3f8a5e", "#55a26d", "#7cc08a"],
+      wood: ["#4f8f74", "#5c9e80", "#6aad8a"],
+      pine: ["#14432c", "#1d5c39", "#287649", "#3d935d", "#6ab877"],
+      leaf: ["#1d5537", "#286d45", "#3a8a53", "#5bad66", "#94cf7c"],
+      trunk: ["#3e2b1f", "#5b412e", "#7d5c40", "#9c7a58"],
       water: "#62b8e6", waterDeep: "#4aa2d6", waterLight: "#9ad4f1", shine: "#ffffff", ripple: "#d2eefb", reflect: 0.45,
-      sand: "#e2d49c", sandDark: "#cbbb80", reed: ["#4f8f45", "#6fae55"], cattail: "#8a5a3c", lily: "#3f9a50",
-      grass: ["#a3d97c", "#93cf6d", "#80c35e"], wheat: ["#f0d77e", "#e5c866", "#d3b052"], lavender: ["#b9a3e6", "#93c46a", "#a48dd9"],
-      hedge: ["#2f7f4a", "#3f9a5b", "#57b06f"],
-      path: "#e8d49d", pathEdge: "#d2bb7f", pebble: "#c8b07a",
-      wall: "#f6ecd8", wallShade: "#e0d0b3", roofA: ["#a8493a", "#c75b48", "#dc7560"], roofB: ["#4b6b8e", "#5d7fa3", "#7697bb"],
-      window: "#5aa7d6", frame: "#fbf6ea", glow: null, door: "#8a5a3c", smoke: "#eef3f5",
-      mill: "#efe4cf", millShade: "#d6c6a8", blade: "#7a5a3e", sail: "#fbf6ea",
-      fence: ["#94693f", "#b8895a"], flower: ["#ffffff", "#ffb3c7", "#ffe066", "#c7a8ff"], rock: ["#8e9895", "#aab3b0", "#c4ccc9"]
+      sand: ["#cbbb80", "#e2d49c", "#efe3b6"], reed: ["#4f8f45", "#6fae55"], cattail: "#8a5a3c", lily: "#3f9a50", lilyFlower: "#ffc2d6",
+      grass: ["#5ea548", "#6fb653", "#80c35e", "#93cf6d", "#b5e08f"],
+      wheat: ["#b8923c", "#cfa94c", "#e0c062", "#efd57c", "#f9e9a6"],
+      lavender: ["#6e58b8", "#8a74d0", "#a693e2", "#80c35e"],
+      path: ["#c2a66c", "#d6bd85", "#e8d49d", "#f2e3b9"],
+      wall: ["#cdb995", "#e3d3b6", "#f6ecd8"], beam: "#7a5a3e", stone: ["#7d8784", "#98a19e", "#b5bdba", "#d0d6d3"],
+      roofA: ["#8c3b30", "#a8493a", "#c75b48", "#dc7560"], roofB: ["#3d5a7a", "#4b6b8e", "#5d7fa3", "#7697bb"],
+      window: "#5aa7d6", windowHi: "#bfe3f7", frame: "#fbf6ea", glow: null, door: ["#5e3f2a", "#8a5a3c"], smoke: "#eef3f5",
+      boxFlower: ["#ff7a8a", "#ffd166"],
+      mill: ["#c9b99a", "#e0d2b6", "#f2e8d4"], blade: "#6b4c35", sail: "#fbf6ea",
+      fence: ["#6b4a2a", "#94693f", "#b8895a", "#d2a774"], picket: ["#cfc6b6", "#f4efe6"],
+      flower: ["#ffffff", "#ffb3c7", "#ffe066", "#c7a8ff", "#ff8f8f", "#9fd8ff"], flowerCore: "#ffd23f",
+      sheep: ["#b9b4a8", "#e9e6de", "#fbfaf6"], sheepHead: "#3b3530",
+      hay: ["#a77f34", "#cfa94c", "#e8c96a"], moss: ["#4f8f3f", "#6aa84f"]
     },
     night: {
       orb: "#efe9d0", orbCore: "#f7f3e2", orbRim: null, halo: "#1d3150", orbShade: "#cfc8ab", spot: "#c4bd9f", bird: null,
-      far: "#16273e", farLight: "#1d3250", farShadow: "#111f33", snow: "#33496a", snowShadow: "#283c5a", haze: "#18293f",
-      hill: "#142e39", hillLight: "#193744", hillShadow: "#102631",
-      forest: "#0f272b", forestLight: "#132f33", forestDark: "#0c2124",
-      pine: ["#081a1c", "#0b2124", "#10292c"], leaf: ["#0a1f22", "#0e272a", "#133034"], trunk: ["#121119", "#1b1a24"],
+      far: ["#111f34", "#15263f", "#1b2f4c", "#22385a"], snow: ["#263a58", "#2f4566", "#3c5579"], haze: "#18293f",
+      mid: ["#0e2429", "#112a33", "#15323d", "#1a3a46"], midSpeck: "#0c2025",
+      hill: ["#0d2628", "#102c2e", "#143436", "#173c3e"],
+      clump: ["#071718", "#0a1e20", "#0d2527", "#112d30", "#163739"],
+      wood: ["#0c2124", "#0f272b", "#132f33"],
+      pine: ["#04100f", "#071719", "#0a1e21", "#0e272a", "#143236"],
+      leaf: ["#051213", "#08191b", "#0c2124", "#112b2e", "#183538"],
+      trunk: ["#09080d", "#0f0e15", "#16151e", "#1e1d28"],
       water: "#102e4a", waterDeep: "#0b223a", waterLight: "#173c60", shine: "#f3e6ad", ripple: "#22507e", reflect: 0.5,
-      sand: "#232c30", sandDark: "#1b2327", reed: ["#0e2a26", "#133530"], cattail: "#261f2c", lily: "#123029",
-      grass: ["#143536", "#11302f", "#0e2829"], wheat: ["#2d2e26", "#27281f", "#202119"], lavender: ["#25234a", "#11302f", "#1f1d40"],
-      hedge: ["#081b1d", "#0b2325", "#0f2b2d"],
-      path: "#252a30", pathEdge: "#1d2227", pebble: "#2c3239",
-      wall: "#2c364d", wallShade: "#232b3f", roofA: ["#1d1724", "#2a2033", "#352941"], roofB: ["#161d2b", "#1d2638", "#263149"],
-      window: "#ffcf5e", frame: "#3a3b4a", glow: "#3b3424", door: "#1a1622", smoke: null,
-      mill: "#2a3246", millShade: "#222839", blade: "#17161f", sail: "#39415a",
-      fence: ["#1f1f2b", "#2a2a3a"], flower: ["#2c3a52", "#33405a", "#3a4560", "#3f3a62"], rock: ["#1a2128", "#222b33", "#2b353e"]
+      sand: ["#161d21", "#1d262a", "#252f34"], reed: ["#0e2a26", "#133530"], cattail: "#261f2c", lily: "#123029", lilyFlower: "#3a3550",
+      grass: ["#0b2425", "#0e2a2b", "#11302f", "#143536", "#183b3b"],
+      wheat: ["#1c1d16", "#222319", "#28291f", "#2e2f26", "#36372d"],
+      lavender: ["#1b1938", "#211f43", "#28264f", "#11302f"],
+      path: ["#1a1e23", "#1f2429", "#252a30", "#2c3238"],
+      wall: ["#1e2536", "#252e43", "#2c364d"], beam: "#15141c", stone: ["#151b21", "#1a2128", "#222b33", "#2b353e"],
+      roofA: ["#16111c", "#1d1724", "#2a2033", "#352941"], roofB: ["#11161f", "#161d2b", "#1d2638", "#263149"],
+      window: "#ffcf5e", windowHi: "#ffe9a8", frame: "#3a3b4a", glow: "#3b3424", door: ["#120f18", "#1a1622"], smoke: null,
+      boxFlower: ["#3a2a3e", "#3a3a2e"],
+      mill: ["#1d2333", "#242b3d", "#2c3449"], blade: "#121119", sail: "#39415a",
+      fence: ["#111118", "#1b1b27", "#22222f", "#2a2a3a"], picket: ["#262a36", "#30354a"],
+      flower: ["#2c3a52", "#33405a", "#3a4560", "#3f3a62", "#3a3048", "#2f4460"], flowerCore: "#4a4a3a",
+      sheep: ["#2a2f3c", "#363c4c", "#40475a"], sheepHead: "#121119",
+      hay: ["#1e1e16", "#2a2a1f", "#333426"], moss: ["#0e2a24", "#11302a"]
     }
   };
   var BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
@@ -510,6 +530,14 @@
     function h(i) { var v = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453; return v - Math.floor(v); }
     return function (x) { var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return h(i) * (1 - u) + h(i + 1) * u; };
   }
+  function noise2(seed) {
+    function h(i, j) { var v = Math.sin(i * 127.1 + j * 311.7 + seed * 74.7) * 43758.5453; return v - Math.floor(v); }
+    return function (x, y) {
+      var i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      var a = h(i, j), b = h(i + 1, j), c = h(i, j + 1), d = h(i + 1, j + 1);
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+    };
+  }
   function fbm(n, x, oct) { var s = 0, a = 1, t = 0; for (var o = 0; o < oct; o++) { s += a * n(x); t += a; x *= 2.07; a *= 0.5; } return s / t; }
 
   function drawLand(cv, pal, W) {
@@ -521,42 +549,126 @@
       var v = pal[key];
       P[key] = v === null ? null : typeof v === "number" ? v : Array.isArray(v) ? v.map(rgb) : rgb(v);
     });
+    P.pineFar = P.pine.map(function (c) { return mixc(c, P.haze, 0.4); });
+    P.clumpFar = P.clump.map(function (c) { return mixc(c, P.haze, 0.22); });
     var r = rng(11);
-    function set(px, py, c) { px = Math.round(px); py = Math.round(py); if (c && px >= 0 && py >= 0 && px < W && py < H) buf[py * W + px] = pack(c); }
+    function set(px, py, c) {
+      if (!c) return;
+      px = (px + 0.5) | 0; py = (py + 0.5) | 0;
+      if (px < 0 || py < 0 || px >= W || py >= H) return;
+      var v = c._p;
+      if (v === undefined) v = c._p = pack(c); /* each colour is packed once */
+      buf[py * W + px] = v;
+    }
     function rect(px, py, w, h, c) { for (var j = 0; j < h; j++) for (var q = 0; q < w; q++) set(px + q, py + j, c); }
     function get(px, py) { px = Math.max(0, Math.min(W - 1, Math.round(px))); py = Math.max(0, Math.min(H - 1, Math.round(py))); return buf[py * W + px]; }
-    function dith(px, py, t) { return BAYER[((py % 4) + 4) % 4][((px % 4) + 4) % 4] / 16 < t; }
-    /* a shaded ball, lit from the upper right: c3 = [dark, mid, light] */
-    function ball(cx, cy, rad, c3) {
+    function bay(px, py) { return BAYER[((py % 4) + 4) % 4][((px % 4) + 4) % 4] / 16; }
+    function dith(px, py, t) { return bay(px, py) < t; }
+    /* a shaded ball lit from the upper right; R has at least 3 tones, darkest first */
+    function ball(cx, cy, rad, R, lo) {
+      lo = lo || 0;
+      var n = R.length - 1;
       for (var j = -rad; j <= rad; j++) for (var q = -rad; q <= rad; q++) {
         if (q * q + j * j > rad * rad + rad * 0.6) continue;
-        var s = (j - q) / Math.max(1, rad), c = c3[1];
-        if (s < -0.55 || (s < -0.25 && dith(cx + q, cy + j, 0.5))) c = c3[2];
-        else if (s > 0.75 || (s > 0.35 && dith(cx + q, cy + j, 0.5))) c = c3[0];
-        set(cx + q, cy + j, c);
+        var s = (q * 0.6 - j * 0.8) / Math.max(1, rad) + (bay(cx + q, cy + j) - 0.5) * 0.35;
+        var t = s > 0.6 ? n : s > 0.15 ? n - 1 : s > -0.4 ? Math.max(lo, n - 2) : lo;
+        set(cx + q, cy + j, R[t]);
       }
     }
-    function pine(px, base, h, c3) {
-      set(px, base, P.trunk[0]); set(px, base - 1, P.trunk[0]);
-      var top = base - 1 - h;
+    /* a pine with layered branch tiers and drooping tips */
+    function pine(px, base, h, R) {
+      var tiers = Math.max(2, Math.round(h / 5)), top = base - 2 - h;
+      set(px, base, P.trunk[1]); set(px, base - 1, P.trunk[1]); set(px, base - 2, P.trunk[0]);
       for (var j = 0; j < h; j++) {
-        var half = Math.min(5, Math.floor(j * 0.42)) - (j % 4 === 0 && j > 3 ? 1 : 0);
-        for (var q = -half; q <= half; q++) set(px + q, top + j, q < 0 ? c3[0] : (q === half && half > 0) ? c3[2] : c3[1]);
+        var tf = j / h, tierPos = (j * tiers / h) % 1;
+        var half = Math.round((0.6 + tf * Math.min(6, h * 0.3)) * (0.45 + 0.55 * tierPos));
+        var y2 = top + j;
+        for (var q = -half; q <= half; q++) {
+          var s = half ? q / half : 0, tone = s < -0.6 ? 1 : s < 0.15 ? 2 : s < 0.7 ? 3 : 4;
+          if (q === -half && half > 1) tone = 0;
+          if (tone === 4 && hash2(px + q, y2) < 0.5) tone = 3;
+          if (tone === 2 && hash2(px + q * 3, y2) < 0.12) tone = 1;
+          set(px + q, y2, R[tone]);
+        }
+        if (tierPos > 0.78 && half > 1) for (q = -half + 1; q <= half; q += 2) set(px + q, y2 + 1, R[q < 0 ? 1 : 2]);
       }
     }
-    function tree(px, base, rad) {
-      rect(px, base - rad, 1, rad + 1, P.trunk[0]); set(px + 1, base, P.trunk[1]);
-      ball(px, base - 2 * rad + 1, rad, P.leaf);
-      if (rad > 3) {
-        ball(px - Math.round(rad * 0.6), base - rad - 1, Math.round(rad * 0.6), P.leaf);
-        ball(px + Math.round(rad * 0.6), base - rad, Math.round(rad * 0.55), P.leaf);
+    /* a leafy tree: a curved trunk with branches, and a crown of large shaded
+       clumps, the back ones in shadow and the front ones catching the light */
+    function clumpTree(cx, base, size, rr) {
+      var R = P.leaf, T = P.trunk;
+      var th = Math.round(size * (size > 10 ? 1.2 : 1.05)), tw = Math.max(1, Math.round(size / 5));
+      function trunkRow(j) {
+        var t = j / th, w = Math.max(1, Math.round(tw * (1 - 0.35 * t)) + (j < 2 && size > 8 ? 2 : 0));
+        return { x0: Math.round(cx + Math.sin(t * 2.4 + cx * 0.1) * size * 0.07 - w / 2), w: w };
+      }
+      for (var j = 0; j <= th; j++) {
+        var tr2 = trunkRow(j);
+        for (var q = 0; q < tr2.w; q++) {
+          var c = q === 0 ? T[0] : (q === tr2.w - 1 && tr2.w > 2) ? T[3] : (q === tr2.w - 2 && tr2.w > 3) ? T[2] : T[1];
+          if (tr2.w > 2 && q > 0 && hash2(tr2.x0 + q, (base - j) * 0.5) < 0.14) c = T[0];
+          set(tr2.x0 + q, base - j, c);
+        }
+      }
+      if (size > 10) [[-tw - 1, 0], [-tw - 2, 1], [tw + 1, 0], [tw + 2, 1], [-tw - 3, 1], [tw + 3, 1]].forEach(function (p) { set(cx + p[0], base + p[1] - 1, T[0]); });
+      var crownY = base - th - Math.round(size * (size > 10 ? 0.3 : 0.22));
+      var branches = [];
+      if (size > 8) for (var b = 0; b < 5; b++) {
+        var dir = b % 2 ? 1 : -1, by = base - Math.round(th * (0.62 + b * 0.08)), len = Math.round(size * (0.4 + rr() * 0.3));
+        branches.push([dir, by, len]);
+      }
+      function drawBranches() {
+        branches.forEach(function (br) {
+          for (var q2 = 0; q2 < br[2]; q2++) {
+            var bx = cx + br[0] * q2, byy = br[1] - Math.round(q2 * 0.8);
+            set(bx, byy, T[q2 < br[2] / 2 ? 2 : 1]);
+            if (q2 < br[2] * 0.6) set(bx, byy + 1, T[0]);
+          }
+        });
+      }
+      var clumps = [], N = Math.round(4 + size * (size > 10 ? 1.0 : 1.1));
+      for (var m = 0; m < N; m++) {
+        var a = rr() * Math.PI * 2, d = Math.sqrt(rr()), cr = Math.max(1.2, size * (size > 10 ? 0.26 + rr() * 0.12 : 0.2 + rr() * 0.14));
+        clumps.push({ x: cx + Math.cos(a) * d * size * (size > 10 ? 1.1 : 0.95), y: crownY + Math.sin(a) * d * size * (size > 10 ? 0.62 : 0.5), r: cr, back: rr() < 0.4 });
+      }
+      clumps.forEach(function (c) { disk(c.x, c.y + 1, c.r + 1, R[0]); });
+      clumps.filter(function (c) { return c.back; }).forEach(function (c) { leafClump(c, -1); });
+      drawBranches();
+      clumps.filter(function (c) { return !c.back; }).sort(function (a2, b2) { return a2.y - b2.y; }).forEach(function (c) { leafClump(c, 0); });
+    }
+    function disk(cx, cy, rad, c) {
+      for (var j = -Math.ceil(rad); j <= Math.ceil(rad); j++) for (var q = -Math.ceil(rad); q <= Math.ceil(rad); q++)
+        if (q * q + j * j <= rad * rad) set(cx + q, cy + j, c);
+    }
+    function leafClump(c, shift) {
+      var R = P.leaf, Rr = Math.ceil(c.r);
+      for (var j = -Rr; j <= Rr; j++) for (var q = -Rr; q <= Rr; q++) {
+        var dd = (q * q + j * j) / (c.r * c.r);
+        if (dd > 1) continue;
+        var px = Math.round(c.x + q), py = Math.round(c.y + j);
+        if (dd > 0.72 && hash2(px, py) < 0.3) continue;
+        var s = (q * 0.6 - j * 0.8) / c.r + (bay(px, py) - 0.5) * 0.28;
+        var tone = s > 0.62 ? 4 : s > 0.28 ? 3 : s > -0.22 ? 2 : 1;
+        if (tone === 4 && (shift < 0 || hash2(px * 0.7, py * 1.9) < 0.35)) tone = 3;
+        if (dd > 0.6 && s < -0.35) tone = 0;
+        tone += shift;
+        var hs = hash2(px * 1.3, py * 0.7);
+        if (hs < 0.07) tone -= 1; else if (hs > 0.94) tone += 1;
+        set(px, py, R[Math.max(0, Math.min(4, tone))]);
       }
     }
     function windowAt(px, py, w, h) {
       if (P.glow) for (var j = -1; j <= h; j++) for (var q = -1; q <= w; q++)
         if ((q < 0 || j < 0 || q >= w || j >= h) && dith(px + q, py + j, 0.55)) set(px + q, py + j, P.glow);
       rect(px, py, w, h, P.window);
-      if (!P.glow) rect(px, py + h, w, 1, P.frame);
+      if (w >= 3 && h >= 3) { rect(px + Math.floor(w / 2), py, 1, h, P.frame); rect(px, py + Math.floor(h / 2), w, 1, P.frame); }
+      set(px + w - 1, py, P.windowHi);
+      rect(px - 1, py + h, w + 2, 1, P.frame);
+      if (!P.glow) for (var q2 = 0; q2 < w + 2; q2++) set(px - 1 + q2, py + h + 1, q2 % 2 ? P.boxFlower[0] : P.grass[2]);
+    }
+    function rock(cx, cy, rad) {
+      ball(cx, cy, rad, P.stone);
+      for (var q = -rad; q <= rad; q++) if (hash2(cx + q, cy) < 0.55) set(cx + q, cy - Math.round(Math.sqrt(Math.max(0, rad * rad - q * q))), P.moss[q > 0 ? 1 : 0]);
     }
 
     /* sun or moon, with birds by day */
@@ -576,202 +688,323 @@
       [[-2, 1], [-1, 0], [0, 1], [1, 0], [2, 1]].forEach(function (q) { set(ox + b[0] + q[0], b[1] + q[1], P.bird); });
     });
 
-    /* far mountains: lit faces, shadowed faces, snow on the peaks, haze low down */
-    var n1 = noise1(1.7), n2 = noise1(4.2), n3 = noise1(8.9);
-    function farR(px) { return Math.round(150 - 78 * Math.pow(fbm(n1, px * 0.0105 + 3, 3), 1.4)); }
-    for (x = 0; x < W; x++) {
-      var ftop = farR(x), slope = farR(x + 4) - farR(x - 4), tone = slope > 1 ? 1 : slope < -1 ? -1 : 0;
-      var snowLine = 108 + Math.round(4 * n3(x * 0.15));
-      for (y = ftop; y < Y0; y++) {
-        var depth = y - ftop, fc = P.far;
-        if (y < snowLine && depth < 12) fc = tone > 0 ? P.snow : tone < 0 ? P.snowShadow : (dith(x, y, 0.5) ? P.snow : P.snowShadow);
-        else if (depth < 14) {
-          var lt = tone > 0 ? P.farLight : tone < 0 ? P.farShadow : null;
-          if (lt && !dith(x, y, depth / 14)) fc = lt;
+    /* mountain ranges: each peak has a lit side and a shadow side split along a
+       wavy spine, rock streaks run down the slopes, snow caps the high peaks */
+    var n1 = noise1(1.7), n2 = noise1(4.2), n3 = noise1(8.9), t2a = noise2(3.1), t2b = noise2(6.6);
+    function peaks(seed, yMin, yMax, sMin, sMax) {
+      var rr = rng(seed), list = [], px = -70;
+      while (px < W + 70) { list.push({ x: px, y: yMin + rr() * (yMax - yMin), s: sMin + rr() * (sMax - sMin), w: rr() }); px += 45 + rr() * 75; }
+      return list;
+    }
+    function ridgeAt(list, px, n, amp) {
+      var best = 1e9, owner = list[0];
+      for (var q = 0; q < list.length; q++) {
+        var p = list[q], h = p.y + Math.abs(px - p.x) * p.s * (px < p.x ? 1.12 : 0.92);
+        if (h < best) { best = h; owner = p; }
+      }
+      return { y: Math.round(best + amp * (fbm(n, px * 0.09, 3) - 0.5)), p: owner };
+    }
+    function paintRange(list, n, amp, R, snow, hazeFrom, speck) {
+      for (x = 0; x < W; x++) {
+        var rd = ridgeAt(list, x, n, amp), p = rd.p;
+        for (y = Math.max(0, rd.y); y < Y0; y++) {
+          var dy2 = y - p.y, spine = p.x + Math.sin(dy2 * 0.12 + p.w * 6) * 3 + dy2 * (p.w - 0.5) * 0.5;
+          var lit = x > spine;
+          var streak = t2a((x - (lit ? -1 : 1) * y * 0.55) * 0.22, y * 0.045 + p.w * 9);
+          var c = lit ? (streak > 0.7 ? R[2] : R[3]) : (streak > 0.72 ? R[2] : streak < 0.25 ? R[0] : R[1]);
+          if (Math.abs(x - spine) < 1.5 && dith(x, y, 0.5)) c = R[2];
+          if (y === rd.y) c = lit ? R[3] : R[2];
+          if (snow && p.y < 120) {
+            var line = p.y + 15 + 9 * t2b(x * 0.12, y * 0.05) + (lit ? 4 : 0);
+            if (y < line) { c = lit ? snow[2] : snow[1]; if (streak > 0.66) c = snow[0]; }
+            else if (y < line + 3 && dith(x, y, 0.35)) c = lit ? snow[1] : snow[0];
+          }
+          if (speck && y > rd.y + 4 && t2b(x * 0.9, y * 0.9) > 0.7 && dith(x, y, 0.6)) c = speck;
+          if (y > hazeFrom && dith(x, y, (y - hazeFrom) / (Y0 - hazeFrom + 6))) c = P.haze;
+          set(x, y, c);
         }
-        if (y > 168 && dith(x, y, (y - 168) / 40)) fc = P.haze;
-        set(x, y, fc);
       }
     }
+    paintRange(peaks(101, 76, 128, 0.55, 1.0), n1, 6, P.far, P.snow, 172);
+    paintRange(peaks(202, 132, 162, 0.35, 0.7), n3, 4, P.mid, null, 196, P.midSpeck);
 
-    /* rolling hills */
-    function hillR(px) { return Math.round(186 - 30 * fbm(n2, px * 0.017 + 1, 3)); }
+    /* rolling hills with patches of forest */
+    function hillR(px) { return Math.round(189 - 24 * fbm(n2, px * 0.017 + 1, 3)); }
     for (x = 0; x < W; x++) {
-      var htop = hillR(x), hlit = hillR(x + 2) >= hillR(x - 2);
+      var htop = hillR(x), sl = hillR(x + 4) - hillR(x - 4);
       for (y = htop; y < Y0; y++) {
-        var hd = y - htop;
-        set(x, y, (hd < 3 || (hd < 6 && dith(x, y, 0.5))) ? (hlit ? P.hillLight : P.hillShadow) : P.hill);
-      }
-      var sp = r();
-      if (sp < 0.06) set(x, htop + 2 + Math.floor(sp * 50), P.forestDark);
-    }
-
-    /* a distant forest */
-    function woodR(px) { return Math.round(200 - 7 * fbm(n3, px * 0.04 + 5, 2)); }
-    for (x = 0; x < W; x++) for (y = woodR(x); y < Y0; y++) set(x, y, dith(x, y, 0.15) ? P.forestDark : P.forest);
-    for (x = 0; x < W; x += 2 + Math.floor(r() * 2)) {
-      var th = 3 + Math.floor(r() * 5), wb = woodR(x) + 1;
-      for (i = 0; i < th; i++) {
-        var hw = Math.floor(i / 2.5);
-        for (dx = -hw; dx <= hw; dx++) set(x + dx, wb - th + i, dx > 0 ? P.forestLight : dx < 0 ? P.forestDark : P.forest);
+        var hd = y - htop, tex = t2a(x * 0.06, y * 0.3);
+        var hc = sl > 0 ? P.hill[3] : sl < -1 ? P.hill[1] : P.hill[2];
+        if (hd > 4 && !dith(x, y, Math.max(0, 1 - (hd - 4) / 6))) hc = P.hill[2];
+        if (tex > 0.68) hc = P.hill[sl > 0 ? 2 : 0];
+        set(x, y, hc);
       }
     }
+    var fr = rng(41);
+    for (x = 0; x < W; x += 2) {
+      var fa = fr(), fb = fr(), fc2 = fr();
+      if (n3(x * 0.03 + 2) < 0.47) continue;
+      var ht2 = hillR(x);
+      ball(x + Math.round(fa * 2), ht2 + 1 + Math.round(fb * 2), 2 + Math.round(fc2 * 1.4), P.clumpFar, 1);
+      if (fb > 0.5) ball(x + 1, ht2 + 5 + Math.round(fa * 3), 2, P.clumpFar, 1);
+    }
 
-    /* the shore treeline, with a clearing for the village */
+    /* a distant wood along the horizon */
+    function woodR(px) { return Math.round(201 - 7 * fbm(n3, px * 0.04 + 5, 2)); }
+    for (x = 0; x < W; x++) for (y = woodR(x); y < Y0; y++) set(x, y, dith(x, y, 0.2) ? P.wood[0] : P.wood[1]);
+    var wr = rng(53);
+    for (x = 0; x < W; x += 2 + Math.floor(wr() * 2)) {
+      var wh = 3 + Math.floor(wr() * 6), wb = woodR(x) + 1;
+      for (i = 0; i < wh; i++) {
+        var hw = Math.floor(i / 2.4);
+        for (dx = -hw; dx <= hw; dx++) set(x + dx, wb - wh + i, dx > 0 ? P.wood[2] : dx < 0 ? P.wood[0] : P.wood[1]);
+      }
+    }
+
+    /* the shore: a hazy back row of pines, then the front row */
     var vL = Math.round(W * 0.08), vR = Math.round(W * 0.42), VS = vR - vL;
     var lakeL = Math.round(W * 0.46), lakeR = Math.round(W * 0.98), lakeCx = (lakeL + lakeR) / 2, lakeHalf = (lakeR - lakeL) / 2, LD = 30;
-    for (x = -3; x < W + 3; x += 3 + Math.floor(r() * 4)) {
-      var kind = r(), size = r(), jit = r();
+    var tr = rng(23);
+    for (x = -3; x < W + 3; x += 2 + Math.floor(tr() * 3)) {
+      var bh = 7 + Math.floor(tr() * 8);
       if (x > vL - 2 && x < vR + 2) continue;
-      if (kind < 0.5) pine(x, Y0 + 1 - Math.floor(jit * 2), 9 + Math.floor(size * 12), P.pine);
-      else tree(x, Y0 + 1, 3 + Math.floor(size * 3));
+      pine(x, Y0 - 2, bh, P.pineFar);
     }
-    [0.2, 0.45, 0.68, 0.93].forEach(function (f, n) { tree(Math.round(vL + VS * f), Y0 + 1, 4 + (n % 2)); });
+    for (x = -3; x < W + 3; x += 3 + Math.floor(tr() * 4)) {
+      var kind = tr(), size = tr(), jit = tr();
+      if (x > vL - 2 && x < vR + 2) continue;
+      if (kind < 0.55) pine(x, Y0 + 1 - Math.floor(jit * 2), 10 + Math.floor(size * 14), P.pine);
+      else clumpTree(x, Y0 + 1, 4 + Math.floor(size * 3), tr);
+    }
+    var vt = rng(31);
+    [0.2, 0.45, 0.68, 0.93].forEach(function (f, n) { clumpTree(Math.round(vL + VS * f), Y0 + 1, 5 + (n % 2), vt); });
 
     /* patchwork fields: bands get taller toward you, plots wider, crop rows thicker */
-    var bands = [[Y0, 222, 1, 14, 30], [222, 231, 1, 22, 44], [231, 243, 2, 30, 60], [243, 257, 2, 44, 80], [257, H, 3, 60, 110]];
+    var bands = [[Y0, 222, 1, 14, 30], [222, 231, 1, 22, 44], [231, 243, 2, 30, 60], [243, 257, 2, 44, 80]];
+    var plots = [];
     bands.forEach(function (b, bi) {
       var x0 = -Math.floor(r() * 20);
       while (x0 < W) {
         var w = b[3] + Math.floor(r() * (b[4] - b[3])), pk = r();
-        var cols = pk < 0.22 ? P.wheat : (pk < 0.3 && bi > 0) ? P.lavender : P.grass;
+        var kind2 = pk < 0.24 ? "wheat" : (pk < 0.33 && bi > 0) ? "lav" : "grass";
         for (y = b[0]; y < b[1]; y++) {
-          var row = Math.floor((y - b[0]) / b[2]);
+          var row = Math.floor((y - b[0]) / b[2]), inRow = (y - b[0]) % b[2];
           for (i = 0; i < w; i++) {
-            var hs = hash2(x0 + i, y), fcol = cols[row % 2];
-            if (hs < 0.1) fcol = cols[2];
-            else if (hs > 0.94 && cols !== P.lavender) fcol = cols[(row + 1) % 2];
-            set(x0 + i, y, fcol);
+            var px2 = x0 + i, hs = hash2(px2, y), fc;
+            if (kind2 === "grass") { fc = P.grass[row % 2 ? 2 : 3]; if (hs < 0.09) fc = P.grass[1]; else if (hs > 0.95) fc = P.grass[4]; }
+            else if (kind2 === "wheat") {
+              fc = P.wheat[row % 2 ? 2 : 3];
+              if (inRow === 0 && (px2 + row * 2) % 3 === 0) fc = P.wheat[4];
+              else if (inRow === b[2] - 1 && b[2] > 1) fc = P.wheat[1];
+              if (hs < 0.06) fc = P.wheat[0];
+            } else fc = row % 2 ? P.lavender[3] : P.lavender[hs < 0.3 ? 0 : hs > 0.75 ? 2 : 1];
+            set(px2, y, fc);
           }
-          set(x0, y, cols[2]);
+          set(x0, y, kind2 === "wheat" ? P.wheat[0] : P.grass[0]);
         }
+        plots.push({ x0: x0, w: w, y0: b[0], y1: b[1], kind: kind2, bi: bi });
         x0 += w;
       }
       if (bi > 0) for (x = 0; x < W; x += 1 + b[2]) {
         var bj = r();
-        if (n3(x * 0.045 + bi * 17) < 0.5) continue; /* hedgerows come and go */
-        ball(x, b[0] - (bj < 0.4 ? 1 : 0), 1 + Math.floor(bi / 2), P.hedge);
-        if (bj > 0.985) tree(x, b[0], 2 + Math.floor(bi / 2));
+        if (n3(x * 0.045 + bi * 17) < 0.5) continue;
+        ball(x, b[0] - (bj < 0.4 ? 1 : 0), 1 + Math.floor(bi / 2), P.clump, 1);
       }
     });
 
-    /* the lake: mirrors what stands above it, then ripples, sand and reeds */
+    /* a meadow along the front, with grass blades and flowers */
+    var MY = 257;
+    for (y = MY; y < H; y++) for (x = 0; x < W; x++) {
+      var g = t2b(x * 0.07, y * 0.22), hs2 = hash2(x, y);
+      var tone = g > 0.62 ? 3 : g < 0.36 ? 1 : 2;
+      if (hs2 < 0.08) tone--; else if (hs2 > 0.94) tone++;
+      set(x, y, P.grass[Math.max(0, Math.min(4, tone))]);
+    }
+    for (x = 0; x < W; x += 3) {
+      var hj = r();
+      if (n3(x * 0.05 + 40) > 0.42) ball(x, MY - (hj < 0.5 ? 1 : 0), 2 + Math.floor(hj * 2), P.clump, 1);
+    }
+    for (x = 0; x < W; x++) for (k = 0; k < 2; k++) {
+      var by2 = MY + 3 + Math.floor(r() * (H - MY - 3)), bh2 = 2 + Math.floor(r() * (2 + (by2 - MY) / 5)), lean = r() < 0.3 ? 1 : 0, bt = r();
+      for (i = 0; i < bh2; i++) set(x + (i > bh2 / 2 ? lean : 0), by2 - i, P.grass[i === bh2 - 1 ? 4 : bt < 0.5 ? 1 : 3]);
+    }
+
+    /* the lake: mirrors what stands above it, then light, ripples, lilies and reeds */
     function halfAt(row) { return lakeHalf * Math.sqrt(Math.max(0, 1 - Math.pow(row / LD, 2))) + 2 * (n2(row * 0.4 + 9) - 0.5); }
     for (dy = 0; dy < LD; dy++) {
       var lw = halfAt(dy), ly = Y0 + dy;
       for (x = Math.ceil(lakeCx - lw); x <= Math.floor(lakeCx + lw); x++) {
         var wbase = dy < 2 ? P.waterDeep : P.water;
-        var wob = dy > 4 ? Math.round(Math.sin(dy * 1.7 + x * 0.11)) : 0;
+        var wob = dy > 3 ? Math.round(Math.sin(dy * 1.7 + x * 0.11) * (dy > 14 ? 1.5 : 1)) : 0;
         var src = get(x + wob, Y0 - 1 - dy), wc;
         if (!src) wc = mixc(P.waterLight, wbase, Math.min(1, dy / LD * 1.4));
         else wc = mixc(unpack(src), wbase, Math.min(1, P.reflect + 0.35 * dy / LD));
-        if (dy % 6 === 4 && dith(x, ly, 0.5)) wc = mixc(wc, P.waterLight, 0.35);
+        if (dy % 5 === 3 && dith(x, ly, 0.5)) wc = mixc(wc, P.waterLight, 0.35);
         set(x, ly, wc);
       }
-      set(Math.ceil(lakeCx - lw) - 1, ly, P.sand);
-      set(Math.floor(lakeCx + lw) + 1, ly, P.sand);
+      set(Math.ceil(lakeCx - lw) - 1, ly, P.sand[1]); set(Math.ceil(lakeCx - lw) - 2, ly, P.sand[0]);
+      set(Math.floor(lakeCx + lw) + 1, ly, P.sand[1]); set(Math.floor(lakeCx + lw) + 2, ly, P.sand[0]);
     }
     var lastW = halfAt(LD - 1);
-    for (x = Math.ceil(lakeCx - lastW); x <= Math.floor(lakeCx + lastW); x++) {
-      set(x, Y0 + LD, P.sand);
-      if (dith(x, Y0 + LD + 1, 0.5)) set(x, Y0 + LD + 1, P.sandDark);
+    for (x = Math.ceil(lakeCx - lastW) - 2; x <= Math.floor(lakeCx + lastW) + 2; x++) {
+      set(x, Y0 + LD, P.sand[2]); set(x, Y0 + LD + 1, P.sand[1]);
+      if (dith(x, Y0 + LD + 2, 0.5)) set(x, Y0 + LD + 2, P.sand[0]);
     }
     for (dy = 1; dy < LD; dy++) {
       var ra = r(), rb = r(), rc = r(), rw = halfAt(dy);
       if (ox < lakeCx - rw + 2 || ox > lakeCx + rw - 2) continue;
       if (dy % 2 === 1 || ra < 0.35) {
-        var len = 1 + Math.floor(dy / 7) + Math.floor(rb * 3);
+        var len = 1 + Math.floor(dy / 6) + Math.floor(rb * 3);
         rect(ox - Math.floor(len / 2) + Math.round((rc - 0.5) * 3), Y0 + dy, len, 1, P.shine);
       }
     }
-    for (k = 0; k < Math.round(lakeHalf / 2); k++) {
-      var rdy = 2 + Math.floor(r() * (LD - 4)), rx = lakeCx + (r() * 2 - 1) * halfAt(rdy) * 0.8, rl = 2 + Math.floor(r() * 4);
+    for (k = 0; k < Math.round(lakeHalf / 1.6); k++) {
+      var rdy = 2 + Math.floor(r() * (LD - 4)), rx = lakeCx + (r() * 2 - 1) * halfAt(rdy) * 0.8, rl = 2 + Math.floor(r() * 5);
       if (Math.abs(rx - ox) > 6) rect(rx, Y0 + rdy, rl, 1, P.ripple);
     }
-    for (k = 0; k < 6; k++) {
-      var pdy = 6 + Math.floor(r() * 20), side = r() < 0.5 ? -1 : 1, pf = 0.6 + r() * 0.25;
+    for (k = 0; k < 9; k++) {
+      var pdy = 8 + Math.floor(r() * 18), side = r() < 0.5 ? -1 : 1, pf = 0.55 + r() * 0.3, bloom = r();
       var pxl = Math.round(lakeCx + side * halfAt(pdy) * pf);
-      rect(pxl, Y0 + pdy, 2, 1, P.lily); set(pxl + 2, Y0 + pdy, P.lily);
+      rect(pxl, Y0 + pdy, 3, 1, P.lily); set(pxl + 1, Y0 + pdy - 1, P.lily);
+      if (bloom < 0.4) set(pxl + 1, Y0 + pdy - 1, P.lilyFlower);
     }
     [[lakeL + 1, 1], [lakeR - 1, -1]].forEach(function (end) {
-      for (var q = 0; q < 10; q++) {
-        var ry = Y0 + 3 + Math.floor(r() * 12), rxx = end[0] + end[1] * Math.floor(r() * 12), rh = 4 + Math.floor(r() * 6), tail = r();
-        for (var j = 0; j < rh; j++) set(rxx, ry - j, j < 2 ? P.reed[0] : P.reed[1]);
-        if (tail < 0.5) rect(rxx, ry - rh - 1, 1, 2, P.cattail);
+      for (var q = 0; q < 14; q++) {
+        var ry = Y0 + 3 + Math.floor(r() * 12), rxx = end[0] + end[1] * Math.floor(r() * 14), rh = 4 + Math.floor(r() * 7), tail = r(), bend = r() < 0.4;
+        for (var j = 0; j < rh; j++) set(rxx + (bend && j > rh * 0.6 ? end[1] : 0), ry - j, j < 2 ? P.reed[0] : P.reed[1]);
+        if (tail < 0.45) rect(rxx, ry - rh - 1, 1, 2, P.cattail);
       }
     });
     if (W > 260) {
       var dkx = Math.round(lakeCx - lakeHalf * 0.2);
-      for (y = Y0 + LD - 12; y <= Y0 + LD + 1; y++) rect(dkx, y, 5, 1, y % 3 === 0 ? P.fence[0] : P.fence[1]);
-      [[-1, -12], [5, -12], [-1, -6], [5, -6]].forEach(function (q) { rect(dkx + q[0], Y0 + LD + q[1], 1, 2, P.fence[0]); });
+      for (y = Y0 + LD - 12; y <= Y0 + LD + 1; y++) { rect(dkx, y, 5, 1, y % 3 === 0 ? P.fence[1] : P.fence[2]); set(dkx + 4, y, P.fence[1]); }
+      [[-1, -12], [5, -12], [-1, -6], [5, -6]].forEach(function (q) { rect(dkx + q[0], Y0 + LD + q[1], 1, 3, P.fence[0]); });
     }
 
-    /* the village: a windmill and three houses */
+    /* the village: a windmill, half-timbered houses, a well, picket fences */
     function house(cx, base, w, h, roof, front) {
       var x0 = cx - Math.floor(w / 2), q, j;
-      rect(x0, base - h, w, h, P.wall);
-      rect(x0 + w - 2, base - h, 2, h, P.wallShade);
+      rect(x0, base - h, w, h, P.wall[2]);
+      rect(x0 + w - 2, base - h, 2, h, P.wall[1]);
+      rect(x0, base - 1, w, 1, P.stone[1]);
+      [x0, x0 + w - 1, cx].forEach(function (bx) { rect(bx, base - h, 1, h - 1, P.beam); });
+      rect(x0, base - h + Math.floor(h / 2) - 1, w, 1, P.beam);
       if (front) {
         var rh = Math.ceil((w + 2) / 2);
-        for (j = 0; j < rh; j++) for (q = -(j + 1); q < j + 1; q++)
-          set(cx + q, base - h - rh + j, (q === -(j + 1) || q === j) ? roof[0] : q >= 0 ? roof[2] : roof[1]);
-        windowAt(cx - 1, base - h - 3, 2, 2);
-        windowAt(x0 + 2, base - h + 2, 2, 2);
-        rect(x0 + w - 5, base - 5, 3, 5, P.door);
-      } else {
-        for (j = 0; j < 5; j++) {
-          var inset = 4 - j;
-          rect(x0 - 1 + inset, base - h - 5 + j, w + 2 - inset * 2, 1, j === 0 ? roof[2] : (j % 2 ? roof[1] : roof[0]));
+        for (j = 0; j < rh; j++) for (q = -(j + 1); q < j + 1; q++) {
+          var edge = q === -(j + 1) || q === j, rc2 = edge ? roof[0] : q >= 0 ? roof[3] : roof[2];
+          if (!edge && j % 2 === 1 && (q + j) % 3 === 0) rc2 = roof[1];
+          set(cx + q, base - h - rh + j, rc2);
         }
-        rect(x0 + w - 4, base - h - 8, 2, 4, P.roofA ? roof[0] : roof[0]);
-        if (P.smoke) [[0, -10], [1, -12], [0, -14], [2, -16], [3, -18]].forEach(function (s, n) { if (n % 2 === 0 || P.smoke) set(x0 + w - 3 + s[0], base - h + s[1], P.smoke); });
-        for (q = x0 + 2; q < x0 + w - 6; q += 5) windowAt(q, base - h + 2, 2, 3);
-        rect(x0 + w - 5, base - 5, 3, 5, P.door);
+        windowAt(cx - 1, base - h - 4, 2, 2);
+        windowAt(x0 + 1, base - h + 1, 3, 3);
+        rect(x0 + w - 5, base - 6, 3, 5, P.door[0]); rect(x0 + w - 4, base - 6, 1, 5, P.door[1]);
+      } else {
+        for (j = 0; j < 6; j++) {
+          var inset = 5 - j, rx0 = x0 - 1 + inset, rw2 = w + 2 - inset * 2;
+          for (q = 0; q < rw2; q++) {
+            var tc = j === 0 ? roof[3] : j % 2 ? roof[2] : roof[1];
+            if (j % 2 === 0 && j > 0 && (q + j) % 2 === 0) tc = roof[2];
+            if (q === 0 || q === rw2 - 1) tc = roof[0];
+            set(rx0 + q, base - h - 6 + j, tc);
+          }
+        }
+        rect(x0 + w - 5, base - h - 9, 3, 5, P.stone[1]); rect(x0 + w - 5, base - h - 9, 3, 1, P.stone[3]); set(x0 + w - 3, base - h - 7, P.stone[0]);
+        if (P.smoke) [[0, -11], [1, -13], [0, -15], [2, -17], [3, -19], [5, -21]].forEach(function (s) { set(x0 + w - 4 + s[0], base - h + s[1], P.smoke); });
+        for (q = x0 + 2; q < x0 + w - 7; q += 6) windowAt(q, base - h + 2, 3, 3);
+        rect(x0 + w - 6, base - 6, 3, 5, P.door[0]); rect(x0 + w - 5, base - 6, 1, 5, P.door[1]);
       }
-      rect(x0, base, w, 1, P.hedge[0]);
+      for (q = x0 - 2; q < x0 + w + 2; q++) { set(q, base + 2, P.picket[0]); if (q % 2 === 0) { set(q, base + 1, P.picket[1]); set(q, base + 2, P.picket[1]); set(q, base + 3, P.picket[0]); } }
     }
-    var mx = Math.round(vL + VS * 0.08), mb = Y0 + 5, mh = 26;
+    var mx = Math.round(vL + VS * 0.08), mb = Y0 + 5, mh = 28;
     for (i = 0; i < mh; i++) {
       var mhw = 3 + Math.floor(i / 9);
-      rect(mx - mhw, mb - mh + i, mhw * 2 + 1, 1, P.mill);
-      rect(mx + mhw - 1, mb - mh + i, 2, 1, P.millShade);
+      for (dx = -mhw; dx <= mhw; dx++) {
+        var mc = dx >= mhw - 1 ? P.mill[0] : dx < -mhw + 1 ? P.mill[1] : P.mill[2];
+        if ((i % 4 === 0 && hash2(mx + dx, i) < 0.4) || hash2(mx + dx * 2, i * 3) < 0.05) mc = P.mill[1];
+        set(mx + dx, mb - mh + i, mc);
+      }
     }
-    [[2, 3], [3, 2], [4, 1]].forEach(function (c, n) { rect(mx - c[0], mb - mh - c[1], c[0] * 2 + 1, 1, P.roofA[n === 0 ? 2 : 1]); });
-    rect(mx - 1, mb - 5, 3, 5, P.door);
-    windowAt(mx - 1, mb - mh + 9, 2, 2);
-    house(Math.round(vL + VS * 0.32), Y0 + 4, 18, 9, P.roofA, false);
-    house(Math.round(vL + VS * 0.56), Y0 + 4, 11, 8, P.roofB, true);
-    house(Math.round(vL + VS * 0.8), Y0 + 4, 14, 8, P.roofA, false);
+    rect(mx - 6, mb - mh + 12, 13, 1, P.fence[1]); rect(mx - 6, mb - mh + 13, 13, 1, P.fence[0]);
+    [[2, 3], [3, 2], [4, 1], [5, 0]].forEach(function (c, n) { rect(mx - c[0], mb - mh - c[1], c[0] * 2 + 1, 1, P.roofA[n === 0 ? 3 : n === 3 ? 0 : 2]); });
+    rect(mx - 1, mb - 6, 3, 6, P.door[0]); set(mx, mb - 6, P.door[1]);
+    windowAt(mx - 1, mb - mh + 6, 2, 2);
+    windowAt(mx - 1, mb - mh + 17, 2, 2);
+    house(Math.round(vL + VS * 0.32), Y0 + 4, 19, 10, P.roofA, false);
+    house(Math.round(vL + VS * 0.56), Y0 + 4, 11, 9, P.roofB, true);
+    house(Math.round(vL + VS * 0.8), Y0 + 4, 15, 9, P.roofA, false);
+    if (VS > 120) {
+      var wx = Math.round(vL + VS * 0.45), wy = Y0 + 7;
+      rect(wx - 2, wy - 3, 5, 3, P.stone[2]); rect(wx - 2, wy - 3, 5, 1, P.stone[3]); rect(wx + 2, wy - 3, 1, 3, P.stone[0]);
+      rect(wx - 2, wy - 7, 1, 4, P.fence[1]); rect(wx + 2, wy - 7, 1, 4, P.fence[1]);
+      rect(wx - 3, wy - 8, 7, 1, P.roofA[2]); rect(wx - 2, wy - 9, 5, 1, P.roofA[3]);
+    }
+
+    /* hay bales on the wheat and a few sheep on the grass */
+    plots.forEach(function (pl) {
+      var a = r(), b = r(), c = r();
+      var inLake = function (px3, py3) { return py3 < Y0 + LD + 3 && Math.abs(px3 - lakeCx) < halfAt(Math.max(0, py3 - Y0)) + 4; };
+      if (pl.kind === "wheat" && pl.bi >= 1) {
+        var n4 = 1 + Math.floor(a * 3);
+        for (var q = 0; q < n4; q++) {
+          var hx = pl.x0 + 3 + Math.floor(hash2(pl.x0, q) * (pl.w - 8)), hy = pl.y1 - 2, hr = pl.bi >= 3 ? 3 : 2;
+          if (inLake(hx, hy)) continue;
+          ball(hx, hy - hr, hr, P.hay);
+          set(hx, hy - hr, P.hay[0]);
+        }
+      } else if (pl.kind === "grass" && pl.bi >= 2 && b < 0.45) {
+        var n5 = 1 + Math.floor(c * 3);
+        for (var s = 0; s < n5; s++) {
+          var sx = pl.x0 + 4 + Math.floor(hash2(pl.x0 + 7, s) * (pl.w - 10)), sy = pl.y0 + 4 + Math.floor(hash2(s, pl.x0) * (pl.y1 - pl.y0 - 4));
+          if (inLake(sx, sy)) continue;
+          var flip = hash2(sx, sy) < 0.5 ? -1 : 1;
+          rect(sx - 2, sy - 3, 5, 1, P.sheep[2]); rect(sx - 2, sy - 2, 5, 1, P.sheep[1]); rect(sx - 2, sy - 1, 5, 1, P.sheep[0]);
+          set(sx - 1, sy - 4, P.sheep[2]); set(sx + 1, sy - 4, P.sheep[2]);
+          rect(sx + flip * 3 - (flip < 0 ? 1 : 0), sy - 3, 2, 2, P.sheepHead);
+          set(sx - 1, sy, P.sheepHead); set(sx + 1, sy, P.sheepHead);
+        }
+      }
+    });
 
     /* a dirt path winding down from the village */
     var p0 = vL + VS * 0.62, p1 = W * 0.36;
     for (y = Y0 + 5; y < H; y++) {
       var t = (y - Y0) / (H - Y0), pc = p0 + (p1 - p0) * t + Math.sin(t * 3.2) * W * 0.04, pw = 2 + t * 20;
-      for (x = Math.round(pc - pw / 2); x <= Math.round(pc + pw / 2); x++) {
-        var edge = x <= Math.round(pc - pw / 2) || x >= Math.round(pc + pw / 2);
-        set(x, y, edge ? P.pathEdge : hash2(x, y) < 0.06 ? P.pebble : P.path);
+      var pl0 = Math.round(pc - pw / 2), pr0 = Math.round(pc + pw / 2);
+      for (x = pl0; x <= pr0; x++) {
+        var ph = hash2(x, y), pcol = x === pl0 || x === pr0 ? P.path[0] : x === pl0 + 1 ? P.path[1] : ph < 0.05 ? P.path[0] : ph > 0.93 ? P.path[3] : P.path[2];
+        set(x, y, pcol);
       }
+      if (pw > 8 && hash2(y, 3) < 0.25) set(pl0 - 1, y, P.grass[4]);
     }
 
-    /* foreground: a fence, rocks, flowers and grass, and one big tree */
-    var fenceEnd = Math.round(p1 - 14);
-    var fy = H - 30;
-    for (x = 1; x < fenceEnd; x += 9) { rect(x, fy, 2, 11, P.fence[1]); set(x, fy, P.fence[0]); rect(x, fy + 10, 2, 1, P.fence[0]); }
-    rect(0, fy + 2, fenceEnd, 1, P.fence[1]); rect(0, fy + 3, fenceEnd, 1, P.fence[0]);
-    rect(0, fy + 6, fenceEnd, 1, P.fence[1]); rect(0, fy + 7, fenceEnd, 1, P.fence[0]);
-    [[lakeL + 6, Y0 + LD + 3, 3], [lakeL + 12, Y0 + LD + 4, 2], [Math.round(W * 0.6), H - 20, 3]].forEach(function (rk) { ball(rk[0], rk[1], rk[2], P.rock); });
-    for (k = 0; k < Math.round(W / 2); k++) {
-      var fx = Math.floor(r() * W), fly = H - 28 + Math.floor(r() * 28), fk = r(), fcl = Math.floor(r() * 4);
-      if (fk < 0.55) { set(fx, fly, P.grass[2]); set(fx - 1, fly - 1, P.grass[2]); set(fx + 1, fly - 1, P.grass[2]); }
-      else { set(fx, fly, P.grass[2]); set(fx, fly - 1, P.flower[fcl]); }
+    /* foreground: a fence, mossy rocks and flowers */
+    var fenceEnd = Math.round(p1 - 14), fy = H - 30;
+    for (x = 1; x < fenceEnd; x += 9) {
+      rect(x, fy, 1, 12, P.fence[1]); rect(x + 1, fy, 1, 12, P.fence[3]); rect(x, fy, 2, 1, P.fence[0]); rect(x, fy + 11, 3, 1, P.grass[0]);
     }
-    var tx = Math.round(W * 0.9);
-    rect(tx - 2, H - 38, 5, 34, P.trunk[1]); rect(tx - 2, H - 38, 1, 34, P.trunk[0]); rect(tx - 4, H - 6, 9, 2, P.trunk[0]);
-    [[tx, H - 52, 16], [tx - 12, H - 44, 11], [tx + 12, H - 45, 12], [tx - 4, H - 64, 11], [tx + 7, H - 60, 10]].forEach(function (b) { ball(b[0], b[1], b[2], P.leaf); });
+    [[fy + 2, fy + 3], [fy + 6, fy + 7]].forEach(function (rail) {
+      for (x = 0; x < fenceEnd; x++) if ((x - 1) % 9 > 1) { set(x, rail[0], P.fence[2]); set(x, rail[1], P.fence[0]); }
+    });
+    [[lakeL + 6, Y0 + LD + 4, 3], [lakeL + 12, Y0 + LD + 5, 2], [Math.round(W * 0.6), H - 18, 4], [Math.round(W * 0.64), H - 15, 2], [Math.round(W * 0.2), H - 8, 3]].forEach(function (rk) { rock(rk[0], rk[1], rk[2]); });
+    for (k = 0; k < Math.round(W * 0.7); k++) {
+      var fx = r() * W, fyy = MY + 3 + Math.floor(r() * (H - MY - 3)), fcl = Math.floor(r() * P.flower.length), near = (fyy - MY) / (H - MY);
+      set(fx, fyy, P.grass[1]);
+      if (near > 0.55) {
+        set(fx, fyy - 1, P.grass[1]);
+        set(fx, fyy - 3, P.flowerCore);
+        [[-1, -3], [1, -3], [0, -4], [0, -2]].forEach(function (q) { set(fx + q[0], fyy + q[1], P.flower[fcl]); });
+      } else set(fx, fyy - 1, P.flower[fcl]);
+    }
+
+    /* trees in front: a big one on the right, a smaller one at the left edge */
+    var big = Math.min(26, Math.round(W * 0.09));
+    clumpTree(Math.round(W * 0.88), H - 9, big, rng(77));
+    if (W > 420) clumpTree(Math.round(W * 0.02), H - 8, 18, rng(78));
 
     /* the last rows dissolve into the page */
-    for (y = H - 14; y < H; y++) {
-      var keep = (H - y) / 15;
+    for (y = H - 8; y < H; y++) {
+      var keep = (H - y) / 9;
       for (x = 0; x < W; x++) if (!dith(x, y, keep)) buf[y * W + x] = 0;
     }
     ctx.putImageData(img, 0, 0);
@@ -796,15 +1029,24 @@
     c.fillRect(14, 14, 3, 3);
   }
 
-  /* puffy clouds, white on top and blue-grey underneath */
+  /* puffy clouds: several shaded puffs, light from the upper right, flat underneath */
   function drawCloud(cv, w) {
-    var h = Math.round(w * 0.34), c = cv.getContext("2d");
+    var h = Math.round(w * 0.36), c = cv.getContext("2d"), cr = rng(w);
     cv.width = w; cv.height = h;
-    var bumps = [[0.24, 0.64, 0.3], [0.45, 0.46, 0.44], [0.67, 0.52, 0.38], [0.84, 0.68, 0.24]];
-    for (var y = 0; y < Math.round(h * 0.9); y++) for (var x = 0; x < w; x++) {
-      var inside = bumps.some(function (b) { var dx = x - b[0] * w, dy = (y - b[1] * h) * 1.15; return dx * dx + dy * dy <= Math.pow(b[2] * h * 1.1, 2); });
-      if (!inside) continue;
-      c.fillStyle = y > h * 0.66 ? "#d9e8f1" : y > h * 0.55 && BAYER[y % 4][x % 4] < 8 ? "#d9e8f1" : y < h * 0.38 ? "#ffffff" : "#f3f8fb";
+    var puffs = [[0.2, 0.66, 0.28], [0.38, 0.48, 0.4], [0.58, 0.4, 0.46], [0.76, 0.56, 0.34], [0.88, 0.7, 0.22]].map(function (p) {
+      return { x: p[0] * w + (cr() - 0.5) * 3, y: p[1] * h, r: p[2] * h * 1.15 };
+    });
+    var tones = ["#c3d7e6", "#d6e5f0", "#eaf3f9", "#ffffff"];
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      if (y > h * 0.86) continue;
+      var best = null, bestD = 2;
+      puffs.forEach(function (p) { var dx = x - p.x, dy = (y - p.y) * 1.15, d = (dx * dx + dy * dy) / (p.r * p.r); if (d <= 1 && d < bestD + 0.25) { best = p; bestD = d; } });
+      if (!best) continue;
+      var s = ((x - best.x) * 0.5 - (y - best.y) * 0.85) / best.r + (BAYER[y % 4][x % 4] / 16 - 0.5) * 0.3;
+      var t = s > 0.35 ? 3 : s > -0.15 ? 2 : 1;
+      if (y > h * 0.72) t = Math.min(t, 1);
+      if (y > h * 0.8) t = 0;
+      c.fillStyle = tones[t];
       c.fillRect(x, y, 1, 1);
     }
   }
@@ -836,7 +1078,7 @@
     clouds.setAttribute("aria-hidden", "true");
     if (landHero) landHero.insertBefore(clouds, landHero.firstChild);
 
-    var drawn = {}, idleTimer = 0;
+    var drawn = {};
     var ensureDrawn = function (mode) {
       if (drawn[mode] || !landWidth) return;
       drawn[mode] = true;
@@ -857,8 +1099,8 @@
       drawn = {};
       var hub = drawLand(art[shown], LAND[shown], W);
       drawn[shown] = true;
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(function () { ensureDrawn(other); }, 1200);
+      if (window.requestIdleCallback) requestIdleCallback(function () { ensureDrawn(other); }, { timeout: 5000 });
+      else setTimeout(function () { ensureDrawn(other); }, 1500);
       ["day", "night"].forEach(function (mode) { art[mode].style.width = W * unit + "px"; art[mode].style.height = LAND_H * unit + "px"; });
       sails.forEach(function (cv) {
         cv.style.width = cv.style.height = 31 * unit + "px";
@@ -873,7 +1115,7 @@
       extras.innerHTML = "";
       clouds.innerHTML = "";
       var r = rng(5);
-      [56, 36, 48].forEach(function (w, n) {
+      [64, 40, 52].forEach(function (w, n) {
         var cv = document.createElement("canvas");
         drawCloud(cv, w);
         cv.className = "cloud";

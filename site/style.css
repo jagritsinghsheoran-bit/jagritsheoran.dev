@@ -254,6 +254,22 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   background: linear-gradient(to bottom, transparent 0%, var(--horizon) var(--horizon-at, 72%), transparent var(--horizon-at, 72%));
 }
 .js .hero.ready .land { opacity: 1; }
+/* atmospheric haze: the mountains fade toward the page colour behind the hero
+   text, so it stays easy to read, and the valley below stays crisp */
+.land::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    transparent 24%,
+    color-mix(in srgb, var(--paper) 62%, transparent) 33%,
+    color-mix(in srgb, var(--paper) 52%, transparent) 50%,
+    color-mix(in srgb, var(--paper) 22%, transparent) 62%,
+    transparent 70%);
+}
 .land canvas { position: absolute; image-rendering: pixelated; }
 .land .land-art { left: 0; bottom: 0; }
 .land .night, :root[data-theme="dark"] .land .day { display: none; }
