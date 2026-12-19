@@ -37,6 +37,6 @@ All MIT licensed; each is credited again where it is used in the code.
 - Pressable buttons: [Voxybuns on Uiverse](https://uiverse.io/Voxybuns/lucky-fireant-71)
 - Arrow button: [gharsh11032000 on Uiverse](https://uiverse.io/gharsh11032000/loud-chicken-53)
 - Links grid: [Praashoo7 on Uiverse](https://uiverse.io/Praashoo7/smooth-crab-52)
-- Light/dark switch: [Galahhad on Uiverse](https://uiverse.io/Galahhad/strong-squid-82)
+- Light/dark switch: [RiccardoRapelli on Uiverse](https://uiverse.io/RiccardoRapelli/jolly-chicken-91)
 - Starfield: [jaykdoe on Uiverse](https://uiverse.io/jaykdoe/tasty-dragon-12)
 - Smooth scrolling: [Lenis](https://github.com/darkroomengineering/lenis) by darkroom.engineering

@@ -8,19 +8,19 @@
 /* ---------- tokens ---------- */
 
 :root {
-  --paper: #edf2f1;      /* mist */
-  --paper-2: #e0e9e8;
+  --paper: #f3f9f8;      /* mist */
+  --paper-2: #e3f2ef;
   --ink: #13232b;        /* deep blue-black */
-  --muted: #4f666d;
-  --rule: #c3d2d3;
-  --green: #2c6a4c;      /* forest */
-  --green-2: #3d8160;
-  --accent: #2a6f97;     /* lake blue */
-  --accent-2: #3f86b0;
-  --dot: rgba(19, 35, 43, 0.09);
-  --star: rgba(42, 111, 151, 0.5);
-  --track: #d2dfdf;
-  --px-light: #cde3e6;
+  --muted: #46646d;
+  --rule: #c2dedb;
+  --green: #16935f;      /* forest */
+  --green-2: #2bb07a;
+  --accent: #1384cf;     /* lake blue */
+  --accent-2: #3aa3e6;
+  --dot: rgba(19, 35, 43, 0.08);
+  --star: rgba(19, 132, 207, 0.45);
+  --track: #d5ebe8;
+  --px-light: #c6edf2;
   --specimen: #13232b;
   --on-dark: #dfeaec;
   --on-dark-muted: #91a7ae;
@@ -29,10 +29,10 @@
   --key-edge: #13232b;
   --key-text: #13232b;
 
-  --ph-lookup: #93aab0;
-  --ph-connect: #3d8160;
-  --ph-tls: #2a6f97;
-  --ph-wait: #a7c6bf;
+  --ph-lookup: #9ccbe0;
+  --ph-connect: #2bb07a;
+  --ph-tls: #1384cf;
+  --ph-wait: #86dcc6;
   --ph-receive: #13232b;
 
   --serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
@@ -64,10 +64,11 @@
   --key-face: #172530;
   --key-edge: #04080c;
   --key-text: #dfeaec;
-  --ph-lookup: #6d8792;
-  --ph-connect: #5cb38a;
-  --ph-wait: #2f5a5a;
+  --ph-lookup: #46627e;
+  --ph-connect: #3d7fc0;
+  --ph-wait: #8a8fe6;
   --ph-receive: #dfeaec;
+  --ph-tls: #4fb3ea;
   color-scheme: dark;
 }
 
@@ -144,15 +145,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 .topnav .right { display: flex; align-items: center; gap: 1.5rem; }
 .topnav a { text-decoration: none; }
 .topnav a:hover { color: var(--ink); }
-.monogram {
-  font-family: var(--pixel);
-  font-weight: 600;
-  font-size: 1.15rem;
-  letter-spacing: 0.12em;
-  padding: 0.1rem 0.45rem 0.15rem 0.6rem;
-  border: 2px solid var(--ink);
-  color: var(--ink);
-}
+.monogram .button_top { padding: 0.32em 0.65em 0.38em 0.8em; letter-spacing: 0.12em; font-weight: 600; }
 
 /* ---------- the hero (follows the theme, so switching shows at once) ---------- */
 
@@ -603,7 +596,7 @@ ol.steps h3 { font-family: var(--pixel); font-weight: 600; font-size: 1.3rem; ma
 .who { color: var(--muted); font-style: italic; margin-bottom: 0.6rem; }
 .p-connect { --phase: var(--ph-connect); }
 .p-tls { --phase: var(--ph-tls); }
-.p-wait { --phase: #8fb9b0; }
+.p-wait { --phase: var(--ph-wait); }
 .p-receive { --phase: var(--ink); }
 
 .article pre {
@@ -634,140 +627,84 @@ figure.chart figcaption { font-size: 1.05rem; font-style: italic; color: var(--m
 
 /* ---------- theme switch ---------- */
 
-/* From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
-   MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
-   Adapted: smaller (--toggle-size), the checkbox is visually hidden rather
-   than display:none so it can be reached with the keyboard, and it gets a
-   focus ring. Checked means dark. */
-.theme-switch {
-  --toggle-size: 11px;
-  --container-width: 5.625em;
-  --container-height: 2.5em;
-  --container-radius: 6.25em;
-  --container-light-bg: #3D7EAE;
-  --container-night-bg: #1D1F2C;
-  --circle-container-diameter: 3.375em;
-  --sun-moon-diameter: 2.125em;
-  --sun-bg: #ECCA2F;
-  --moon-bg: #C4C9D1;
-  --spot-color: #959DB1;
-  --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
-  --stars-color: #fff;
-  --clouds-color: #F3FDFF;
-  --back-clouds-color: #AACADF;
-  --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
-  --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+/* From Uiverse.io by RiccardoRapelli - https://uiverse.io/RiccardoRapelli/jolly-chicken-91
+   MIT License, Copyright (c) RiccardoRapelli (Riccardo Rapelli)
+   Adapted: class names are prefixed with mode- and the ids became classes,
+   the checkbox is the site's #theme-toggle, keyboard focus gets a visible
+   ring, and transitions name the properties they change instead of "all".
+   The original's rotate-center animation was never defined, so it is left out. */
+.mode-switch {
+  position: relative;
   display: inline-block;
-  line-height: 0;
+  width: 60px;
+  height: 34px;
+  flex: none;
 }
-.theme-switch, .theme-switch *, .theme-switch *::before, .theme-switch *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-size: var(--toggle-size);
-}
-.theme-switch__container {
-  width: var(--container-width);
-  height: var(--container-height);
-  background-color: var(--container-light-bg);
-  border-radius: var(--container-radius);
-  overflow: hidden;
+.mode-switch__input { position: absolute; opacity: 0; width: 0; height: 0; }
+.mode-switch__slider {
+  position: absolute;
   cursor: pointer;
-  box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
-  transition: var(--transition);
-  position: relative;
-}
-.theme-switch__container::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
   inset: 0;
-  box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
-  border-radius: var(--container-radius);
-}
-.theme-switch__checkbox { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.theme-switch__checkbox:focus-visible + .theme-switch__container { outline: 2px solid var(--accent); outline-offset: 3px; }
-.theme-switch__circle-container {
-  width: var(--circle-container-diameter);
-  height: var(--circle-container-diameter);
-  background-color: rgba(255, 255, 255, 0.1);
-  position: absolute;
-  left: var(--circle-container-offset);
-  top: var(--circle-container-offset);
-  border-radius: var(--container-radius);
-  box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
-  display: flex;
-  transition: var(--circle-transition);
-  pointer-events: none;
-}
-.theme-switch__sun-moon-container {
-  pointer-events: auto;
-  position: relative;
-  z-index: 2;
-  width: var(--sun-moon-diameter);
-  height: var(--sun-moon-diameter);
-  margin: auto;
-  border-radius: var(--container-radius);
-  background-color: var(--sun-bg);
-  box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
-  filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+  background-color: #2196f3;
+  transition: background-color 0.4s, box-shadow 0.4s;
+  z-index: 0;
   overflow: hidden;
-  transition: var(--transition);
+  border-radius: 34px;
 }
-.theme-switch__moon {
-  transform: translateX(100%);
-  width: 100%;
-  height: 100%;
-  background-color: var(--moon-bg);
-  border-radius: inherit;
-  box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
-  transition: var(--transition);
-  position: relative;
-}
-.theme-switch__spot {
+.mode-sun-moon {
   position: absolute;
-  top: 0.75em;
-  left: 0.312em;
-  width: 0.75em;
-  height: 0.75em;
-  border-radius: var(--container-radius);
-  background-color: var(--spot-color);
-  box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: yellow;
+  border-radius: 50%;
+  transition: transform 0.4s, background-color 0.4s;
 }
-.theme-switch__spot:nth-of-type(2) { width: 0.375em; height: 0.375em; top: 0.937em; left: 1.375em; }
-.theme-switch__spot:nth-last-of-type(3) { width: 0.25em; height: 0.25em; top: 0.312em; left: 0.812em; }
-.theme-switch__clouds {
-  width: 1.25em;
-  height: 1.25em;
-  background-color: var(--clouds-color);
-  border-radius: var(--container-radius);
-  position: absolute;
-  bottom: -0.625em;
-  left: 0.312em;
-  box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
-  transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+.mode-switch__input:checked + .mode-switch__slider { background-color: black; }
+.mode-switch__input:focus + .mode-switch__slider { box-shadow: 0 0 1px #2196f3; }
+.mode-switch__input:focus-visible + .mode-switch__slider { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mode-switch__input:checked + .mode-switch__slider .mode-sun-moon { transform: translateX(26px); background-color: white; }
+.mode-moon-dot { opacity: 0; transition: opacity 0.4s; fill: gray; }
+.mode-switch__input:checked + .mode-switch__slider .mode-moon-dot { opacity: 1; }
+.mode-moon-dot.md-1 { left: 10px; top: 3px; position: absolute; width: 6px; height: 6px; z-index: 4; }
+.mode-moon-dot.md-2 { left: 2px; top: 10px; position: absolute; width: 10px; height: 10px; z-index: 4; }
+.mode-moon-dot.md-3 { left: 16px; top: 18px; position: absolute; width: 3px; height: 3px; z-index: 4; }
+.mode-ray { position: absolute; z-index: -1; fill: white; opacity: 10%; }
+.mode-ray.lr-1 { left: -8px; top: -8px; width: 43px; height: 43px; }
+.mode-ray.lr-2 { left: -50%; top: -50%; width: 55px; height: 55px; }
+.mode-ray.lr-3 { left: -18px; top: -18px; width: 60px; height: 60px; }
+.mode-cloud-light { position: absolute; fill: #eee; animation: mode-cloud-move 6s infinite; }
+.mode-cloud-dark { position: absolute; fill: #ccc; animation: mode-cloud-move 6s 1s infinite; }
+.cl-1 { left: 30px; top: 15px; width: 40px; }
+.cl-2 { left: 44px; top: 10px; width: 20px; }
+.cl-3 { left: 18px; top: 24px; width: 30px; }
+.cl-4 { left: 36px; top: 18px; width: 40px; }
+.cl-5 { left: 48px; top: 14px; width: 20px; }
+.cl-6 { left: 22px; top: 26px; width: 30px; }
+@keyframes mode-cloud-move {
+  0% { transform: translateX(0px); }
+  40% { transform: translateX(4px); }
+  80% { transform: translateX(-4px); }
+  100% { transform: translateX(0px); }
 }
-.theme-switch__stars-container {
-  position: absolute;
-  color: var(--stars-color);
-  top: -100%;
-  left: 0.312em;
-  width: 2.75em;
-  height: auto;
-  transition: var(--transition);
+.mode-stars { transform: translateY(-32px); opacity: 0; transition: transform 0.4s, opacity 0.4s; }
+.mode-star { fill: white; position: absolute; animation: mode-star-twinkle 2s infinite; }
+.mode-switch__input:checked + .mode-switch__slider .mode-stars { transform: translateY(0); opacity: 1; }
+.mode-star.st-1 { width: 20px; top: 2px; left: 3px; animation-delay: 0.3s; }
+.mode-star.st-2 { width: 6px; top: 16px; left: 3px; }
+.mode-star.st-3 { width: 12px; top: 20px; left: 10px; animation-delay: 0.6s; }
+.mode-star.st-4 { width: 18px; top: 0px; left: 18px; animation-delay: 1.3s; }
+@keyframes mode-star-twinkle {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.2); }
+  80% { transform: scale(0.8); }
+  100% { transform: scale(1); }
 }
-.theme-switch__stars-container svg { width: 100%; height: auto; display: block; }
-.theme-switch__checkbox:checked + .theme-switch__container { background-color: var(--container-night-bg); }
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container {
-  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
-}
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container:hover {
-  left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em);
-}
-.theme-switch__circle-container:hover { left: calc(var(--circle-container-offset) + 0.187em); }
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__moon { transform: translate(0); }
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__clouds { bottom: -4.062em; }
-.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__stars-container { top: 50%; transform: translateY(-50%); }
+/* clouds only drift in light mode and stars only twinkle in dark mode */
+.mode-switch__input:checked + .mode-switch__slider .mode-cloud-light,
+.mode-switch__input:checked + .mode-switch__slider .mode-cloud-dark,
+.mode-switch__input:not(:checked) + .mode-switch__slider .mode-star { animation-play-state: paused; }
 
 /* ---------- motion ---------- */
 
@@ -783,7 +720,7 @@ figure.chart figcaption { font-size: 1.05rem; font-style: italic; color: var(--m
 /* theme change: colours fade for a moment. The starfield, the switch and
    the timing bar keep their own motion, so nothing heavy repaints. */
 :root.theme-anim,
-:root.theme-anim *:not(.sky, .sky *, .theme-switch, .theme-switch *, .seg, .packet) {
+:root.theme-anim *:not(.sky, .sky *, .mode-switch, .mode-switch *, .seg, .packet) {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease,
     fill 0.35s ease, box-shadow 0.35s ease, text-decoration-color 0.35s ease !important;
 }
