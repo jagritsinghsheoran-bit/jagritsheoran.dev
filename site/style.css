@@ -235,25 +235,37 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 }
 .js .hero.ready .intro-step { opacity: 1; transform: none; }
 
-/* the landscape along the bottom of the hero (drawn by site.js) */
+/* the landscape behind the lower part of the hero (drawn by site.js) */
 .land { display: none; }
-.js .hero { padding-bottom: 0; }
+.js .hero { padding-bottom: var(--land-clear, 228px); }
 .js .land {
   display: block;
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 0;
-  margin-top: 1.25rem;
-  height: 228px;
+  height: 544px;
   overflow: hidden;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s var(--soft);
   /* the sky brightens toward the horizon, then the fields take over */
-  background: linear-gradient(to bottom, transparent 0%, var(--horizon) var(--horizon-at, 66%), transparent var(--horizon-at, 66%));
+  background: linear-gradient(to bottom, transparent 0%, var(--horizon) var(--horizon-at, 72%), transparent var(--horizon-at, 72%));
 }
-.land canvas { position: absolute; left: 0; bottom: 0; image-rendering: pixelated; }
+.js .hero.ready .land { opacity: 1; }
+.land canvas { position: absolute; image-rendering: pixelated; }
+.land .land-art { left: 0; bottom: 0; }
 .land .night, :root[data-theme="dark"] .land .day { display: none; }
 :root[data-theme="dark"] .land .night { display: block; }
 .land-extras { position: absolute; inset: 0; }
-.land .cloud { bottom: auto; animation: cloud-drift 120s linear infinite; will-change: transform; }
+.land .mill.b { opacity: 0; }
+.land .mill.a { animation: mill-a 1.4s steps(1) infinite; }
+.land .mill.b { animation: mill-b 1.4s steps(1) infinite; }
+@keyframes mill-a { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes mill-b { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 1; } }
+.hero-clouds { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.hero-clouds .cloud { position: absolute; left: 0; image-rendering: pixelated; animation: cloud-drift 160s linear infinite; will-change: transform; }
 .land .firefly {
   position: absolute;
   display: none;
@@ -264,10 +276,10 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   animation-iteration-count: infinite, infinite;
   animation-direction: normal, alternate;
 }
-:root[data-theme="dark"] .land .cloud { display: none; }
+:root[data-theme="dark"] .hero-clouds { display: none; }
 :root[data-theme="dark"] .land .firefly { display: block; }
-.land.paused .cloud, .land.paused .firefly { animation-play-state: paused; }
-@keyframes cloud-drift { from { transform: translateX(-120px); } to { transform: translateX(100vw); } }
+.hero-clouds.paused .cloud, .land.paused .firefly, .land.paused .mill { animation-play-state: paused; }
+@keyframes cloud-drift { from { transform: translateX(calc(-1 * var(--cw, 120px))); } to { transform: translateX(100vw); } }
 @keyframes fly-blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes fly-drift { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
 

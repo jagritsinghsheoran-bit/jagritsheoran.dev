@@ -459,202 +459,440 @@
   });
   if (tools.length) show(tools[0]);
 
-  /* ---------- landscape: a lake, fields and a cottage, by day and by night ----------
-     Drawn by code into a small canvas (one canvas pixel per art pixel) and scaled
-     up with crisp edges. Both versions come from the same seed, so they line up;
-     the theme only decides which one is shown. Redrawn only when the width changes. */
-  var LAND_H = 76, HORIZON = 50;
+  /* ---------- landscape ----------
+     A valley under the hero: mountains, hills, forest, a village with a windmill,
+     a lake and patchwork fields. Drawn pixel by pixel into a canvas (one canvas
+     pixel per art pixel) and scaled up with crisp edges. Day and night come from
+     the same seed, so they line up exactly; the theme only chooses which canvas
+     shows. Redrawn only when the width changes. */
+  var LAND_H = 272, HORIZON = 215; /* hero text stays above row 186 (166 on phones) */
   var LAND = {
     day: {
-      far: "#bcd9e8", farHi: "#cfe5ef", mid: "#93d1a3", midHi: "#a9dcb5",
-      tree: "#2f9460", treeHi: "#47ac74", treeDark: "#237a4c", trunk: "#8a6a4a",
-      water: "#6fc2ea", waterDeep: "#55aede", shine: "#ffffff", ripple: "#e3f6fd", shore: "#5fb876",
-      field: ["#a3d97c", "#93cf6d"], wheat: ["#efd67d", "#e2c766"],
-      wall: "#f6ecd8", roof: "#c75b48", roofDark: "#a8493a", window: "#5aa7d6", door: "#8a5a3c", glow: null,
-      orb: "#ffe48a", orbRim: "#fff1bf", spot: null,
-      flower: ["#ffffff", "#ffb3c7", "#ffe066"], fence: "#b8895a", smoke: "#e8eef0"
+      orb: "#ffe27a", orbCore: "#fff3b8", orbRim: "#fbf1c8", halo: null, orbShade: null, spot: null, bird: "#5b7584",
+      far: "#b7d4e4", farLight: "#c9e1ee", farShadow: "#a8c8da", snow: "#f6fbfe", snowShadow: "#d9e8f1", haze: "#cfe5ef",
+      hill: "#9fcdb8", hillLight: "#b6dbc8", hillShadow: "#89bfa8",
+      forest: "#6aad86", forestLight: "#80bd97", forestDark: "#58997a",
+      pine: ["#256f48", "#2f8a57", "#4aa56f"], leaf: ["#2f8550", "#43a061", "#6cc082"], trunk: ["#5e4430", "#7a5a3e"],
+      water: "#62b8e6", waterDeep: "#4aa2d6", waterLight: "#9ad4f1", shine: "#ffffff", ripple: "#d2eefb", reflect: 0.45,
+      sand: "#e2d49c", sandDark: "#cbbb80", reed: ["#4f8f45", "#6fae55"], cattail: "#8a5a3c", lily: "#3f9a50",
+      grass: ["#a3d97c", "#93cf6d", "#80c35e"], wheat: ["#f0d77e", "#e5c866", "#d3b052"], lavender: ["#b9a3e6", "#93c46a", "#a48dd9"],
+      hedge: ["#2f7f4a", "#3f9a5b", "#57b06f"],
+      path: "#e8d49d", pathEdge: "#d2bb7f", pebble: "#c8b07a",
+      wall: "#f6ecd8", wallShade: "#e0d0b3", roofA: ["#a8493a", "#c75b48", "#dc7560"], roofB: ["#4b6b8e", "#5d7fa3", "#7697bb"],
+      window: "#5aa7d6", frame: "#fbf6ea", glow: null, door: "#8a5a3c", smoke: "#eef3f5",
+      mill: "#efe4cf", millShade: "#d6c6a8", blade: "#7a5a3e", sail: "#fbf6ea",
+      fence: ["#94693f", "#b8895a"], flower: ["#ffffff", "#ffb3c7", "#ffe066", "#c7a8ff"], rock: ["#8e9895", "#aab3b0", "#c4ccc9"]
     },
     night: {
-      far: "#13233a", farHi: "#1a2d47", mid: "#163a3c", midHi: "#1c4648",
-      tree: "#0b2224", treeHi: "#102e30", treeDark: "#081a1c", trunk: "#1a1a24",
-      water: "#123150", waterDeep: "#0d2540", shine: "#f0e3a6", ripple: "#21497a", shore: "#10302f",
-      field: ["#133233", "#102c2d"], wheat: ["#2a2b25", "#24251f"],
-      wall: "#2e3850", roof: "#2a2033", roofDark: "#211a29", window: "#ffcf5e", door: "#1d1826", glow: "#4a3f2a",
-      orb: "#efe9cf", orbRim: null, spot: "#d3cdb2",
-      flower: ["#2c3a52", "#33405a", "#3a4560"], fence: "#2a2a3a", smoke: null
+      orb: "#efe9d0", orbCore: "#f7f3e2", orbRim: null, halo: "#1d3150", orbShade: "#cfc8ab", spot: "#c4bd9f", bird: null,
+      far: "#16273e", farLight: "#1d3250", farShadow: "#111f33", snow: "#33496a", snowShadow: "#283c5a", haze: "#18293f",
+      hill: "#142e39", hillLight: "#193744", hillShadow: "#102631",
+      forest: "#0f272b", forestLight: "#132f33", forestDark: "#0c2124",
+      pine: ["#081a1c", "#0b2124", "#10292c"], leaf: ["#0a1f22", "#0e272a", "#133034"], trunk: ["#121119", "#1b1a24"],
+      water: "#102e4a", waterDeep: "#0b223a", waterLight: "#173c60", shine: "#f3e6ad", ripple: "#22507e", reflect: 0.5,
+      sand: "#232c30", sandDark: "#1b2327", reed: ["#0e2a26", "#133530"], cattail: "#261f2c", lily: "#123029",
+      grass: ["#143536", "#11302f", "#0e2829"], wheat: ["#2d2e26", "#27281f", "#202119"], lavender: ["#25234a", "#11302f", "#1f1d40"],
+      hedge: ["#081b1d", "#0b2325", "#0f2b2d"],
+      path: "#252a30", pathEdge: "#1d2227", pebble: "#2c3239",
+      wall: "#2c364d", wallShade: "#232b3f", roofA: ["#1d1724", "#2a2033", "#352941"], roofB: ["#161d2b", "#1d2638", "#263149"],
+      window: "#ffcf5e", frame: "#3a3b4a", glow: "#3b3424", door: "#1a1622", smoke: null,
+      mill: "#2a3246", millShade: "#222839", blade: "#17161f", sail: "#39415a",
+      fence: ["#1f1f2b", "#2a2a3a"], flower: ["#2c3a52", "#33405a", "#3a4560", "#3f3a62"], rock: ["#1a2128", "#222b33", "#2b353e"]
     }
   };
   var BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function pack(c) { return ((255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]) >>> 0; }
+  function unpack(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255]; }
+  function mixc(a, b, t) { return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)]; }
+  function hash2(x, y) { var h = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return h - Math.floor(h); }
+  function noise1(seed) {
+    function h(i) { var v = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453; return v - Math.floor(v); }
+    return function (x) { var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return h(i) * (1 - u) + h(i + 1) * u; };
+  }
+  function fbm(n, x, oct) { var s = 0, a = 1, t = 0; for (var o = 0; o < oct; o++) { s += a * n(x); t += a; x *= 2.07; a *= 0.5; } return s / t; }
 
-  function drawLand(cv, p, W) {
-    var H = LAND_H, c = cv.getContext("2d"), r = rng(11);
+  function drawLand(cv, pal, W) {
+    var H = LAND_H, Y0 = HORIZON, x, y, i, k, dy, dx;
     cv.width = W; cv.height = H;
-    c.clearRect(0, 0, W, H);
-    function px(x, y, w, h, col) { if (!col) return; c.fillStyle = col; c.fillRect(x, y, w || 1, h || 1); }
-    function blob(cx, cy, rad, col, hi) {
-      for (var dy = -rad; dy <= rad; dy++) {
-        var half = Math.round(Math.sqrt(rad * rad - dy * dy));
-        px(cx - half, cy + dy, half * 2 + 1, 1, col);
-        if (hi && dy < 0) px(cx - half, cy + dy, 1, 1, hi);
+    var ctx = cv.getContext("2d"), img = ctx.createImageData(W, H), buf = new Uint32Array(img.data.buffer);
+    var P = {};
+    Object.keys(pal).forEach(function (key) {
+      var v = pal[key];
+      P[key] = v === null ? null : typeof v === "number" ? v : Array.isArray(v) ? v.map(rgb) : rgb(v);
+    });
+    var r = rng(11);
+    function set(px, py, c) { px = Math.round(px); py = Math.round(py); if (c && px >= 0 && py >= 0 && px < W && py < H) buf[py * W + px] = pack(c); }
+    function rect(px, py, w, h, c) { for (var j = 0; j < h; j++) for (var q = 0; q < w; q++) set(px + q, py + j, c); }
+    function get(px, py) { px = Math.max(0, Math.min(W - 1, Math.round(px))); py = Math.max(0, Math.min(H - 1, Math.round(py))); return buf[py * W + px]; }
+    function dith(px, py, t) { return BAYER[((py % 4) + 4) % 4][((px % 4) + 4) % 4] / 16 < t; }
+    /* a shaded ball, lit from the upper right: c3 = [dark, mid, light] */
+    function ball(cx, cy, rad, c3) {
+      for (var j = -rad; j <= rad; j++) for (var q = -rad; q <= rad; q++) {
+        if (q * q + j * j > rad * rad + rad * 0.6) continue;
+        var s = (j - q) / Math.max(1, rad), c = c3[1];
+        if (s < -0.55 || (s < -0.25 && dith(cx + q, cy + j, 0.5))) c = c3[2];
+        else if (s > 0.75 || (s > 0.35 && dith(cx + q, cy + j, 0.5))) c = c3[0];
+        set(cx + q, cy + j, c);
       }
     }
-    function pine(x, base, h, col, hi) {
-      for (var i = 0; i < h; i++) {
-        var w = Math.min(5, 1 + 2 * Math.floor(i / 2));
-        px(x - (w - 1) / 2, base - h + i, w, 1, col);
-        if (hi && w > 1) px(x - (w - 1) / 2, base - h + i, 1, 1, hi);
+    function pine(px, base, h, c3) {
+      set(px, base, P.trunk[0]); set(px, base - 1, P.trunk[0]);
+      var top = base - 1 - h;
+      for (var j = 0; j < h; j++) {
+        var half = Math.min(5, Math.floor(j * 0.42)) - (j % 4 === 0 && j > 3 ? 1 : 0);
+        for (var q = -half; q <= half; q++) set(px + q, top + j, q < 0 ? c3[0] : (q === half && half > 0) ? c3[2] : c3[1]);
+      }
+    }
+    function tree(px, base, rad) {
+      rect(px, base - rad, 1, rad + 1, P.trunk[0]); set(px + 1, base, P.trunk[1]);
+      ball(px, base - 2 * rad + 1, rad, P.leaf);
+      if (rad > 3) {
+        ball(px - Math.round(rad * 0.6), base - rad - 1, Math.round(rad * 0.6), P.leaf);
+        ball(px + Math.round(rad * 0.6), base - rad, Math.round(rad * 0.55), P.leaf);
+      }
+    }
+    function windowAt(px, py, w, h) {
+      if (P.glow) for (var j = -1; j <= h; j++) for (var q = -1; q <= w; q++)
+        if ((q < 0 || j < 0 || q >= w || j >= h) && dith(px + q, py + j, 0.55)) set(px + q, py + j, P.glow);
+      rect(px, py, w, h, P.window);
+      if (!P.glow) rect(px, py + h, w, 1, P.frame);
+    }
+
+    /* sun or moon, with birds by day */
+    var ox = Math.round(W * 0.8), oy = 58;
+    for (dy = -16; dy <= 16; dy++) for (dx = -16; dx <= 16; dx++) {
+      var d = Math.sqrt(dx * dx + dy * dy), oc = null;
+      if (d <= 7.5) {
+        oc = P.orb;
+        if (P.orbShade && dx < -1 && dith(ox + dx, oy + dy, (-dx - 1) / 6)) oc = P.orbShade;
+        if (!P.orbShade && d < 4.5 && dx > -3 && dy < 2) oc = P.orbCore;
+      } else if (P.orbRim && d <= 10.5) { if (dith(ox + dx, oy + dy, 1 - (d - 7.5) / 3.5)) oc = P.orbRim; }
+      else if (P.halo && d <= 15.5 && dith(ox + dx, oy + dy, (1 - (d - 7.5) / 8) * 0.6)) oc = P.halo;
+      set(ox + dx, oy + dy, oc);
+    }
+    if (P.spot) [[-3, -2, 2], [2, 1, 2], [1, -4, 1], [-1, 3, 1], [4, -2, 1]].forEach(function (s) { rect(ox + s[0], oy + s[1], s[2], s[2], P.spot); });
+    if (P.bird) [[22, 34], [29, 39], [15, 42], [48, 24], [55, 28]].forEach(function (b) {
+      [[-2, 1], [-1, 0], [0, 1], [1, 0], [2, 1]].forEach(function (q) { set(ox + b[0] + q[0], b[1] + q[1], P.bird); });
+    });
+
+    /* far mountains: lit faces, shadowed faces, snow on the peaks, haze low down */
+    var n1 = noise1(1.7), n2 = noise1(4.2), n3 = noise1(8.9);
+    function farR(px) { return Math.round(150 - 78 * Math.pow(fbm(n1, px * 0.0105 + 3, 3), 1.4)); }
+    for (x = 0; x < W; x++) {
+      var ftop = farR(x), slope = farR(x + 4) - farR(x - 4), tone = slope > 1 ? 1 : slope < -1 ? -1 : 0;
+      var snowLine = 108 + Math.round(4 * n3(x * 0.15));
+      for (y = ftop; y < Y0; y++) {
+        var depth = y - ftop, fc = P.far;
+        if (y < snowLine && depth < 12) fc = tone > 0 ? P.snow : tone < 0 ? P.snowShadow : (dith(x, y, 0.5) ? P.snow : P.snowShadow);
+        else if (depth < 14) {
+          var lt = tone > 0 ? P.farLight : tone < 0 ? P.farShadow : null;
+          if (lt && !dith(x, y, depth / 14)) fc = lt;
+        }
+        if (y > 168 && dith(x, y, (y - 168) / 40)) fc = P.haze;
+        set(x, y, fc);
       }
     }
 
-    var lakeL = Math.round(W * 0.3), lakeR = Math.round(W * 0.68), lakeCx = Math.round((lakeL + lakeR) / 2);
-    var orbX = Math.round(lakeCx + (lakeR - lakeL) * 0.2), orbY = 14;
-    var houseX = Math.min(W - 10, lakeR + 7);
-
-    /* sun or moon */
-    if (p.orbRim) blob(orbX, orbY, 7, p.orbRim);
-    blob(orbX, orbY, 5, p.orb);
-    if (p.spot) { px(orbX - 2, orbY - 1, 2, 2, p.spot); px(orbX + 2, orbY + 2, 1, 1, p.spot); px(orbX + 1, orbY - 3, 1, 1, p.spot); }
-
-    /* far mountains, then nearer hills */
-    var x, y;
+    /* rolling hills */
+    function hillR(px) { return Math.round(186 - 30 * fbm(n2, px * 0.017 + 1, 3)); }
     for (x = 0; x < W; x++) {
-      var far = Math.round(27 + 6 * Math.sin(x * 0.045 + 0.5) + 4 * Math.sin(x * 0.13 + 2) + 1.5 * Math.sin(x * 0.37));
-      px(x, far, 1, HORIZON - far, p.far);
-      px(x, far, 1, 1, p.farHi);
-    }
-    var ridge = [];
-    for (x = 0; x < W; x++) {
-      ridge[x] = Math.round(41 + 3 * Math.sin(x * 0.03 + 1.3) + 2 * Math.sin(x * 0.09));
-      px(x, ridge[x], 1, HORIZON - ridge[x], p.mid);
-      px(x, ridge[x], 1, 1, p.midHi);
+      var htop = hillR(x), hlit = hillR(x + 2) >= hillR(x - 2);
+      for (y = htop; y < Y0; y++) {
+        var hd = y - htop;
+        set(x, y, (hd < 3 || (hd < 6 && dith(x, y, 0.5))) ? (hlit ? P.hillLight : P.hillShadow) : P.hill);
+      }
+      var sp = r();
+      if (sp < 0.06) set(x, htop + 2 + Math.floor(sp * 50), P.forestDark);
     }
 
-    /* the treeline along the hills */
-    for (x = 1; x < W; x += 2 + Math.floor(r() * 3)) {
-      var kind = r(), size = r();
-      if (Math.abs(x - houseX) < 8) continue;
-      if (kind < 0.55) pine(x, ridge[x] + 3, 5 + Math.floor(size * 5), p.tree, p.treeHi);
-      else blob(x, ridge[x] - 1, 2 + Math.floor(size * 2), p.tree, p.treeHi);
+    /* a distant forest */
+    function woodR(px) { return Math.round(200 - 7 * fbm(n3, px * 0.04 + 5, 2)); }
+    for (x = 0; x < W; x++) for (y = woodR(x); y < Y0; y++) set(x, y, dith(x, y, 0.15) ? P.forestDark : P.forest);
+    for (x = 0; x < W; x += 2 + Math.floor(r() * 2)) {
+      var th = 3 + Math.floor(r() * 5), wb = woodR(x) + 1;
+      for (i = 0; i < th; i++) {
+        var hw = Math.floor(i / 2.5);
+        for (dx = -hw; dx <= hw; dx++) set(x + dx, wb - th + i, dx > 0 ? P.forestLight : dx < 0 ? P.forestDark : P.forest);
+      }
     }
 
-    /* patchwork fields in three bands, nearer bands with wider plots and thicker rows */
-    var tiers = [[HORIZON, 57, 1, 10, 24], [57, 65, 2, 16, 34], [65, H, 3, 24, 50]];
-    tiers.forEach(function (t) {
-      var x0 = -Math.floor(r() * 10);
+    /* the shore treeline, with a clearing for the village */
+    var vL = Math.round(W * 0.08), vR = Math.round(W * 0.42), VS = vR - vL;
+    var lakeL = Math.round(W * 0.46), lakeR = Math.round(W * 0.98), lakeCx = (lakeL + lakeR) / 2, lakeHalf = (lakeR - lakeL) / 2, LD = 30;
+    for (x = -3; x < W + 3; x += 3 + Math.floor(r() * 4)) {
+      var kind = r(), size = r(), jit = r();
+      if (x > vL - 2 && x < vR + 2) continue;
+      if (kind < 0.5) pine(x, Y0 + 1 - Math.floor(jit * 2), 9 + Math.floor(size * 12), P.pine);
+      else tree(x, Y0 + 1, 3 + Math.floor(size * 3));
+    }
+    [0.2, 0.45, 0.68, 0.93].forEach(function (f, n) { tree(Math.round(vL + VS * f), Y0 + 1, 4 + (n % 2)); });
+
+    /* patchwork fields: bands get taller toward you, plots wider, crop rows thicker */
+    var bands = [[Y0, 222, 1, 14, 30], [222, 231, 1, 22, 44], [231, 243, 2, 30, 60], [243, 257, 2, 44, 80], [257, H, 3, 60, 110]];
+    bands.forEach(function (b, bi) {
+      var x0 = -Math.floor(r() * 20);
       while (x0 < W) {
-        var w = t[3] + Math.floor(r() * (t[4] - t[3])), cols = r() < 0.28 ? p.wheat : p.field;
-        for (y = t[0]; y < t[1]; y++) px(x0, y, w, 1, cols[Math.floor((y - t[0]) / t[2]) % 2]);
+        var w = b[3] + Math.floor(r() * (b[4] - b[3])), pk = r();
+        var cols = pk < 0.22 ? P.wheat : (pk < 0.3 && bi > 0) ? P.lavender : P.grass;
+        for (y = b[0]; y < b[1]; y++) {
+          var row = Math.floor((y - b[0]) / b[2]);
+          for (i = 0; i < w; i++) {
+            var hs = hash2(x0 + i, y), fcol = cols[row % 2];
+            if (hs < 0.1) fcol = cols[2];
+            else if (hs > 0.94 && cols !== P.lavender) fcol = cols[(row + 1) % 2];
+            set(x0 + i, y, fcol);
+          }
+          set(x0, y, cols[2]);
+        }
         x0 += w;
       }
-      /* a hedgerow along the top of each nearer band */
-      if (t[0] > HORIZON) for (x = 0; x < W; x += 2) px(x, t[0] - (r() < 0.4 ? 1 : 0), 2, 2, p.treeDark);
-    });
-
-    /* the lake, its shore, shimmer and the reflection of the sun or moon */
-    for (y = 0; y < 10; y++) {
-      var half = Math.round((lakeR - lakeL) / 2 * Math.sqrt(1 - Math.pow(y / 10, 2)));
-      px(lakeCx - half - 1, HORIZON + y, half * 2 + 3, 1, p.shore);
-      px(lakeCx - half, HORIZON + y, half * 2 + 1, 1, y < 2 ? p.waterDeep : p.water);
-      var ref = orbX - 1 + Math.floor(r() * 3), len = 1 + Math.floor(r() * 3);
-      if (y > 0 && ref > lakeCx - half && ref + len < lakeCx + half && y % 2 === 1) px(ref, HORIZON + y, len, 1, p.shine);
-    }
-    px(lakeCx - 4, HORIZON + 10, 9, 1, p.shore);
-    for (var s = 0; s < Math.round((lakeR - lakeL) / 6); s++) {
-      var sy = 2 + Math.floor(r() * 7), shalf = Math.round((lakeR - lakeL) / 2 * Math.sqrt(1 - Math.pow(sy / 10, 2))) - 3;
-      var sx = lakeCx - shalf + Math.floor(r() * shalf * 2);
-      if (Math.abs(sx - orbX) > 3 && r() < 0.7) px(sx, HORIZON + sy, 2, 1, p.ripple);
-    }
-
-    /* the cottage on the far shore */
-    var b = HORIZON + 2;
-    px(houseX - 4, b - 5, 9, 5, p.wall);
-    [[3, 9], [7, 8], [9, 7], [11, 6]].forEach(function (row) { px(houseX - (row[0] - 1) / 2, b - row[1], row[0], 1, p.roof); });
-    px(houseX - 5, b - 6, 11, 1, p.roofDark);
-    px(houseX + 3, b - 10, 1, 2, p.roofDark);
-    px(houseX - 3, b - 4, 2, 2, p.window);
-    if (p.glow) { px(houseX - 4, b - 4, 1, 2, p.glow); px(houseX - 3, b - 2, 2, 1, p.glow); }
-    px(houseX + 1, b - 3, 2, 3, p.door);
-    if (p.smoke) { px(houseX + 4, b - 12, 1, 1, p.smoke); px(houseX + 5, b - 14, 2, 1, p.smoke); px(houseX + 7, b - 16, 1, 1, p.smoke); }
-
-    /* flowers and a fence in the foreground */
-    for (s = 0; s < Math.round(W / 5); s++) px(Math.floor(r() * W), 67 + Math.floor(r() * 7), 1, 1, p.flower[Math.floor(r() * 3)]);
-    var fenceEnd = Math.round(W * 0.26);
-    for (x = 2; x < fenceEnd; x += 6) px(x, H - 14, 1, 6, p.fence);
-    px(0, H - 13, fenceEnd, 1, p.fence);
-    px(0, H - 11, fenceEnd, 1, p.fence);
-
-    /* one big tree in front, to the right */
-    var tx = Math.round(W * 0.86);
-    px(tx, H - 13, 2, 8, p.trunk);
-    blob(tx + 1, H - 18, 6, p.tree, p.treeHi);
-    blob(tx - 3, H - 15, 3, p.treeDark);
-
-    /* the last rows dissolve into the page with an ordered dither */
-    for (y = H - 6; y < H; y++) {
-      var keep = (H - y) / 7;
-      for (x = 0; x < W; x++) if (BAYER[y % 4][x % 4] / 16 >= keep) c.clearRect(x, y, 1, 1);
-    }
-  }
-
-  var CLOUDS = [
-    ["....####..........", "..########..####..", ".################.", "##################", ".oooooooooooooooo."],
-    ["...######....", ".##########..", "#############", ".ooooooooooo."],
-    [".....###.......", "..#########.##.", ".##############", "###############", "..ooooooooooo.."]
-  ];
-  function drawCloud(rows) {
-    var cv = document.createElement("canvas"), c = cv.getContext("2d");
-    cv.width = rows[0].length; cv.height = rows.length;
-    rows.forEach(function (row, y) {
-      for (var x = 0; x < row.length; x++) {
-        if (row[x] === ".") continue;
-        c.fillStyle = row[x] === "#" ? "#ffffff" : "#e2eef4";
-        c.fillRect(x, y, 1, 1);
+      if (bi > 0) for (x = 0; x < W; x += 1 + b[2]) {
+        var bj = r();
+        if (n3(x * 0.045 + bi * 17) < 0.5) continue; /* hedgerows come and go */
+        ball(x, b[0] - (bj < 0.4 ? 1 : 0), 1 + Math.floor(bi / 2), P.hedge);
+        if (bj > 0.985) tree(x, b[0], 2 + Math.floor(bi / 2));
       }
     });
-    return cv;
+
+    /* the lake: mirrors what stands above it, then ripples, sand and reeds */
+    function halfAt(row) { return lakeHalf * Math.sqrt(Math.max(0, 1 - Math.pow(row / LD, 2))) + 2 * (n2(row * 0.4 + 9) - 0.5); }
+    for (dy = 0; dy < LD; dy++) {
+      var lw = halfAt(dy), ly = Y0 + dy;
+      for (x = Math.ceil(lakeCx - lw); x <= Math.floor(lakeCx + lw); x++) {
+        var wbase = dy < 2 ? P.waterDeep : P.water;
+        var wob = dy > 4 ? Math.round(Math.sin(dy * 1.7 + x * 0.11)) : 0;
+        var src = get(x + wob, Y0 - 1 - dy), wc;
+        if (!src) wc = mixc(P.waterLight, wbase, Math.min(1, dy / LD * 1.4));
+        else wc = mixc(unpack(src), wbase, Math.min(1, P.reflect + 0.35 * dy / LD));
+        if (dy % 6 === 4 && dith(x, ly, 0.5)) wc = mixc(wc, P.waterLight, 0.35);
+        set(x, ly, wc);
+      }
+      set(Math.ceil(lakeCx - lw) - 1, ly, P.sand);
+      set(Math.floor(lakeCx + lw) + 1, ly, P.sand);
+    }
+    var lastW = halfAt(LD - 1);
+    for (x = Math.ceil(lakeCx - lastW); x <= Math.floor(lakeCx + lastW); x++) {
+      set(x, Y0 + LD, P.sand);
+      if (dith(x, Y0 + LD + 1, 0.5)) set(x, Y0 + LD + 1, P.sandDark);
+    }
+    for (dy = 1; dy < LD; dy++) {
+      var ra = r(), rb = r(), rc = r(), rw = halfAt(dy);
+      if (ox < lakeCx - rw + 2 || ox > lakeCx + rw - 2) continue;
+      if (dy % 2 === 1 || ra < 0.35) {
+        var len = 1 + Math.floor(dy / 7) + Math.floor(rb * 3);
+        rect(ox - Math.floor(len / 2) + Math.round((rc - 0.5) * 3), Y0 + dy, len, 1, P.shine);
+      }
+    }
+    for (k = 0; k < Math.round(lakeHalf / 2); k++) {
+      var rdy = 2 + Math.floor(r() * (LD - 4)), rx = lakeCx + (r() * 2 - 1) * halfAt(rdy) * 0.8, rl = 2 + Math.floor(r() * 4);
+      if (Math.abs(rx - ox) > 6) rect(rx, Y0 + rdy, rl, 1, P.ripple);
+    }
+    for (k = 0; k < 6; k++) {
+      var pdy = 6 + Math.floor(r() * 20), side = r() < 0.5 ? -1 : 1, pf = 0.6 + r() * 0.25;
+      var pxl = Math.round(lakeCx + side * halfAt(pdy) * pf);
+      rect(pxl, Y0 + pdy, 2, 1, P.lily); set(pxl + 2, Y0 + pdy, P.lily);
+    }
+    [[lakeL + 1, 1], [lakeR - 1, -1]].forEach(function (end) {
+      for (var q = 0; q < 10; q++) {
+        var ry = Y0 + 3 + Math.floor(r() * 12), rxx = end[0] + end[1] * Math.floor(r() * 12), rh = 4 + Math.floor(r() * 6), tail = r();
+        for (var j = 0; j < rh; j++) set(rxx, ry - j, j < 2 ? P.reed[0] : P.reed[1]);
+        if (tail < 0.5) rect(rxx, ry - rh - 1, 1, 2, P.cattail);
+      }
+    });
+    if (W > 260) {
+      var dkx = Math.round(lakeCx - lakeHalf * 0.2);
+      for (y = Y0 + LD - 12; y <= Y0 + LD + 1; y++) rect(dkx, y, 5, 1, y % 3 === 0 ? P.fence[0] : P.fence[1]);
+      [[-1, -12], [5, -12], [-1, -6], [5, -6]].forEach(function (q) { rect(dkx + q[0], Y0 + LD + q[1], 1, 2, P.fence[0]); });
+    }
+
+    /* the village: a windmill and three houses */
+    function house(cx, base, w, h, roof, front) {
+      var x0 = cx - Math.floor(w / 2), q, j;
+      rect(x0, base - h, w, h, P.wall);
+      rect(x0 + w - 2, base - h, 2, h, P.wallShade);
+      if (front) {
+        var rh = Math.ceil((w + 2) / 2);
+        for (j = 0; j < rh; j++) for (q = -(j + 1); q < j + 1; q++)
+          set(cx + q, base - h - rh + j, (q === -(j + 1) || q === j) ? roof[0] : q >= 0 ? roof[2] : roof[1]);
+        windowAt(cx - 1, base - h - 3, 2, 2);
+        windowAt(x0 + 2, base - h + 2, 2, 2);
+        rect(x0 + w - 5, base - 5, 3, 5, P.door);
+      } else {
+        for (j = 0; j < 5; j++) {
+          var inset = 4 - j;
+          rect(x0 - 1 + inset, base - h - 5 + j, w + 2 - inset * 2, 1, j === 0 ? roof[2] : (j % 2 ? roof[1] : roof[0]));
+        }
+        rect(x0 + w - 4, base - h - 8, 2, 4, P.roofA ? roof[0] : roof[0]);
+        if (P.smoke) [[0, -10], [1, -12], [0, -14], [2, -16], [3, -18]].forEach(function (s, n) { if (n % 2 === 0 || P.smoke) set(x0 + w - 3 + s[0], base - h + s[1], P.smoke); });
+        for (q = x0 + 2; q < x0 + w - 6; q += 5) windowAt(q, base - h + 2, 2, 3);
+        rect(x0 + w - 5, base - 5, 3, 5, P.door);
+      }
+      rect(x0, base, w, 1, P.hedge[0]);
+    }
+    var mx = Math.round(vL + VS * 0.08), mb = Y0 + 5, mh = 26;
+    for (i = 0; i < mh; i++) {
+      var mhw = 3 + Math.floor(i / 9);
+      rect(mx - mhw, mb - mh + i, mhw * 2 + 1, 1, P.mill);
+      rect(mx + mhw - 1, mb - mh + i, 2, 1, P.millShade);
+    }
+    [[2, 3], [3, 2], [4, 1]].forEach(function (c, n) { rect(mx - c[0], mb - mh - c[1], c[0] * 2 + 1, 1, P.roofA[n === 0 ? 2 : 1]); });
+    rect(mx - 1, mb - 5, 3, 5, P.door);
+    windowAt(mx - 1, mb - mh + 9, 2, 2);
+    house(Math.round(vL + VS * 0.32), Y0 + 4, 18, 9, P.roofA, false);
+    house(Math.round(vL + VS * 0.56), Y0 + 4, 11, 8, P.roofB, true);
+    house(Math.round(vL + VS * 0.8), Y0 + 4, 14, 8, P.roofA, false);
+
+    /* a dirt path winding down from the village */
+    var p0 = vL + VS * 0.62, p1 = W * 0.36;
+    for (y = Y0 + 5; y < H; y++) {
+      var t = (y - Y0) / (H - Y0), pc = p0 + (p1 - p0) * t + Math.sin(t * 3.2) * W * 0.04, pw = 2 + t * 20;
+      for (x = Math.round(pc - pw / 2); x <= Math.round(pc + pw / 2); x++) {
+        var edge = x <= Math.round(pc - pw / 2) || x >= Math.round(pc + pw / 2);
+        set(x, y, edge ? P.pathEdge : hash2(x, y) < 0.06 ? P.pebble : P.path);
+      }
+    }
+
+    /* foreground: a fence, rocks, flowers and grass, and one big tree */
+    var fenceEnd = Math.round(p1 - 14);
+    var fy = H - 30;
+    for (x = 1; x < fenceEnd; x += 9) { rect(x, fy, 2, 11, P.fence[1]); set(x, fy, P.fence[0]); rect(x, fy + 10, 2, 1, P.fence[0]); }
+    rect(0, fy + 2, fenceEnd, 1, P.fence[1]); rect(0, fy + 3, fenceEnd, 1, P.fence[0]);
+    rect(0, fy + 6, fenceEnd, 1, P.fence[1]); rect(0, fy + 7, fenceEnd, 1, P.fence[0]);
+    [[lakeL + 6, Y0 + LD + 3, 3], [lakeL + 12, Y0 + LD + 4, 2], [Math.round(W * 0.6), H - 20, 3]].forEach(function (rk) { ball(rk[0], rk[1], rk[2], P.rock); });
+    for (k = 0; k < Math.round(W / 2); k++) {
+      var fx = Math.floor(r() * W), fly = H - 28 + Math.floor(r() * 28), fk = r(), fcl = Math.floor(r() * 4);
+      if (fk < 0.55) { set(fx, fly, P.grass[2]); set(fx - 1, fly - 1, P.grass[2]); set(fx + 1, fly - 1, P.grass[2]); }
+      else { set(fx, fly, P.grass[2]); set(fx, fly - 1, P.flower[fcl]); }
+    }
+    var tx = Math.round(W * 0.9);
+    rect(tx - 2, H - 38, 5, 34, P.trunk[1]); rect(tx - 2, H - 38, 1, 34, P.trunk[0]); rect(tx - 4, H - 6, 9, 2, P.trunk[0]);
+    [[tx, H - 52, 16], [tx - 12, H - 44, 11], [tx + 12, H - 45, 12], [tx - 4, H - 64, 11], [tx + 7, H - 60, 10]].forEach(function (b) { ball(b[0], b[1], b[2], P.leaf); });
+
+    /* the last rows dissolve into the page */
+    for (y = H - 14; y < H; y++) {
+      var keep = (H - y) / 15;
+      for (x = 0; x < W; x++) if (!dith(x, y, keep)) buf[y * W + x] = 0;
+    }
+    ctx.putImageData(img, 0, 0);
+    return { hubX: mx, hubY: mb - mh - 1 };
+  }
+
+  /* windmill sails: two frames, upright and diagonal, swapped in turn */
+  function drawSails(cv, pal, diag) {
+    var S = 31, c = cv.getContext("2d");
+    cv.width = cv.height = S;
+    for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
+      var px = x - 15, py = y - 15;
+      for (var a = 0; a < 4; a++) {
+        var ang = a * Math.PI / 2 + (diag ? Math.PI / 4 : 0);
+        var u = px * Math.cos(ang) + py * Math.sin(ang), v = -px * Math.sin(ang) + py * Math.cos(ang);
+        if (u < 1 || u > 15) continue;
+        if (Math.abs(v) <= 0.5) { c.fillStyle = pal.blade; c.fillRect(x, y, 1, 1); break; }
+        if (u >= 4 && v > 0.5 && v <= 3.6) { c.fillStyle = Math.round(u) % 3 === 0 ? pal.blade : pal.sail; c.fillRect(x, y, 1, 1); break; }
+      }
+    }
+    c.fillStyle = pal.blade;
+    c.fillRect(14, 14, 3, 3);
+  }
+
+  /* puffy clouds, white on top and blue-grey underneath */
+  function drawCloud(cv, w) {
+    var h = Math.round(w * 0.34), c = cv.getContext("2d");
+    cv.width = w; cv.height = h;
+    var bumps = [[0.24, 0.64, 0.3], [0.45, 0.46, 0.44], [0.67, 0.52, 0.38], [0.84, 0.68, 0.24]];
+    for (var y = 0; y < Math.round(h * 0.9); y++) for (var x = 0; x < w; x++) {
+      var inside = bumps.some(function (b) { var dx = x - b[0] * w, dy = (y - b[1] * h) * 1.15; return dx * dx + dy * dy <= Math.pow(b[2] * h * 1.1, 2); });
+      if (!inside) continue;
+      c.fillStyle = y > h * 0.66 ? "#d9e8f1" : y > h * 0.55 && BAYER[y % 4][x % 4] < 8 ? "#d9e8f1" : y < h * 0.38 ? "#ffffff" : "#f3f8fb";
+      c.fillRect(x, y, 1, 1);
+    }
   }
 
   var land = document.querySelector(".land");
   if (land) {
-    var landDay = document.createElement("canvas"), landNight = document.createElement("canvas");
-    landDay.className = "day"; landNight.className = "night";
+    var landHero = land.closest(".hero");
+    var art = {}, landWidth = 0;
+    ["day", "night"].forEach(function (mode) {
+      art[mode] = document.createElement("canvas");
+      art[mode].className = "land-art " + mode;
+      land.appendChild(art[mode]);
+    });
+    var sails = [];
+    ["day", "night"].forEach(function (mode) {
+      ["a", "b"].forEach(function (frame) {
+        var cv = document.createElement("canvas");
+        cv.className = "mill " + mode + " " + frame;
+        drawSails(cv, LAND[mode], frame === "b");
+        sails.push(cv);
+        land.appendChild(cv);
+      });
+    });
     var extras = document.createElement("div");
     extras.className = "land-extras";
-    land.appendChild(landDay); land.appendChild(landNight); land.appendChild(extras);
-    var landWidth = 0;
+    land.appendChild(extras);
+    var clouds = document.createElement("div");
+    clouds.className = "hero-clouds";
+    clouds.setAttribute("aria-hidden", "true");
+    if (landHero) landHero.insertBefore(clouds, landHero.firstChild);
+
+    var drawn = {}, idleTimer = 0;
+    var ensureDrawn = function (mode) {
+      if (drawn[mode] || !landWidth) return;
+      drawn[mode] = true;
+      drawLand(art[mode], LAND[mode], landWidth);
+    };
+    /* a theme switch before the idle draw: draw the new version first */
+    new MutationObserver(function () {
+      ensureDrawn(root.getAttribute("data-theme") === "dark" ? "night" : "day");
+    }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     var layoutLand = function () {
       var dpr = window.devicePixelRatio || 1;
-      var unit = Math.max(2, Math.round((innerWidth < 600 ? 3 : 4) * dpr)) / dpr; /* whole device pixels per art pixel */
+      var unit = Math.max(2, Math.round(2 * dpr)) / dpr; /* whole device pixels per art pixel */
       var W = Math.ceil(land.clientWidth / unit);
       if (W === landWidth) return;
       landWidth = W;
-      drawLand(landDay, LAND.day, W);
-      drawLand(landNight, LAND.night, W);
-      [landDay, landNight].forEach(function (cv) { cv.style.width = W * unit + "px"; cv.style.height = LAND_H * unit + "px"; });
+      /* draw the version on screen now and the other one when the browser is idle */
+      var shown = root.getAttribute("data-theme") === "dark" ? "night" : "day", other = shown === "day" ? "night" : "day";
+      drawn = {};
+      var hub = drawLand(art[shown], LAND[shown], W);
+      drawn[shown] = true;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () { ensureDrawn(other); }, 1200);
+      ["day", "night"].forEach(function (mode) { art[mode].style.width = W * unit + "px"; art[mode].style.height = LAND_H * unit + "px"; });
+      sails.forEach(function (cv) {
+        cv.style.width = cv.style.height = 31 * unit + "px";
+        cv.style.left = (hub.hubX - 15) * unit + "px";
+        cv.style.top = (hub.hubY - 15) * unit + "px";
+      });
       land.style.height = LAND_H * unit + "px";
       land.style.setProperty("--horizon-at", (HORIZON / LAND_H * 100) + "%");
+      if (landHero) landHero.style.setProperty("--land-clear", (LAND_H - (innerWidth < 600 ? 166 : 186)) * unit + "px");
 
       /* clouds by day and fireflies by night; both move with transforms only */
       extras.innerHTML = "";
+      clouds.innerHTML = "";
       var r = rng(5);
-      CLOUDS.forEach(function (rows, i) {
-        var cv = drawCloud(rows);
+      [56, 36, 48].forEach(function (w, n) {
+        var cv = document.createElement("canvas");
+        drawCloud(cv, w);
         cv.className = "cloud";
-        cv.style.width = rows[0].length * unit + "px";
-        cv.style.height = rows.length * unit + "px";
-        cv.style.top = (2 + i * 6 + Math.floor(r() * 4)) * unit + "px";
-        cv.style.animationDuration = (110 + i * 35) + "s";
-        cv.style.animationDelay = -(r() * 120) + "s";
-        extras.appendChild(cv);
+        cv.style.width = w * unit + "px";
+        cv.style.height = cv.height * unit + "px";
+        cv.style.top = (5 + n * 17 + Math.floor(r() * 5)) * unit + "px";
+        cv.style.setProperty("--cw", w * unit + "px");
+        cv.style.animationDuration = (150 + n * 40) + "s";
+        cv.style.animationDelay = -(r() * 150) + "s";
+        clouds.appendChild(cv);
       });
-      for (var i = 0; i < 10; i++) {
+      for (var n = 0; n < 16; n++) {
         var fly = document.createElement("i");
         fly.className = "firefly";
         fly.style.width = fly.style.height = unit + "px";
-        fly.style.left = (4 + r() * 92) + "%";
-        fly.style.top = ((HORIZON + 6 + r() * 16) * unit) + "px";
-        fly.style.setProperty("--dx", Math.round((r() - 0.5) * 16 * unit) + "px");
-        fly.style.setProperty("--dy", Math.round(-r() * 8 * unit) + "px");
+        fly.style.left = (3 + r() * 94) + "%";
+        fly.style.top = ((HORIZON + 6 + r() * 70) * unit) + "px";
+        fly.style.setProperty("--dx", Math.round((r() - 0.5) * 20 * unit) + "px");
+        fly.style.setProperty("--dy", Math.round(-r() * 10 * unit) + "px");
         fly.style.animationDuration = (3 + r() * 3).toFixed(1) + "s, " + (7 + r() * 6).toFixed(1) + "s";
         fly.style.animationDelay = -(r() * 6).toFixed(1) + "s, " + -(r() * 6).toFixed(1) + "s";
         extras.appendChild(fly);
@@ -665,7 +903,7 @@
     window.addEventListener("resize", function () { clearTimeout(landTimer); landTimer = setTimeout(layoutLand, 150); });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { land.classList.toggle("paused", !e.isIntersecting); });
+        entries.forEach(function (e) { land.classList.toggle("paused", !e.isIntersecting); clouds.classList.toggle("paused", !e.isIntersecting); });
       }).observe(land);
     }
   }
