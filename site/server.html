@@ -6,58 +6,95 @@
 <title>How this page reached you · Jagrit Singh Sheoran</title>
 <meta name="description" content="What my C++ HTTPS server does between you typing an address and the page appearing.">
 <meta name="theme-color" content="#16213a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2316213a'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='13' text-anchor='middle' fill='%23ece8df' letter-spacing='0.5'%3EJSS%3C/text%3E%3C/svg%3E">
+<script>
+  /* pick the theme before anything is drawn, so there is no flash */
+  (function () {
+    var d = document.documentElement, t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", t);
+    d.classList.add("js");
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2316213a'/%3E%3Cpath fill='%23d9a441' d='M9 3h3v8h-1v1H6v-1H5V9h2v1h2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono&display=swap">
 <link rel="stylesheet" href="/style.css">
+<script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js" defer></script>
+<script src="/site.js" defer></script>
 </head>
 <body>
 
-<header class="band">
+<header class="band hero">
+  <div class="sky" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="topnav">
-      <a href="/" class="monogram" aria-label="Home">jss</a>
-      <span class="links">
-        <a href="/">Home</a>
-        <a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server">Source</a>
-      </span>
+      <a href="/" class="monogram" aria-label="Home">JSS</a>
+      <div class="right">
+        <a class="navlink" href="/">Home</a>
+        <a class="navlink" href="https://github.com/jagritsinghsheoran-bit/cpp-https-server">Source</a>
+        <!-- theme switch: Uiverse.io by Galahhad, MIT (see style.css) -->
+        <label class="theme-switch" title="Light or dark">
+          <input type="checkbox" class="theme-switch__checkbox" id="theme-toggle" aria-label="Dark mode">
+          <div class="theme-switch__container">
+            <div class="theme-switch__clouds"></div>
+            <div class="theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <div class="theme-switch__circle-container">
+              <div class="theme-switch__sun-moon-container">
+                <div class="theme-switch__moon">
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
     </nav>
 
     <h1 class="page-title">How this page reached you</h1>
-    <p class="motto">What my server did between you typing the address and this page appearing.</p>
+    <p class="motto">What my server did between you typing the address and this page appearing.<span class="cursor" aria-hidden="true"></span></p>
 
     <section class="visit" aria-live="polite">
-      <p class="visit-head" id="visit-head">This page was served by an HTTPS server I wrote in C++.</p>
-      <div class="bar" id="bar" hidden></div>
+      <p class="visit-head" id="visit-head" data-headline="Your request for this page took %.">This page was served by an HTTPS server I wrote in C++.</p>
+      <div class="bar notched" id="bar" hidden></div>
       <ul class="legend" id="legend"></ul>
-      <p class="visit-note" id="visit-note">The steps below follow the same colours.</p>
+      <div class="visit-foot">
+        <button class="key" type="button" id="again"><span class="button_top">Send another request</span></button>
+        <p class="visit-note" id="visit-note">The steps below follow the same colours.</p>
+      </div>
     </section>
   </div>
 </header>
 
 <main class="wrap">
   <div class="article">
-    <p class="intro">I wanted to understand what actually happens when a browser asks for a page, so I wrote the server myself: about 1,700 lines of C++23 on top of the Linux socket API. The HTTP parsing, the file handling and the threading are mine. The encryption is OpenSSL, because writing my own would be a bad idea.</p>
-    <p>Here is the path your request took, in order. The colour of each step matches its part of the bar above.</p>
+    <p class="intro reveal">I wanted to understand what actually happens when a browser asks for a page, so I wrote the server myself: about 1,700 lines of C++23 on top of the Linux socket API. The HTTP parsing, the file handling and the threading are mine. The encryption is OpenSSL, because writing my own would be a bad idea.</p>
+    <p class="reveal">Here is the path your request took, in order. The colour of each step matches its part of the bar above.</p>
 
     <ol class="steps">
-      <li class="p-connect">
+      <li class="p-connect reveal">
         <h3>A connection arrives</h3>
         <p class="who">The main thread</p>
         <p>Your browser looked up the address and opened a TCP connection to port 443. The server’s main thread spends its life waiting in <code>accept()</code>. When your connection came in, it got a new socket for it, turned off Nagle’s algorithm (more on that below) and put it in a queue.</p>
       </li>
-      <li class="p-connect">
+      <li class="p-connect reveal">
         <h3>A worker picks it up</h3>
         <p class="who">The thread pool</p>
         <p>A fixed set of worker threads sleep on a condition variable until the queue has something in it. One woke up and took your socket. Sockets are wrapped in a move-only type, so exactly one thread owns your connection, and it closes itself when that thread is done with it.</p>
       </li>
-      <li class="p-tls">
+      <li class="p-tls reveal">
         <h3>The TLS handshake</h3>
         <p class="who">The worker, through OpenSSL</p>
         <p>Before anything readable is exchanged, the worker and your browser agree on keys: TLS 1.3 if your browser supports it, 1.2 at the oldest. The certificate is loaded once at startup. A plain <code>http://</code> request gets no answer at all. Browsers never send one here anyway: every <code>.dev</code> domain is on the HSTS preload list, so they go straight to HTTPS.</p>
       </li>
-      <li class="p-wait">
+      <li class="p-wait reveal">
         <h3>Reading the request</h3>
         <p class="who">The worker, in the net library</p>
         <p>TCP delivers a stream of bytes, not messages, so a request can arrive in pieces. The server keeps reading until it sees the blank line that ends the headers. It gives up after 8 KiB (<code>431</code>) or 5 seconds of silence. Your browser sent something like this:</p>
@@ -67,17 +104,17 @@ User-Agent: <span data-r="ua">Mozilla/5.0 (...)</span>
 Accept: text/html,...
 <span class="d">(blank line)</span></code></pre>
       </li>
-      <li class="p-wait">
+      <li class="p-wait reveal">
         <h3>Parsing it</h3>
         <p class="who">The worker, in the http library</p>
         <p>The first line has to be exactly a method, a target and a version, separated by single spaces. Only <code>GET</code> and <code>HEAD</code> are served; the other standard methods get <code>501</code>. An HTTP/1.1 request needs exactly one <code>Host</code> header. Anything malformed gets <code>400</code>. The parser works on views into the buffer, so nothing is copied until it is known to be valid.</p>
       </li>
-      <li class="p-wait">
+      <li class="p-wait reveal">
         <h3>Finding the file</h3>
         <p class="who">The worker, in the files library</p>
         <p>The path is percent-decoded (<code>%20</code> becomes a space) and the query string is dropped. Then it is checked before it touches the disk: a <code>..</code> segment gets <code>403</code>, a name starting with a dot gets <code>404</code> (so <code>.git</code> doesn’t seem to exist), and the final path, with symlinks resolved, has to still be inside the site folder. A directory is served as its <code>index.html</code>.</p>
       </li>
-      <li class="p-receive">
+      <li class="p-receive reveal">
         <h3>The response</h3>
         <p class="who">The worker, through OpenSSL</p>
         <p>The server picks a <code>Content-Type</code> from the file extension, counts the bytes and sends this, followed by the file. These are the real values it sent you:</p>
@@ -89,126 +126,62 @@ Connection: <span data-h="connection">keep-alive</span></code></pre>
       </li>
     </ol>
 
-    <h2>One bug worth telling</h2>
-    <p>After adding TLS, 100 KiB files over a single connection were oddly slow: about 205 a second, with nearly every request taking 36 ms. Smaller and larger files were fine.</p>
-    <p>The cause was Nagle’s algorithm. OpenSSL sends a response as several TLS records, each its own <code>send()</code>. The kernel held the last small one back, waiting for an acknowledgement that the client was itself delaying for up to 40 ms. Setting <code>TCP_NODELAY</code> on each connection fixed it: 27 times faster.</p>
-    <table>
+    <h2 class="reveal">One bug worth telling</h2>
+    <p class="reveal">After adding TLS, 100 KiB files over a single connection were oddly slow: about 205 a second, with nearly every request taking 36 ms. Smaller and larger files were fine.</p>
+    <p class="reveal">The cause was Nagle’s algorithm. OpenSSL sends a response as several TLS records, each its own <code>send()</code>. The kernel held the last small one back, waiting for an acknowledgement that the client was itself delaying for up to 40 ms. Setting <code>TCP_NODELAY</code> on each connection fixed it: 27 times faster.</p>
+    <table class="reveal">
       <tr><th>100 KiB, one connection</th><th class="n">Requests/s</th><th class="n">p90 latency</th></tr>
       <tr><td>Before</td><td class="n">205</td><td class="n">35.96 ms</td></tr>
       <tr><td>With <code>TCP_NODELAY</code></td><td class="n">5,542</td><td class="n">0.19 ms</td></tr>
     </table>
 
-    <h2>How fast</h2>
-    <p>Measured with <code>wrk</code> on my laptop: Release build, 100 connections, a new connection per request, the median of three 30-second runs, with the server and the load generator pinned to separate cores.</p>
-    <figure class="chart">
+    <h2 class="reveal">How fast</h2>
+    <p class="reveal">Measured with <code>wrk</code> on my laptop: Release build, 100 connections, a new connection per request, the median of three 30-second runs, with the server and the load generator pinned to separate cores.</p>
+    <figure class="chart reveal">
       <svg viewBox="0 0 640 214" role="img" aria-label="Single-threaded server against a 4-worker thread pool: 1 KiB files 45,349 against 94,276 requests a second, 100 KiB files 754 against 2,212 MB/s, 10 MiB files 660 against 2,662 MB/s.">
-        <g font-family="Cormorant Garamond, Georgia, serif" font-size="18" font-weight="500" fill="#24221e">
+        <g font-family="Pixelify Sans, monospace" font-size="15">
           <text x="0" y="41">1 KiB</text>
-          <rect x="96" y="20" width="202" height="17" rx="2" fill="#c9c1b0"/>
-          <text x="306" y="34" fill="#6b665c">45,349 req/s</text>
-          <rect x="96" y="42" width="420" height="17" rx="2" fill="#16213a"/>
+          <rect class="base" x="96" y="20" width="202" height="17"/>
+          <text class="dim" x="306" y="34">45,349 req/s</text>
+          <rect class="pool" x="96" y="42" width="420" height="17"/>
           <text x="524" y="56">94,276 req/s</text>
 
           <text x="0" y="111">100 KiB</text>
-          <rect x="96" y="90" width="143" height="17" rx="2" fill="#c9c1b0"/>
-          <text x="247" y="104" fill="#6b665c">754 MB/s</text>
-          <rect x="96" y="112" width="420" height="17" rx="2" fill="#16213a"/>
+          <rect class="base" x="96" y="90" width="143" height="17"/>
+          <text class="dim" x="247" y="104">754 MB/s</text>
+          <rect class="pool" x="96" y="112" width="420" height="17"/>
           <text x="524" y="126">2,212 MB/s</text>
 
           <text x="0" y="181">10 MiB</text>
-          <rect x="96" y="160" width="104" height="17" rx="2" fill="#c9c1b0"/>
-          <text x="208" y="174" fill="#6b665c">660 MB/s</text>
-          <rect x="96" y="182" width="420" height="17" rx="2" fill="#16213a"/>
+          <rect class="base" x="96" y="160" width="104" height="17"/>
+          <text class="dim" x="208" y="174">660 MB/s</text>
+          <rect class="pool" x="96" y="182" width="420" height="17"/>
           <text x="524" y="196">2,662 MB/s</text>
         </g>
       </svg>
       <figcaption>Light: one thread. Dark: a pool of 4 workers on 4 cores. 2.1, 2.9 and 4.0 times faster.</figcaption>
     </figure>
-    <p>Large files scale almost perfectly, because the work is copying bytes and four workers copy in parallel. Small files stop at about twice as fast, because then the limit is the main thread accepting connections and the cost of opening each one. The full method and every run are in the <a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server/blob/main/docs/benchmarks.md">benchmark notes</a>.</p>
+    <p class="reveal">Large files scale almost perfectly, because the work is copying bytes and four workers copy in parallel. Small files stop at about twice as fast, because then the limit is the main thread accepting connections and the cost of opening each one. The full method and every run are in the <a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server/blob/main/docs/benchmarks.md">benchmark notes</a>.</p>
 
-    <h2>What it doesn’t do</h2>
-    <p>This site is shaped around the server’s limits. It sends no caching headers and no compression, and every new connection costs a handshake, so the site is two pages and one stylesheet. It also reads each file whole into memory, listens on IPv4 only, and needs a restart when the certificate renews. Some of that is next: an <code>epoll</code> event loop to compare against the thread pool, then caching headers and <code>sendfile()</code>.</p>
-    <p>The <a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server">README</a> goes through all of it in more detail.</p>
+    <h2 class="reveal">What it doesn’t do</h2>
+    <p class="reveal">This site is shaped around the server’s limits. It sends no caching headers and no compression, and every new connection costs a handshake, so the site is two pages, one stylesheet and one script. It also reads each file whole into memory, listens on IPv4 only, and needs a restart when the certificate renews. Some of that is next: an <code>epoll</code> event loop to compare against the thread pool, then caching headers and <code>sendfile()</code>.</p>
+    <div class="keys reveal" style="margin-bottom: 5rem">
+      <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-https-server"><span class="button_top">Read the README</span></a>
+      <a class="key" href="/"><span class="button_top">Back to the start</span></a>
+    </div>
   </div>
 </main>
 
-<footer class="wrap">
-  <p><a href="/">Back to the start</a></p>
+<footer class="band">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="bigmark" aria-hidden="true">JSS</div>
+    <div class="footline">
+      <span>Served by my own HTTPS server, with no framework and no build step.</span>
+      <a href="/">Back to the start</a>
+    </div>
+  </div>
 </footer>
 
-<script>
-/* The timing bar: real numbers for this visit, from the browser's Navigation Timing API. */
-(function () {
-  function fmt(ms) { return ms < 10 ? ms.toFixed(1) : String(Math.round(ms)); }
-
-  function drawVisit() {
-    var bar = document.getElementById("bar");
-    var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (!bar || !n || !n.responseEnd || location.protocol !== "https:") return;
-
-    var tlsStart = n.secureConnectionStart > 0 ? n.secureConnectionStart : n.connectEnd;
-    var phases = [
-      ["lookup", "Finding the server", n.domainLookupStart, n.domainLookupEnd],
-      ["connect", "Opening a connection", n.connectStart, tlsStart],
-      ["tls", "TLS handshake", tlsStart, n.connectEnd],
-      ["wait", "Waiting for the reply", n.requestStart, n.responseStart],
-      ["receive", "Receiving the page", n.responseStart, n.responseEnd]
-    ].filter(function (p) { return p[3] - p[2] > 0.05; });
-    if (!phases.length) return;
-    /* start the bar at the first thing that took time, so a reused connection doesn't leave a blank stretch */
-    var t0 = phases[0][2], total = n.responseEnd - t0;
-    if (total <= 0) return;
-
-    var legend = document.getElementById("legend"), DRAW = 1400, tls = 0;
-    bar.innerHTML = ""; legend.innerHTML = "";
-    phases.forEach(function (p) {
-      var len = p[3] - p[2];
-      if (p[0] === "tls") tls = len;
-      var seg = document.createElement("span");
-      seg.className = "seg c-" + p[0];
-      seg.style.left = ((p[2] - t0) / total * 100) + "%";
-      seg.style.width = "max(3px, " + (len / total * 100) + "%)";
-      seg.style.transitionDelay = Math.round((p[2] - t0) / total * DRAW) + "ms";
-      seg.style.transitionDuration = Math.max(160, Math.round(len / total * DRAW)) + "ms";
-      bar.appendChild(seg);
-      var li = document.createElement("li");
-      li.innerHTML = '<i class="c-' + p[0] + '"></i>' + p[1] + '<span class="ms">' + fmt(len) + " ms</span>";
-      legend.appendChild(li);
-    });
-
-    document.getElementById("visit-head").innerHTML =
-      "This page took <b>" + fmt(total) + " ms</b> to reach you.";
-    document.getElementById("visit-note").textContent = tls > 0
-      ? "The steps below follow the same colours."
-      : "Your browser reused a connection it already had open, so there was no handshake this time. The steps below follow the same colours.";
-    bar.hidden = false;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("drawn"); }); });
-  }
-
-  function fillRequest() {
-    var vals = { path: location.pathname, host: location.host, ua: navigator.userAgent };
-    document.querySelectorAll("[data-r]").forEach(function (s) {
-      var v = vals[s.getAttribute("data-r")];
-      if (v) s.textContent = v;
-    });
-  }
-
-  function fillResponse() {
-    var slots = document.querySelectorAll("[data-h]");
-    if (!slots.length) return;
-    fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
-      slots.forEach(function (s) {
-        var v = r.headers.get(s.getAttribute("data-h"));
-        if (v) s.textContent = v;
-      });
-    }).catch(function () {});
-  }
-
-  if (document.readyState === "complete") drawVisit();
-  else addEventListener("load", function () { setTimeout(drawVisit, 0); });
-  fillRequest();
-  fillResponse();
-})();
-</script>
 </body>
 </html>

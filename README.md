@@ -28,4 +28,15 @@ To update the live site, `git pull` in this folder. The server reads files from 
 
 ## Why it looks the way it does
 
-The site is kept small on purpose. The server sends no caching headers and no compression, every new connection costs a TLS handshake, and it only knows the content types for html, css, js, json, txt and common images. So the site is two pages and one stylesheet, all scripts are inline, and the fonts (Cormorant Garamond, JetBrains Mono) come from Google Fonts rather than from this server, which has no MIME type for font files.
+The site is kept small on purpose. The server sends no caching headers and no compression, every new connection costs a TLS handshake, and it only knows the content types for html, css, js, json, txt and common images. So the site is two pages, one stylesheet (`style.css`) and one script (`site.js`). Pixel art is drawn by `site.js` as inline SVG from small text maps. The fonts (Pixelify Sans, Cormorant Garamond, JetBrains Mono) come from Google Fonts and the smooth-scroll library from unpkg, because this server has no MIME type for font files.
+
+## Credits
+
+All MIT licensed; each is credited again where it is used in the code.
+
+- Pressable buttons: [Voxybuns on Uiverse](https://uiverse.io/Voxybuns/lucky-fireant-71)
+- Arrow button: [gharsh11032000 on Uiverse](https://uiverse.io/gharsh11032000/loud-chicken-53)
+- Links grid: [Praashoo7 on Uiverse](https://uiverse.io/Praashoo7/smooth-crab-52)
+- Light/dark switch: [Galahhad on Uiverse](https://uiverse.io/Galahhad/strong-squid-82)
+- Starfield: [jaykdoe on Uiverse](https://uiverse.io/jaykdoe/tasty-dragon-12)
+- Smooth scrolling: [Lenis](https://github.com/darkroomengineering/lenis) by darkroom.engineering

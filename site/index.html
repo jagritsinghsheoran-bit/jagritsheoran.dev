@@ -6,47 +6,93 @@
 <title>Jagrit Singh Sheoran</title>
 <meta name="description" content="Jagrit Singh Sheoran, computer science student at Manipal Institute of Technology, Bengaluru. This site is served by an HTTPS server he wrote in C++.">
 <meta name="theme-color" content="#16213a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2316213a'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='13' text-anchor='middle' fill='%23ece8df' letter-spacing='0.5'%3EJSS%3C/text%3E%3C/svg%3E">
+<script>
+  /* pick the theme before anything is drawn, so there is no flash */
+  (function () {
+    var d = document.documentElement, t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", t);
+    d.classList.add("js");
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2316213a'/%3E%3Cpath fill='%23d9a441' d='M9 3h3v8h-1v1H6v-1H5V9h2v1h2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono&display=swap">
 <link rel="stylesheet" href="/style.css">
+<script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js" defer></script>
+<script src="/site.js" defer></script>
 </head>
 <body>
 
-<header class="band">
+<header class="band hero">
+  <div class="sky" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="topnav">
-      <span class="monogram">jss</span>
-      <span class="links">
-        <a href="/server.html">How this site works</a>
-        <a href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf">Résumé</a>
-      </span>
+      <a href="/" class="monogram" aria-label="Home">JSS</a>
+      <div class="right">
+        <a class="navlink" href="/server.html">How this site works</a>
+        <a class="navlink" href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf">Résumé</a>
+        <!-- theme switch: Uiverse.io by Galahhad, MIT (see style.css) -->
+        <label class="theme-switch" title="Light or dark">
+          <input type="checkbox" class="theme-switch__checkbox" id="theme-toggle" aria-label="Dark mode">
+          <div class="theme-switch__container">
+            <div class="theme-switch__clouds"></div>
+            <div class="theme-switch__stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <div class="theme-switch__circle-container">
+              <div class="theme-switch__sun-moon-container">
+                <div class="theme-switch__moon">
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                  <div class="theme-switch__spot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
     </nav>
 
     <h1 class="name"><span>Jagrit Singh</span><span>Sheoran</span></h1>
-    <p class="motto">I build things to understand them.</p>
+    <p class="motto">I build things to understand them.<span class="cursor" aria-hidden="true"></span></p>
+
+    <div class="scene" aria-hidden="true">
+      <div class="node"><span class="px" data-pix="laptop" data-scale="4"></span><span class="node-label pixel-label">your browser</span></div>
+      <div class="track"><span class="packet px" id="packet" data-pix="packet" data-scale="4"></span></div>
+      <div class="node"><span class="px" data-pix="server" data-scale="4"></span><span class="node-label pixel-label">my server</span></div>
+    </div>
 
     <section class="visit" aria-live="polite">
-      <p class="visit-head" id="visit-head">This page was served by an HTTPS server I wrote in C++.</p>
-      <div class="bar" id="bar" hidden></div>
+      <p class="visit-head" id="visit-head" data-headline="This page took % to reach you.">This page was served by an HTTPS server I wrote in C++.</p>
+      <div class="bar notched" id="bar" hidden></div>
       <ul class="legend" id="legend"></ul>
-      <p class="visit-note" id="visit-note"><a href="/server.html">Here is what it does</a> between you typing the address and the page appearing.</p>
+      <div class="visit-foot">
+        <button class="key" type="button" id="again"><span class="button_top">Send another request</span></button>
+        <p class="visit-note" id="visit-note" data-link="/server.html"><a href="/server.html">Here is what it does</a> between you typing the address and the page appearing.</p>
+      </div>
     </section>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="intro">I study computer science at Manipal Institute of Technology, Bengaluru, and spend most of my free time writing C++. Two things I’ve built so far:</p>
+  <p class="intro reveal">I study computer science at Manipal Institute of Technology, Bengaluru, and spend most of my free time writing C++. Two things I’ve built so far:</p>
 
   <article class="project">
-    <div>
-      <h2>An HTTPS server, from scratch</h2>
+    <div class="reveal">
+      <h2 class="section-title">An HTTPS server, from scratch</h2>
       <p class="made">C++23 on the Linux socket API, with OpenSSL. October 2026 to now.</p>
       <p>A static file server where I wrote the HTTP/1.1 parser, the file handling and the thread pool myself; the encryption comes from OpenSSL. With 4 worker threads it serves about 94,000 small files a second. It is serving this page.</p>
-      <p class="links"><a href="/server.html">How it works</a><a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server">Source on GitHub</a></p>
+      <div class="keys">
+        <a class="key" href="/server.html"><span class="button_top">How it works</span></a>
+        <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-https-server"><span class="button_top">Source</span></a>
+      </div>
     </div>
-    <figure class="specimen">
+    <figure class="specimen notched reveal" style="--delay: 120ms">
 <pre><span class="k">HTTP/1.1 200 OK</span>
 Content-Type: <span data-h="content-type">text/html; charset=utf-8</span>
 Content-Length: <span data-h="content-length">…</span>
@@ -56,13 +102,16 @@ Connection: <span data-h="connection">keep-alive</span></pre>
   </article>
 
   <article class="project">
-    <div>
-      <h2>A multithreaded file search engine</h2>
+    <div class="reveal">
+      <h2 class="section-title">A multithreaded file search engine</h2>
       <p class="made">C++20, standard library only.</p>
       <p>Full-text search over a folder of text files, ranked with BM25. Indexing is split across threads that each build a private index and merge at the end, so there are no locks. The parallel merge once dropped token totals and turned every score into 0; fixing that also made queries about 50 times faster.</p>
-      <p class="links"><a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine">Source on GitHub</a><a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/releases/tag/v0.2.0">Release v0.2.0</a></p>
+      <div class="keys">
+        <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine"><span class="button_top">Source</span></a>
+        <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/releases/tag/v0.2.0"><span class="button_top">Release v0.2.0</span></a>
+      </div>
     </div>
-    <figure class="specimen">
+    <figure class="specimen notched reveal" style="--delay: 120ms">
 <pre><span class="k">"socket"</span>     doc 12 <span class="d">×4</span>   doc 87 <span class="d">×1</span>   doc 140 <span class="d">×2</span>
 <span class="k">"thread"</span>     doc 3 <span class="d">×7</span>    doc 12 <span class="d">×2</span>
 <span class="k">"handshake"</span>  doc 87 <span class="d">×3</span></pre>
@@ -70,92 +119,79 @@ Connection: <span data-h="connection">keep-alive</span></pre>
     </figure>
   </article>
 
+  <section class="toolbox">
+    <h2 class="section-title reveal">Inventory</h2>
+    <p class="reveal">The tools I actually use. Pick one to read what it’s for.</p>
+    <div class="inventory">
+      <button class="slot notched snap" type="button" style="--delay: 0ms" data-name="C++23" data-desc="What everything here is written in. I learnt it properly by working through all of learncpp.com."><span class="px" data-pix="cpp" data-scale="3"></span><span class="pixel-label">C++</span></button>
+      <button class="slot notched snap" type="button" style="--delay: 50ms" data-name="CMake" data-desc="Builds the server as four small libraries, plus a debug build with sanitizers and a fast release build."><span class="px" data-pix="hammer" data-scale="3"></span><span class="pixel-label">CMake</span></button>
+      <button class="slot notched snap" type="button" style="--delay: 100ms" data-name="Clang and GCC" data-desc="Clang while I write the code, GCC 14 on the server that runs it."><span class="px" data-pix="gear" data-scale="3"></span><span class="pixel-label">Clang</span></button>
+      <button class="slot notched snap" type="button" style="--delay: 150ms" data-name="Git" data-desc="Every stage of the server, from the first socket to TLS, is a commit you can read on GitHub."><span class="px" data-pix="branch" data-scale="3"></span><span class="pixel-label">Git</span></button>
+      <button class="slot notched snap" type="button" style="--delay: 200ms" data-name="Linux" data-desc="The socket API the whole server is built on, and where it runs."><span class="px" data-pix="penguin" data-scale="3"></span><span class="pixel-label">Linux</span></button>
+      <button class="slot notched snap" type="button" style="--delay: 250ms" data-name="OpenSSL" data-desc="Does the encryption. I wrote everything around it: loading the certificate, the handshake, reads and writes."><span class="px" data-pix="padlock" data-scale="3"></span><span class="pixel-label">OpenSSL</span></button>
+      <button class="slot notched snap" type="button" style="--delay: 300ms" data-name="wrk" data-desc="How I measured 94,000 requests a second, and found a 36 ms stall caused by Nagle’s algorithm."><span class="px" data-pix="stopwatch" data-scale="3"></span><span class="pixel-label">wrk</span></button>
+      <button class="slot notched snap" type="button" style="--delay: 350ms" data-name="AddressSanitizer and UBSan" data-desc="On in every debug build, so a memory bug stops the program at the exact line instead of hiding."><span class="px" data-pix="magnifier" data-scale="3"></span><span class="pixel-label">ASan</span></button>
+      <button class="slot notched snap locked" type="button" style="--delay: 400ms" data-name="epoll (locked)" data-desc="Not unlocked yet. Next up: an event loop with epoll, to compare against the thread pool."><span class="px" data-pix="question" data-scale="3"></span><span class="pixel-label">???</span></button>
+    </div>
+    <div class="item-card notched" id="item-card" aria-live="polite">
+      <p class="item-name"></p>
+      <p class="item-desc">Pick an item to read what it’s for.</p>
+    </div>
+  </section>
+
   <section class="facts">
-    <div>
+    <div class="reveal">
       <h3>Now</h3>
       <p>Running the server on a small VPS with a Let’s Encrypt certificate. Next, an <code>epoll</code> event loop to compare against the thread pool.</p>
     </div>
-    <div>
+    <div class="reveal" style="--delay: 100ms">
       <h3>Studying</h3>
       <p>B.Tech in Computer Science and Engineering at Manipal Institute of Technology, Bengaluru, 2025 to 2029. CGPA 8.38 after three semesters.</p>
-    </div>
-    <div>
-      <h3>Contact</h3>
-      <p class="email"><a href="mailto:jagritsinghsheoran@gmail.com">jagritsinghsheoran@gmail.com</a></p>
-      <p><a href="https://github.com/jagritsinghsheoran-bit">GitHub</a>, <a href="https://www.linkedin.com/in/jagritsinghsheoran/">LinkedIn</a> and my <a href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf">résumé</a>.</p>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <p>Served by my own HTTPS server, with no framework and no build step.</p>
+<footer class="band outro">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="outro-grid">
+      <div class="reveal">
+        <h2><span>Let’s build</span><span>something.</span></h2>
+        <p>If you want to talk about any of this, or work on something together, write to me. I read everything.</p>
+        <p class="clock" id="clock"></p>
+        <!-- arrow button: Uiverse.io by gharsh11032000, MIT (see style.css) -->
+        <a class="go" href="mailto:jagritsinghsheoran@gmail.com">
+          <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
+          <span class="text">Write to me</span>
+          <span class="circle"></span>
+          <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
+        </a>
+      </div>
+      <!-- links grid: Uiverse.io by Praashoo7, MIT (see style.css) -->
+      <nav class="links-grid reveal" style="--delay: 150ms" aria-label="Elsewhere">
+        <a class="card" href="mailto:jagritsinghsheoran@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 5h20v14H2V5zm2 2v.6l8 5 8-5V7H4zm16 2.95-8 5-8-5V17h16V9.95z"/></svg>
+        </a>
+        <a class="card" href="https://github.com/jagritsinghsheoran-bit" aria-label="GitHub">
+          <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15,3C8.373,3,3,8.373,3,15c0,5.623,3.872,10.328,9.092,11.63C12.036,26.468,12,26.28,12,26.047v-2.051 c-0.487,0-1.303,0-1.508,0c-0.821,0-1.551-0.353-1.905-1.009c-0.393-0.729-0.461-1.844-1.435-2.526 c-0.289-0.227-0.069-0.486,0.264-0.451c0.615,0.174,1.125,0.596,1.605,1.222c0.478,0.627,0.703,0.769,1.596,0.769 c0.433,0,1.081-0.025,1.691-0.121c0.328-0.833,0.895-1.6,1.588-1.962c-3.996-0.411-5.903-2.399-5.903-5.098 c0-1.162,0.495-2.286,1.336-3.233C9.053,10.647,8.706,8.73,9.435,8c1.798,0,2.885,1.166,3.146,1.481C13.477,9.174,14.461,9,15.495,9 c1.036,0,2.024,0.174,2.922,0.483C18.675,9.17,19.763,8,21.565,8c0.732,0.731,0.381,2.656,0.102,3.594 c0.836,0.945,1.328,2.066,1.328,3.226c0,2.697-1.904,4.684-5.894,5.097C18.199,20.49,19,22.1,19,23.313v2.734 c0,0.104-0.023,0.179-0.035,0.268C23.641,24.676,27,20.236,27,15C27,8.373,21.627,3,15,3z"></path></svg>
+        </a>
+        <a class="card" href="https://www.linkedin.com/in/jagritsinghsheoran/" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 7v8h2.5v-8H7zm1.25-4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11 10v8h2.5v-4.2c0-1.2.6-1.9 1.6-1.9s1.4.7 1.4 1.9V18H19v-4.9c0-2.3-1.2-3.3-2.9-3.3-1.3 0-2.1.6-2.6 1.3V10H11z"/></svg>
+        </a>
+        <a class="card" href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf" aria-label="Résumé (PDF)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 2h10l5 5v15H5V2zm9 1.5V8h4.5L14 3.5zM8 11h8v1.5H8V11zm0 3h8v1.5H8V14zm0 3h5v1.5H8V17z"/></svg>
+        </a>
+        <p class="hint" aria-hidden="true">HOVER<br>FOR<br>LINKS</p>
+        <div class="links-back" aria-hidden="true"></div>
+      </nav>
+    </div>
+    <div class="bigmark" aria-hidden="true">JSS</div>
+    <div class="footline">
+      <span>Served by my own HTTPS server, with no framework and no build step.</span>
+      <a href="/server.html">How this site works</a>
+    </div>
+  </div>
 </footer>
 
-<script>
-/* The timing bar: real numbers for this visit, from the browser's Navigation Timing API. */
-(function () {
-  function fmt(ms) { return ms < 10 ? ms.toFixed(1) : String(Math.round(ms)); }
-
-  function drawVisit() {
-    var bar = document.getElementById("bar");
-    var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (!bar || !n || !n.responseEnd || location.protocol !== "https:") return;
-
-    var tlsStart = n.secureConnectionStart > 0 ? n.secureConnectionStart : n.connectEnd;
-    var phases = [
-      ["lookup", "Finding the server", n.domainLookupStart, n.domainLookupEnd],
-      ["connect", "Opening a connection", n.connectStart, tlsStart],
-      ["tls", "TLS handshake", tlsStart, n.connectEnd],
-      ["wait", "Waiting for the reply", n.requestStart, n.responseStart],
-      ["receive", "Receiving the page", n.responseStart, n.responseEnd]
-    ].filter(function (p) { return p[3] - p[2] > 0.05; });
-    if (!phases.length) return;
-    /* start the bar at the first thing that took time, so a reused connection doesn't leave a blank stretch */
-    var t0 = phases[0][2], total = n.responseEnd - t0;
-    if (total <= 0) return;
-
-    var legend = document.getElementById("legend"), DRAW = 1400, tls = 0;
-    bar.innerHTML = ""; legend.innerHTML = "";
-    phases.forEach(function (p) {
-      var len = p[3] - p[2];
-      if (p[0] === "tls") tls = len;
-      var seg = document.createElement("span");
-      seg.className = "seg c-" + p[0];
-      seg.style.left = ((p[2] - t0) / total * 100) + "%";
-      seg.style.width = "max(3px, " + (len / total * 100) + "%)";
-      seg.style.transitionDelay = Math.round((p[2] - t0) / total * DRAW) + "ms";
-      seg.style.transitionDuration = Math.max(160, Math.round(len / total * DRAW)) + "ms";
-      bar.appendChild(seg);
-      var li = document.createElement("li");
-      li.innerHTML = '<i class="c-' + p[0] + '"></i>' + p[1] + '<span class="ms">' + fmt(len) + " ms</span>";
-      legend.appendChild(li);
-    });
-
-    document.getElementById("visit-head").innerHTML =
-      "This page took <b>" + fmt(total) + " ms</b> to reach you.";
-    document.getElementById("visit-note").innerHTML = (tls > 0
-      ? "The handshake was done by one of my server’s worker threads, before it read a single byte of your request. "
-      : "Your browser reused a connection it already had open, so there was no handshake this time. ") +
-      '<a href="/server.html">What happens in each step</a>.';
-    bar.hidden = false;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("drawn"); }); });
-  }
-
-  function fillResponse() {
-    var slots = document.querySelectorAll("[data-h]");
-    if (!slots.length) return;
-    fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
-      slots.forEach(function (s) {
-        var v = r.headers.get(s.getAttribute("data-h"));
-        if (v) s.textContent = v;
-      });
-    }).catch(function () {});
-  }
-
-  if (document.readyState === "complete") drawVisit();
-  else addEventListener("load", function () { setTimeout(drawVisit, 0); });
-  fillResponse();
-})();
-</script>
 </body>
 </html>
