@@ -219,20 +219,22 @@
   document.querySelectorAll("[data-pix]").forEach(paint);
 
   /* ---------- theme ----------
-     Colours fade for a third of a second (see .theme-anim in style.css). */
+     The browser cross-fades a snapshot of the old theme into the new one
+     (see .theme-vt in style.css). Without View Transitions it switches at once. */
   var toggle = document.getElementById("theme-toggle");
-  var fadeTimer = 0;
   if (toggle) {
     toggle.checked = root.getAttribute("data-theme") === "dark";
     toggle.addEventListener("change", function () {
       var theme = toggle.checked ? "dark" : "light";
-      if (!reduce) {
-        root.classList.add("theme-anim");
-        clearTimeout(fadeTimer);
-        fadeTimer = setTimeout(function () { root.classList.remove("theme-anim"); }, 420);
-      }
-      root.setAttribute("data-theme", theme);
-      try { localStorage.setItem("theme", theme); } catch (e) {}
+      var apply = function () {
+        root.setAttribute("data-theme", theme);
+        try { localStorage.setItem("theme", theme); } catch (e) {}
+      };
+      if (reduce || !document.startViewTransition) { apply(); return; }
+      root.classList.add("theme-vt");
+      document.startViewTransition(apply).finished
+        .catch(function () {})
+        .then(function () { root.classList.remove("theme-vt"); });
     });
   }
 

@@ -28,7 +28,7 @@ To update the live site, `git pull` in this folder. The server reads files from 
 
 ## Why it looks the way it does
 
-The site is kept small on purpose. The server sends no caching headers and no compression, every new connection costs a TLS handshake, and it only knows the content types for html, css, js, json, txt and common images. So the site is two pages, one stylesheet (`style.css`) and one script (`site.js`). Pixel art is drawn by `site.js` as inline SVG from small text maps. The fonts (Pixelify Sans, Cormorant Garamond, JetBrains Mono) come from Google Fonts and the smooth-scroll library from unpkg, because this server has no MIME type for font files.
+The site is kept small on purpose. The server sends no caching headers and no compression, every new connection costs a TLS handshake, and it only knows the content types for html, css, js, json, txt and common images. So the site is two pages, one stylesheet (`style.css`) and one script (`site.js`). Pixel art is drawn by `site.js` as inline SVG from small text maps. The fonts (Pixelify Sans, Cormorant Garamond, JetBrains Mono) come from Google Fonts because this server has no MIME type for font files. The smooth-scroll library, Lenis, is served from the site itself (`lenis.min.js`).
 
 ## Credits
 
