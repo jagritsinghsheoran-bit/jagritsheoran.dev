@@ -4,65 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jagrit Singh Sheoran</title>
-<meta name="description" content="Jagrit Singh Sheoran, computer science student at Manipal Institute of Technology, Bengaluru. Projects in C++.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe6'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' text-anchor='middle' fill='%231e1c19' letter-spacing='1'%3EJSS%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Jagrit Singh Sheoran, computer science student at Manipal Institute of Technology, Bengaluru. This site is served by an HTTPS server he wrote in C++.">
+<meta name="theme-color" content="#16213a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2316213a'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-size='13' text-anchor='middle' fill='%23ece8df' letter-spacing='0.5'%3EJSS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono&display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<main>
-  <header class="card">
-    <h1>Jagrit Singh Sheoran</h1>
-    <p class="lede">I build things to understand them.</p>
-  </header>
+<header class="band">
+  <div class="wrap">
+    <nav class="topnav">
+      <span class="monogram">jss</span>
+      <span class="links">
+        <a href="/server.html">How this site works</a>
+        <a href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf">Résumé</a>
+      </span>
+    </nav>
 
-  <p>I study computer science at Manipal Institute of Technology, Bengaluru, and spend most of my free time writing C++.</p>
-  <p>This site is served by an HTTPS server I wrote from scratch. <a href="/server.html">Here is what it does</a> between you typing the address and this page appearing.</p>
+    <h1 class="name"><span>Jagrit Singh</span><span>Sheoran</span></h1>
+    <p class="motto">I build things to understand them.</p>
 
-  <h2>Projects</h2>
-
-  <div class="project">
-    <h3>HTTPS server from scratch</h3>
-    <p class="meta">C++23 · POSIX sockets · OpenSSL · Oct 2026 to now</p>
-    <p>A static file server built directly on the Linux socket API. I wrote the HTTP/1.1 parser, the file handling and the thread pool myself; the encryption comes from OpenSSL. With 4 worker threads it serves about 94,000 small files a second.</p>
-    <p class="links"><a href="/server.html">How it works</a><a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server">Source</a></p>
+    <section class="visit" aria-live="polite">
+      <p class="visit-head" id="visit-head">This page was served by an HTTPS server I wrote in C++.</p>
+      <div class="bar" id="bar" hidden></div>
+      <ul class="legend" id="legend"></ul>
+      <p class="visit-note" id="visit-note"><a href="/server.html">Here is what it does</a> between you typing the address and the page appearing.</p>
+    </section>
   </div>
+</header>
 
-  <div class="project">
-    <h3>Multithreaded file search engine</h3>
-    <p class="meta">C++20 · standard library only</p>
-    <p>Full-text search over a folder of text files: an inverted index with BM25 ranking. Indexing is split across threads that each build a private index and merge at the end, so there are no locks. The parallel merge once dropped token totals and turned every score into 0; fixing that also made queries about 50 times faster.</p>
-    <p class="links"><a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine">Source</a><a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/releases/tag/v0.2.0">Release v0.2.0</a></p>
-  </div>
+<main class="wrap">
+  <p class="intro">I study computer science at Manipal Institute of Technology, Bengaluru, and spend most of my free time writing C++. Two things I’ve built so far:</p>
 
-  <h2>Now</h2>
-  <p>The server runs on a small VPS with a Let’s Encrypt certificate. Next, an <code>epoll</code> event loop to compare against the thread pool.</p>
+  <article class="project">
+    <div>
+      <h2>An HTTPS server, from scratch</h2>
+      <p class="made">C++23 on the Linux socket API, with OpenSSL. October 2026 to now.</p>
+      <p>A static file server where I wrote the HTTP/1.1 parser, the file handling and the thread pool myself; the encryption comes from OpenSSL. With 4 worker threads it serves about 94,000 small files a second. It is serving this page.</p>
+      <p class="links"><a href="/server.html">How it works</a><a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server">Source on GitHub</a></p>
+    </div>
+    <figure class="specimen">
+<pre><span class="k">HTTP/1.1 200 OK</span>
+Content-Type: <span data-h="content-type">text/html; charset=utf-8</span>
+Content-Length: <span data-h="content-length">…</span>
+Connection: <span data-h="connection">keep-alive</span></pre>
+      <figcaption>What the server sent your browser just now, before the page itself.</figcaption>
+    </figure>
+  </article>
 
-  <h2>Education</h2>
-  <p>B.Tech in Computer Science and Engineering, Manipal Institute of Technology, Bengaluru, 2025 to 2029. CGPA 8.38 after three semesters.</p>
+  <article class="project">
+    <div>
+      <h2>A multithreaded file search engine</h2>
+      <p class="made">C++20, standard library only.</p>
+      <p>Full-text search over a folder of text files, ranked with BM25. Indexing is split across threads that each build a private index and merge at the end, so there are no locks. The parallel merge once dropped token totals and turned every score into 0; fixing that also made queries about 50 times faster.</p>
+      <p class="links"><a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine">Source on GitHub</a><a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/releases/tag/v0.2.0">Release v0.2.0</a></p>
+    </div>
+    <figure class="specimen">
+<pre><span class="k">"socket"</span>     doc 12 <span class="d">×4</span>   doc 87 <span class="d">×1</span>   doc 140 <span class="d">×2</span>
+<span class="k">"thread"</span>     doc 3 <span class="d">×7</span>    doc 12 <span class="d">×2</span>
+<span class="k">"handshake"</span>  doc 87 <span class="d">×3</span></pre>
+      <figcaption>The heart of it, an inverted index: each word points to the files it appears in and how often. BM25 turns those counts into a ranking.</figcaption>
+    </figure>
+  </article>
 
-  <h2>Contact</h2>
-  <ul class="plain">
-    <li><a href="mailto:jagritsinghsheoran@gmail.com">jagritsinghsheoran@gmail.com</a></li>
-    <li><a href="https://github.com/jagritsinghsheoran-bit">GitHub</a> · <a href="https://www.linkedin.com/in/jagritsinghsheoran/">LinkedIn</a> · <a href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf">Résumé (PDF)</a></li>
-  </ul>
+  <section class="facts">
+    <div>
+      <h3>Now</h3>
+      <p>Running the server on a small VPS with a Let’s Encrypt certificate. Next, an <code>epoll</code> event loop to compare against the thread pool.</p>
+    </div>
+    <div>
+      <h3>Studying</h3>
+      <p>B.Tech in Computer Science and Engineering at Manipal Institute of Technology, Bengaluru, 2025 to 2029. CGPA 8.38 after three semesters.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p class="email"><a href="mailto:jagritsinghsheoran@gmail.com">jagritsinghsheoran@gmail.com</a></p>
+      <p><a href="https://github.com/jagritsinghsheoran-bit">GitHub</a>, <a href="https://www.linkedin.com/in/jagritsinghsheoran/">LinkedIn</a> and my <a href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf">résumé</a>.</p>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <p>Served by <a href="/server.html">my own HTTPS server</a>.</p>
-  <p id="served"></p>
+<footer class="wrap">
+  <p>Served by my own HTTPS server, with no framework and no build step.</p>
 </footer>
 
 <script>
-fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
-  var type = (r.headers.get("content-type") || "").split(";")[0];
-  var len = r.headers.get("content-length");
-  document.getElementById("served").textContent =
-    "HTTP/1.1 " + r.status + " " + r.statusText + " · " + type + (len ? " · " + len + " bytes" : "");
-}).catch(function () {});
+/* The timing bar: real numbers for this visit, from the browser's Navigation Timing API. */
+(function () {
+  function fmt(ms) { return ms < 10 ? ms.toFixed(1) : String(Math.round(ms)); }
+
+  function drawVisit() {
+    var bar = document.getElementById("bar");
+    var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (!bar || !n || !n.responseEnd || location.protocol !== "https:") return;
+
+    var tlsStart = n.secureConnectionStart > 0 ? n.secureConnectionStart : n.connectEnd;
+    var phases = [
+      ["lookup", "Finding the server", n.domainLookupStart, n.domainLookupEnd],
+      ["connect", "Opening a connection", n.connectStart, tlsStart],
+      ["tls", "TLS handshake", tlsStart, n.connectEnd],
+      ["wait", "Waiting for the reply", n.requestStart, n.responseStart],
+      ["receive", "Receiving the page", n.responseStart, n.responseEnd]
+    ].filter(function (p) { return p[3] - p[2] > 0.05; });
+    if (!phases.length) return;
+    /* start the bar at the first thing that took time, so a reused connection doesn't leave a blank stretch */
+    var t0 = phases[0][2], total = n.responseEnd - t0;
+    if (total <= 0) return;
+
+    var legend = document.getElementById("legend"), DRAW = 1400, tls = 0;
+    bar.innerHTML = ""; legend.innerHTML = "";
+    phases.forEach(function (p) {
+      var len = p[3] - p[2];
+      if (p[0] === "tls") tls = len;
+      var seg = document.createElement("span");
+      seg.className = "seg c-" + p[0];
+      seg.style.left = ((p[2] - t0) / total * 100) + "%";
+      seg.style.width = "max(3px, " + (len / total * 100) + "%)";
+      seg.style.transitionDelay = Math.round((p[2] - t0) / total * DRAW) + "ms";
+      seg.style.transitionDuration = Math.max(160, Math.round(len / total * DRAW)) + "ms";
+      bar.appendChild(seg);
+      var li = document.createElement("li");
+      li.innerHTML = '<i class="c-' + p[0] + '"></i>' + p[1] + '<span class="ms">' + fmt(len) + " ms</span>";
+      legend.appendChild(li);
+    });
+
+    document.getElementById("visit-head").innerHTML =
+      "This page took <b>" + fmt(total) + " ms</b> to reach you.";
+    document.getElementById("visit-note").innerHTML = (tls > 0
+      ? "The handshake was done by one of my server’s worker threads, before it read a single byte of your request. "
+      : "Your browser reused a connection it already had open, so there was no handshake this time. ") +
+      '<a href="/server.html">What happens in each step</a>.';
+    bar.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("drawn"); }); });
+  }
+
+  function fillResponse() {
+    var slots = document.querySelectorAll("[data-h]");
+    if (!slots.length) return;
+    fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
+      slots.forEach(function (s) {
+        var v = r.headers.get(s.getAttribute("data-h"));
+        if (v) s.textContent = v;
+      });
+    }).catch(function () {});
+  }
+
+  if (document.readyState === "complete") drawVisit();
+  else addEventListener("load", function () { setTimeout(drawVisit, 0); });
+  fillResponse();
+})();
 </script>
 </body>
 </html>

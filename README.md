@@ -28,4 +28,4 @@ To update the live site, `git pull` in this folder. The server reads files from 
 
 ## Why it looks the way it does
 
-The site is kept small on purpose. The server sends no caching headers and no compression, every new connection costs a TLS handshake, and it only knows the content types for html, css, js, json, txt and common images. So the site is two pages and one stylesheet, and the font (Cormorant Garamond) comes from Google Fonts rather than from this server, which has no MIME type for font files.
+The site is kept small on purpose. The server sends no caching headers and no compression, every new connection costs a TLS handshake, and it only knows the content types for html, css, js, json, txt and common images. So the site is two pages and one stylesheet, all scripts are inline, and the fonts (Cormorant Garamond, JetBrains Mono) come from Google Fonts rather than from this server, which has no MIME type for font files.
