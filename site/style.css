@@ -20,6 +20,7 @@
   --dot: rgba(19, 35, 43, 0.08);
   --star: #3d9be0;
   --star-alpha: 0.45;
+  --horizon: #dcedf6;
   --track: #d5ebe8;
   --px-light: #c6edf2;
   --specimen: #13232b;
@@ -59,6 +60,7 @@
   --accent-2: #7bbae0;
   --dot: rgba(223, 234, 236, 0.05);
   --star-alpha: 0.75;
+  --horizon: #15273d;
   --track: #15212b;
   --px-light: #1c3442;
   --specimen: #111b24;
@@ -232,6 +234,42 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   transition-delay: var(--delay, 0ms);
 }
 .js .hero.ready .intro-step { opacity: 1; transform: none; }
+
+/* the landscape along the bottom of the hero (drawn by site.js) */
+.land { display: none; }
+.js .hero { padding-bottom: 0; }
+.js .land {
+  display: block;
+  position: relative;
+  z-index: 0;
+  margin-top: 1.25rem;
+  height: 228px;
+  overflow: hidden;
+  pointer-events: none;
+  /* the sky brightens toward the horizon, then the fields take over */
+  background: linear-gradient(to bottom, transparent 0%, var(--horizon) var(--horizon-at, 66%), transparent var(--horizon-at, 66%));
+}
+.land canvas { position: absolute; left: 0; bottom: 0; image-rendering: pixelated; }
+.land .night, :root[data-theme="dark"] .land .day { display: none; }
+:root[data-theme="dark"] .land .night { display: block; }
+.land-extras { position: absolute; inset: 0; }
+.land .cloud { bottom: auto; animation: cloud-drift 120s linear infinite; will-change: transform; }
+.land .firefly {
+  position: absolute;
+  display: none;
+  background: #ffe27a;
+  box-shadow: 0 0 6px 2px rgba(255, 214, 90, 0.5);
+  animation-name: fly-blink, fly-drift;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+:root[data-theme="dark"] .land .cloud { display: none; }
+:root[data-theme="dark"] .land .firefly { display: block; }
+.land.paused .cloud, .land.paused .firefly { animation-play-state: paused; }
+@keyframes cloud-drift { from { transform: translateX(-120px); } to { transform: translateX(100vw); } }
+@keyframes fly-blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes fly-drift { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
 
 /* the pixel scene: browser, track, server */
 .scene {
@@ -779,5 +817,5 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media print {
   .project, .workbench, .facts { content-visibility: visible; }
-  .sky, .visit, .scene, .site-head, .outro { display: none; }
+  .sky, .visit, .scene, .site-head, .outro, .land { display: none !important; }
 }
