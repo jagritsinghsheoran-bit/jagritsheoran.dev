@@ -1,39 +1,39 @@
 /* jagritsheoran.dev
    One stylesheet for both pages, kept to one file because every new
    connection to the server costs a TLS handshake.
-   Colours come from a circuit board: solder-mask green, copper orange,
-   chip black and silkscreen white. Pixel art is an accent: the name,
+   Colours are taken from water and forest: misty pale background, lake blue,
+   forest green, and a blue-black for dark mode. Pixel art is an accent: the name,
    small labels, icons and the hero scene. Reading text stays in a calm serif. */
 
 /* ---------- tokens ---------- */
 
 :root {
-  --paper: #e9ece4;      /* pale green-grey, like engineering paper */
-  --paper-2: #dfe4d9;
-  --ink: #141613;        /* chip black */
-  --muted: #5b6459;
-  --rule: #c6cdc1;
-  --green: #1f5135;      /* solder mask */
-  --green-2: #2f6e48;
-  --copper: #d4622a;     /* copper, orange */
-  --copper-2: #e07a3f;
-  --dot: rgba(20, 22, 19, 0.09);
-  --star: rgba(31, 81, 53, 0.55);
-  --track: #d3dacd;
-  --px-light: #cfe0cf;
-  --specimen: #141613;
-  --on-dark: #e6eadf;
-  --on-dark-muted: #9aa597;
+  --paper: #edf2f1;      /* mist */
+  --paper-2: #e0e9e8;
+  --ink: #13232b;        /* deep blue-black */
+  --muted: #4f666d;
+  --rule: #c3d2d3;
+  --green: #2c6a4c;      /* forest */
+  --green-2: #3d8160;
+  --accent: #2a6f97;     /* lake blue */
+  --accent-2: #3f86b0;
+  --dot: rgba(19, 35, 43, 0.09);
+  --star: rgba(42, 111, 151, 0.5);
+  --track: #d2dfdf;
+  --px-light: #cde3e6;
+  --specimen: #13232b;
+  --on-dark: #dfeaec;
+  --on-dark-muted: #91a7ae;
 
-  --key-face: #f5f7f1;
-  --key-edge: #141613;
-  --key-text: #141613;
+  --key-face: #f6faf9;
+  --key-edge: #13232b;
+  --key-text: #13232b;
 
-  --ph-lookup: #8e9a8c;
-  --ph-connect: #2f6e48;
-  --ph-tls: #d4622a;
-  --ph-wait: #a9bba5;
-  --ph-receive: #141613;
+  --ph-lookup: #93aab0;
+  --ph-connect: #3d8160;
+  --ph-tls: #2a6f97;
+  --ph-wait: #a7c6bf;
+  --ph-receive: #13232b;
 
   --serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --pixel: "Pixelify Sans", ui-monospace, monospace;
@@ -47,27 +47,27 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #0e110e;
-  --paper-2: #171b17;
-  --ink: #e6eadf;
-  --muted: #8f9a8c;
-  --rule: #263026;
-  --green: #4f9a6b;
-  --green-2: #6db487;
-  --copper: #ec7a3a;
-  --copper-2: #f39457;
-  --dot: rgba(230, 234, 223, 0.05);
-  --star: rgba(214, 230, 210, 0.7);
-  --track: #1b211b;
-  --px-light: #1f3a2a;
-  --specimen: #171b17;
-  --key-face: #1f251f;
-  --key-edge: #050605;
-  --key-text: #e6eadf;
-  --ph-lookup: #6f7c6d;
-  --ph-connect: #4f9a6b;
-  --ph-wait: #3c5a46;
-  --ph-receive: #e6eadf;
+  --paper: #0a1118;
+  --paper-2: #111b24;
+  --ink: #dfeaec;
+  --muted: #869ca5;
+  --rule: #1e2c37;
+  --green: #5cb38a;
+  --green-2: #7cc7a1;
+  --accent: #5aa6d6;
+  --accent-2: #7bbae0;
+  --dot: rgba(223, 234, 236, 0.05);
+  --star: rgba(200, 222, 235, 0.7);
+  --track: #15212b;
+  --px-light: #1c3442;
+  --specimen: #111b24;
+  --key-face: #172530;
+  --key-edge: #04080c;
+  --key-text: #dfeaec;
+  --ph-lookup: #6d8792;
+  --ph-connect: #5cb38a;
+  --ph-wait: #2f5a5a;
+  --ph-receive: #dfeaec;
   color-scheme: dark;
 }
 
@@ -94,9 +94,9 @@ a {
   text-decoration-color: var(--rule);
   transition: text-decoration-color 0.3s ease, color 0.3s ease;
 }
-a:hover { text-decoration-color: var(--copper); }
-:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 2px; }
-::selection { background: var(--copper); color: #fff; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--accent); color: #fff; }
 
 p { margin: 0 0 1rem; }
 .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 2rem; }
@@ -110,9 +110,9 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 .px { display: inline-block; line-height: 0; color: currentColor; }
 .px svg { display: block; shape-rendering: crispEdges; }
 .px .c1 { fill: currentColor; }
-.px .c2 { fill: var(--copper); }
+.px .c2 { fill: var(--accent); }
 .px .c3 { fill: var(--px-light); }
-.px .c4 { fill: #4cc276; }
+.px .c4 { fill: #4fd1a0; }
 
 /* pixel corners: a 4px step cut from each corner */
 .notched {
@@ -178,25 +178,25 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   left: 0;
   background: transparent;
   box-shadow: var(--s);
-  animation: animStar 50s linear infinite;
+  animation: animStar 30s linear infinite;
   will-change: transform;
 }
 .sky i::after {
   content: " ";
   position: absolute;
-  top: 2000px;
+  top: 1200px;
   width: inherit;
   height: inherit;
   background: transparent;
   box-shadow: var(--s);
 }
 .sky .s1 { width: 1px; height: 1px; }
-.sky .s2 { width: 2px; height: 2px; animation-duration: 100s; }
-.sky .s3 { width: 3px; height: 3px; animation-duration: 150s; }
+.sky .s2 { width: 2px; height: 2px; animation-duration: 60s; }
+.sky .s3 { width: 3px; height: 3px; animation-duration: 90s; }
 .sky.paused i { animation-play-state: paused; }
 @keyframes animStar {
   from { transform: translateY(0px); }
-  to { transform: translateY(-2000px); }
+  to { transform: translateY(-1200px); }
 }
 
 .name {
@@ -216,7 +216,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   width: 0.5em;
   height: 0.12em;
   margin-left: 0.15em;
-  background: var(--copper);
+  background: var(--accent);
   animation: blink 1.1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
@@ -233,8 +233,8 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 /* the page-load moment: once the fonts are ready, the hero rises in order */
 .js .hero .intro-step {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.9s var(--soft), transform 1.1s var(--soft);
+  transform: translateY(16px);
+  transition: opacity 0.8s var(--soft), transform 0.9s var(--soft);
   transition-delay: var(--delay, 0ms);
 }
 .js .hero.ready .intro-step { opacity: 1; transform: none; }
@@ -269,7 +269,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 
 .visit { max-width: 52rem; }
 .visit-head { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.2; margin: 0 0 1.25rem; }
-.visit-head b { font-family: var(--pixel); font-weight: 600; color: var(--copper); font-size: 0.92em; }
+.visit-head b { font-family: var(--pixel); font-weight: 600; color: var(--accent); font-size: 0.92em; }
 
 .bar { position: relative; height: 2.25rem; background: var(--track); overflow: hidden; }
 .seg {
@@ -345,12 +345,12 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 
 /* From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/loud-chicken-53
    MIT License, Copyright (c) gharsh11032000 (Harsh Gupta)
-   Adapted: renamed to .go so it works on a link, copper instead of green,
+   Adapted: renamed to .go so it works on a link, the site’s blue instead of green,
    pixel font, keyboard focus gets the hover state, and only the properties
    that change are transitioned. */
 .go {
-  --go: var(--copper);
-  --go-ink: #141613;
+  --go: var(--accent);
+  --go-ink: #13232b;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -433,7 +433,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 }
 .specimen pre { margin: 0; font-size: 0.82rem; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
 .specimen figcaption { font-size: 1.05rem; font-style: italic; color: var(--on-dark-muted); margin-top: 0.9rem; }
-.k { color: var(--copper-2); }
+.k { color: var(--accent-2); }
 .d { color: var(--on-dark-muted); }
 
 /* workbench: the tools I actually use */
@@ -464,7 +464,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 }
 .tool .pixel-label { font-size: 0.8rem; color: var(--muted); line-height: 1.1; text-align: center; transition: color 0.3s ease; }
 .tool:hover, .tool:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--green); outline: none; }
-.tool[aria-pressed="true"] { background: var(--paper); box-shadow: inset 0 0 0 2px var(--copper); }
+.tool[aria-pressed="true"] { background: var(--paper); box-shadow: inset 0 0 0 2px var(--accent); }
 .tool[aria-pressed="true"] .pixel-label { color: var(--ink); }
 .tool.next { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); border: 1px dashed var(--rule); }
 .tool.next .px { opacity: 0.5; }
@@ -475,9 +475,9 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   background: var(--specimen);
   color: var(--on-dark);
   max-width: 40rem;
-  border-left: 4px solid var(--copper);
+  border-left: 4px solid var(--accent);
 }
-.tool-note .tool-name { font-family: var(--pixel); font-weight: 600; color: var(--copper-2); margin: 0 0 0.2rem; }
+.tool-note .tool-name { font-family: var(--pixel); font-weight: 600; color: var(--accent-2); margin: 0 0 0.2rem; }
 .tool-note .tool-desc { margin: 0; font-size: 1.15rem; transition: opacity 0.25s ease; }
 
 .facts {
@@ -498,14 +498,14 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   overflow: hidden;
   isolation: isolate;
   padding: 6rem 0 0;
-  background: #121512;
+  background: #0d161d;
   color: var(--on-dark);
-  --star: rgba(214, 230, 210, 0.6);
-  --key-face: #1f251f;
-  --key-edge: #050605;
-  --key-text: #e6eadf;
+  --star: rgba(200, 222, 235, 0.6);
+  --key-face: #172530;
+  --key-edge: #04080c;
+  --key-text: #dfeaec;
 }
-:root[data-theme="dark"] .outro { background: #141914; border-top: 1px solid var(--rule); }
+:root[data-theme="dark"] .outro { background: #0e1820; border-top: 1px solid var(--rule); }
 .outro > .wrap { position: relative; z-index: 1; }
 .outro h2 {
   font-family: var(--pixel);
@@ -515,11 +515,11 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   margin: 0 0 1.5rem;
 }
 .outro h2 span { display: block; }
-.outro h2 span + span { color: #4f9a6b; }
+.outro h2 span + span { color: #5cb38a; }
 .outro p { color: var(--on-dark-muted); max-width: 32rem; font-size: 1.25rem; }
-.outro a { text-decoration-color: rgba(230, 234, 223, 0.3); }
+.outro a { text-decoration-color: rgba(223, 234, 236, 0.3); }
 .outro .clock { font-family: var(--pixel); font-size: 1rem; color: var(--on-dark); }
-.outro .go { --go: #ec7a3a; margin-top: 0.5rem; }
+.outro .go { --go: #5aa6d6; margin-top: 0.5rem; }
 
 .contact {
   list-style: none;
@@ -534,17 +534,17 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   justify-items: center;
   gap: 0.55rem;
   padding: 1.1rem 0.5rem 0.9rem;
-  background: #1b211b;
+  background: #15212b;
   color: var(--on-dark);
   text-decoration: none;
   border-radius: 8px;
-  box-shadow: inset 0 0 0 1px #2c352c;
+  box-shadow: inset 0 0 0 1px #243441;
   transition: transform 0.45s var(--soft), box-shadow 0.3s ease, background-color 0.3s ease;
 }
 .contact li { flex: 0 0 6.5rem; }
 .contact svg { width: 28px; height: 28px; fill: currentColor; }
 .contact .pixel-label { font-size: 0.85rem; color: var(--on-dark-muted); transition: color 0.3s ease; }
-.contact a:hover, .contact a:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px #ec7a3a; background: #212821; }
+.contact a:hover, .contact a:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px #5aa6d6; background: #1b2a35; }
 .contact a:hover .pixel-label, .contact a:focus-visible .pixel-label { color: var(--on-dark); }
 
 .bigmark {
@@ -553,7 +553,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   font-size: clamp(8rem, 34vw, 30rem);
   line-height: 0.8;
   letter-spacing: 0.02em;
-  color: rgba(230, 234, 223, 0.06);
+  color: rgba(223, 234, 236, 0.06);
   height: 0.68em;
   overflow: hidden;
   margin-top: 4rem;
@@ -565,7 +565,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
   padding: 1.5rem 0 2rem;
-  border-top: 1px solid rgba(230, 234, 223, 0.12);
+  border-top: 1px solid rgba(223, 234, 236, 0.12);
   color: var(--on-dark-muted);
   font-size: 1.05rem;
 }
@@ -603,7 +603,7 @@ ol.steps h3 { font-family: var(--pixel); font-weight: 600; font-size: 1.3rem; ma
 .who { color: var(--muted); font-style: italic; margin-bottom: 0.6rem; }
 .p-connect { --phase: var(--ph-connect); }
 .p-tls { --phase: var(--ph-tls); }
-.p-wait { --phase: #8fae94; }
+.p-wait { --phase: #8fb9b0; }
 .p-receive { --phase: var(--ink); }
 
 .article pre {
@@ -626,9 +626,9 @@ th { font-weight: 600; }
 figure.chart { margin: 0.5rem 0 1.5rem; }
 figure.chart svg { display: block; width: 100%; height: auto; }
 figure.chart figcaption { font-size: 1.05rem; font-style: italic; color: var(--muted); margin-top: 0.5rem; }
-.chart .base { fill: #b9c4b4; }
+.chart .base { fill: #b5c8ca; }
 .chart .pool { fill: var(--green); }
-:root[data-theme="dark"] .chart .base { fill: #2f3a2f; }
+:root[data-theme="dark"] .chart .base { fill: #22323d; }
 .chart text { fill: var(--ink); }
 .chart text.dim { fill: var(--muted); }
 
@@ -686,7 +686,7 @@ figure.chart figcaption { font-size: 1.05rem; font-style: italic; color: var(--m
   border-radius: var(--container-radius);
 }
 .theme-switch__checkbox { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.theme-switch__checkbox:focus-visible + .theme-switch__container { outline: 2px solid var(--copper); outline-offset: 3px; }
+.theme-switch__checkbox:focus-visible + .theme-switch__container { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme-switch__circle-container {
   width: var(--circle-container-diameter);
   height: var(--circle-container-diameter);
@@ -774,16 +774,19 @@ figure.chart figcaption { font-size: 1.05rem; font-style: italic; color: var(--m
 /* reading content eases in on the long soft curve; only when JS is on */
 .js .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 1s var(--soft), transform 1.2s var(--soft);
+  transform: translateY(16px);
+  transition: opacity 0.8s var(--soft), transform 0.9s var(--soft);
   transition-delay: var(--delay, 0ms);
 }
 .js .reveal.in { opacity: 1; transform: none; }
 
-/* theme change: the new theme opens as a circle from the switch */
-:root.theme-vt::view-transition-old(root), :root.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-:root.theme-vt::view-transition-new(root) { z-index: 2; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; animation-timing-function: var(--soft); }
+/* theme change: colours fade for a moment. The starfield, the switch and
+   the timing bar keep their own motion, so nothing heavy repaints. */
+:root.theme-anim,
+:root.theme-anim *:not(.sky, .sky *, .theme-switch, .theme-switch *, .seg, .packet) {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease,
+    fill 0.35s ease, box-shadow 0.35s ease, text-decoration-color 0.35s ease !important;
+}
 
 /* smooth cross-fade between the two pages (where supported) */
 @view-transition { navigation: auto; }

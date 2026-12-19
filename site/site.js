@@ -219,29 +219,20 @@
   document.querySelectorAll("[data-pix]").forEach(paint);
 
   /* ---------- theme ----------
-     The new theme opens as a circle from the switch (View Transitions),
-     or switches at once where that isn't supported. */
+     Colours fade for a third of a second (see .theme-anim in style.css). */
   var toggle = document.getElementById("theme-toggle");
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    try { localStorage.setItem("theme", theme); } catch (e) {}
-  }
+  var fadeTimer = 0;
   if (toggle) {
     toggle.checked = root.getAttribute("data-theme") === "dark";
     toggle.addEventListener("change", function () {
       var theme = toggle.checked ? "dark" : "light";
-      if (reduce || !document.startViewTransition) { applyTheme(theme); return; }
-      var box = toggle.nextElementSibling.getBoundingClientRect();
-      var x = box.left + box.width / 2, y = box.top + box.height / 2;
-      var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      root.classList.add("theme-vt");
-      var vt = document.startViewTransition(function () { applyTheme(theme); });
-      vt.ready.then(function () {
-        root.animate(
-          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
-          { duration: 700, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" });
-      });
-      vt.finished.then(function () { root.classList.remove("theme-vt"); });
+      if (!reduce) {
+        root.classList.add("theme-anim");
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(function () { root.classList.remove("theme-anim"); }, 420);
+      }
+      root.setAttribute("data-theme", theme);
+      try { localStorage.setItem("theme", theme); } catch (e) {}
     });
   }
 
@@ -264,12 +255,12 @@
   }
   function starShadows(count, seed) {
     var r = rng(seed), parts = [];
-    for (var i = 0; i < count; i++) parts.push(Math.floor(r() * 2000) + "px " + Math.floor(r() * 2000) + "px");
+    for (var i = 0; i < count; i++) parts.push(Math.floor(r() * 2000) + "px " + Math.floor(r() * 1200) + "px");
     return parts.join(","); /* no colour: the stars take the theme's colour */
   }
   var skies = document.querySelectorAll(".sky");
   if (skies.length) {
-    var layers = [starShadows(200, 7), starShadows(60, 21), starShadows(24, 42)];
+    var layers = [starShadows(130, 7), starShadows(40, 21), starShadows(16, 42)];
     var skyWatch = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { e.target.classList.toggle("paused", !e.isIntersecting); });
     }) : null;
@@ -283,7 +274,7 @@
 
   /* ---------- smooth scroll (Lenis) ---------- */
   if (!reduce && window.Lenis) {
-    new window.Lenis({ autoRaf: true, anchors: true, lerp: 0.085 });
+    new window.Lenis({ autoRaf: true, anchors: true });
   }
 
   /* ---------- reveal on scroll ---------- */
