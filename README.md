@@ -1,0 +1,31 @@
+# jagritsheoran.dev
+
+My personal site, served by [cpp-https-server](https://github.com/jagritsinghsheoran-bit/cpp-https-server), an HTTPS server I wrote in C++.
+
+Everything the server serves is in `site/`. There is no build step: plain HTML, one stylesheet and the résumé PDF.
+
+## Run it locally
+
+With the server built and a local certificate in its `certs/` folder:
+
+```sh
+cd cpp-https-server
+./build-release/server --root ../jagritsheoran.dev/site --port 8443
+```
+
+Then open https://localhost:8443.
+
+## On the server
+
+```sh
+git clone https://github.com/jagritsinghsheoran-bit/jagritsheoran.dev.git
+./build-release/server --root /path/to/jagritsheoran.dev/site --port 443 \
+  --cert /etc/letsencrypt/live/jagritsheoran.dev/fullchain.pem \
+  --key /etc/letsencrypt/live/jagritsheoran.dev/privkey.pem
+```
+
+To update the live site, `git pull` in this folder. The server reads files from disk on every request, so it doesn't need a restart.
+
+## Why it looks the way it does
+
+The site is kept small on purpose. The server sends no caching headers and no compression, every new connection costs a TLS handshake, and it only knows the content types for html, css, js, json, txt and common images. So the site is two pages and one stylesheet, and the font (Cormorant Garamond) comes from Google Fonts rather than from this server, which has no MIME type for font files.

@@ -1,0 +1,214 @@
+:root {
+  --paper: #f3efe6;
+  --ink: #1e1c19;
+  --muted: #6e685d;
+  --rule: #d8d1c3;
+  --faint: #e9e3d6;
+  --serif: "Cormorant Garamond", "EB Garamond", Garamond, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+main, .top, footer {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { text-decoration-color: var(--ink); }
+
+::selection { background: var(--ink); color: var(--paper); }
+
+/* small caps labels */
+.sc, h2, .top a, .meta {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2rem;
+  font-size: 1.05rem;
+}
+.top a { text-decoration: none; color: var(--muted); }
+.top a:hover { color: var(--ink); }
+
+header.card {
+  margin: 4.5rem 0 3.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+h1 {
+  font-weight: 500;
+  font-size: 2.4rem;
+  line-height: 1.15;
+  margin: 0 0 0.4rem;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+h1.title {
+  font-variant: normal;
+  letter-spacing: 0;
+  font-size: 2.1rem;
+}
+
+.lede {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 3.25rem 0 1rem;
+}
+
+h3 {
+  font-weight: 600;
+  font-size: 1.35rem;
+  margin: 0 0 0.15rem;
+}
+
+p { margin: 0 0 1rem; }
+
+.meta {
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0 0 0.6rem;
+}
+
+.project { margin-bottom: 2.25rem; }
+.links { font-size: 1.05rem; }
+.links a + a::before {
+  content: "·";
+  display: inline-block;
+  margin: 0 0.5rem;
+  color: var(--muted);
+}
+
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { margin-bottom: 0.3rem; }
+
+code, pre, .mono {
+  font-family: var(--mono);
+  font-size: 0.78em;
+  font-weight: 400;
+}
+code { background: var(--faint); padding: 0.05em 0.3em; border-radius: 2px; }
+
+pre {
+  background: var(--faint);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+  margin: 0 0 1.25rem;
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+.dim { color: var(--muted); }
+
+/* the numbered walk-through on server.html */
+ol.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0;
+  border-left: 1px solid var(--rule);
+}
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 1.75rem 1.75rem;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: -0.8rem;
+  top: 0.1rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  line-height: 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--muted);
+}
+ol.steps h3 { font-size: 1.25rem; }
+.who {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1.05rem;
+  margin: 0 0 1.25rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.35rem 0.6rem 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+th { font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+figure { margin: 0 0 1.5rem; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 1rem; color: var(--muted); font-style: italic; margin-top: 0.4rem; }
+
+footer {
+  margin-top: 5rem;
+  padding-bottom: 3rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+footer::before {
+  content: "";
+  display: block;
+  border-top: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
+}
+footer p { margin: 0 0 0.3rem; }
+#served { font-family: var(--mono); font-size: 0.8rem; min-height: 1.3em; }
+
+@media (max-width: 34rem) {
+  body { font-size: 1.15rem; }
+  header.card { margin-top: 3rem; }
+  h1 { font-size: 2rem; }
+  h1.title { font-size: 1.75rem; }
+}
+
+@media print {
+  .top, footer { display: none; }
+  body { background: #fff; }
+}

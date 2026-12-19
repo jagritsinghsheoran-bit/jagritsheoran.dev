@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jagrit Singh Sheoran</title>
+<meta name="description" content="Jagrit Singh Sheoran, computer science student at Manipal Institute of Technology, Bengaluru. Projects in C++.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe6'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' text-anchor='middle' fill='%231e1c19' letter-spacing='1'%3EJSS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<main>
+  <header class="card">
+    <h1>Jagrit Singh Sheoran</h1>
+    <p class="lede">I build things to understand them.</p>
+  </header>
+
+  <p>I study computer science at Manipal Institute of Technology, Bengaluru, and spend most of my free time writing C++.</p>
+  <p>This site is served by an HTTPS server I wrote from scratch. <a href="/server.html">Here is what it does</a> between you typing the address and this page appearing.</p>
+
+  <h2>Projects</h2>
+
+  <div class="project">
+    <h3>HTTPS server from scratch</h3>
+    <p class="meta">C++23 · POSIX sockets · OpenSSL · Oct 2026 to now</p>
+    <p>A static file server built directly on the Linux socket API. I wrote the HTTP/1.1 parser, the file handling and the thread pool myself; the encryption comes from OpenSSL. With 4 worker threads it serves about 94,000 small files a second.</p>
+    <p class="links"><a href="/server.html">How it works</a><a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server">Source</a></p>
+  </div>
+
+  <div class="project">
+    <h3>Multithreaded file search engine</h3>
+    <p class="meta">C++20 · standard library only</p>
+    <p>Full-text search over a folder of text files: an inverted index with BM25 ranking. Indexing is split across threads that each build a private index and merge at the end, so there are no locks. The parallel merge once dropped token totals and turned every score into 0; fixing that also made queries about 50 times faster.</p>
+    <p class="links"><a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine">Source</a><a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/releases/tag/v0.2.0">Release v0.2.0</a></p>
+  </div>
+
+  <h2>Now</h2>
+  <p>The server runs on a small VPS with a Let’s Encrypt certificate. Next, an <code>epoll</code> event loop to compare against the thread pool.</p>
+
+  <h2>Education</h2>
+  <p>B.Tech in Computer Science and Engineering, Manipal Institute of Technology, Bengaluru, 2025 to 2029. CGPA 8.38 after three semesters.</p>
+
+  <h2>Contact</h2>
+  <ul class="plain">
+    <li><a href="mailto:jagritsinghsheoran@gmail.com">jagritsinghsheoran@gmail.com</a></li>
+    <li><a href="https://github.com/jagritsinghsheoran-bit">GitHub</a> · <a href="https://www.linkedin.com/in/jagritsinghsheoran/">LinkedIn</a> · <a href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf">Résumé (PDF)</a></li>
+  </ul>
+</main>
+
+<footer>
+  <p>Served by <a href="/server.html">my own HTTPS server</a>.</p>
+  <p id="served"></p>
+</footer>
+
+<script>
+fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
+  var type = (r.headers.get("content-type") || "").split(";")[0];
+  var len = r.headers.get("content-length");
+  document.getElementById("served").textContent =
+    "HTTP/1.1 " + r.status + " " + r.statusText + " · " + type + (len ? " · " + len + " bytes" : "");
+}).catch(function () {});
+</script>
+</body>
+</html>
