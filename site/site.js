@@ -218,15 +218,39 @@
   }
   document.querySelectorAll("[data-pix]").forEach(paint);
 
-  /* ---------- theme ---------- */
+  /* ---------- theme ----------
+     The new theme opens as a circle from the switch (View Transitions),
+     or switches at once where that isn't supported. */
   var toggle = document.getElementById("theme-toggle");
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+  }
   if (toggle) {
     toggle.checked = root.getAttribute("data-theme") === "dark";
     toggle.addEventListener("change", function () {
       var theme = toggle.checked ? "dark" : "light";
-      root.setAttribute("data-theme", theme);
-      try { localStorage.setItem("theme", theme); } catch (e) {}
+      if (reduce || !document.startViewTransition) { applyTheme(theme); return; }
+      var box = toggle.nextElementSibling.getBoundingClientRect();
+      var x = box.left + box.width / 2, y = box.top + box.height / 2;
+      var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add("theme-vt");
+      var vt = document.startViewTransition(function () { applyTheme(theme); });
+      vt.ready.then(function () {
+        root.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
+          { duration: 700, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" });
+      });
+      vt.finished.then(function () { root.classList.remove("theme-vt"); });
     });
+  }
+
+  /* ---------- pinned top bar: a hairline appears once you scroll ---------- */
+  var head = document.querySelector(".site-head");
+  if (head) {
+    var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   /* ---------- starfield (idea and animation from Uiverse.io by jaykdoe, MIT) ---------- */
@@ -240,28 +264,30 @@
   }
   function starShadows(count, seed) {
     var r = rng(seed), parts = [];
-    for (var i = 0; i < count; i++) {
-      parts.push(Math.floor(r() * 2000) + "px " + Math.floor(r() * 2000) + "px #fff");
-    }
-    return parts.join(",");
+    for (var i = 0; i < count; i++) parts.push(Math.floor(r() * 2000) + "px " + Math.floor(r() * 2000) + "px");
+    return parts.join(","); /* no colour: the stars take the theme's colour */
   }
   var skies = document.querySelectorAll(".sky");
   if (skies.length) {
-    var layers = [starShadows(220, 7), starShadows(70, 21), starShadows(30, 42)];
+    var layers = [starShadows(200, 7), starShadows(60, 21), starShadows(24, 42)];
+    var skyWatch = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle("paused", !e.isIntersecting); });
+    }) : null;
     skies.forEach(function (sky) {
       sky.innerHTML = '<i class="s1"></i><i class="s2"></i><i class="s3"></i>';
       var stars = sky.querySelectorAll("i");
       for (var i = 0; i < 3; i++) stars[i].style.setProperty("--s", layers[i]);
+      if (skyWatch) skyWatch.observe(sky);
     });
   }
 
   /* ---------- smooth scroll (Lenis) ---------- */
   if (!reduce && window.Lenis) {
-    new window.Lenis({ autoRaf: true, anchors: true });
+    new window.Lenis({ autoRaf: true, anchors: true, lerp: 0.085 });
   }
 
   /* ---------- reveal on scroll ---------- */
-  var reveals = document.querySelectorAll(".reveal, .snap");
+  var reveals = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
     reveals.forEach(function (el) { el.classList.add("in"); });
   } else {
@@ -292,21 +318,22 @@
     var t0 = phases[0][2], total = n.responseEnd - t0;
     if (total <= 0) return null;
 
-    var legend = document.getElementById("legend"), DRAW = 1500, tls = 0;
+    var legend = document.getElementById("legend"), DRAW = 1600, tls = 0;
     bar.classList.remove("drawn");
     bar.innerHTML = "";
     legend.innerHTML = "";
-    phases.forEach(function (p) {
+    phases.forEach(function (p, i) {
       var len = p[3] - p[2];
       if (p[0] === "tls") tls = len;
       var seg = document.createElement("span");
       seg.className = "seg c-" + p[0];
       seg.style.left = ((p[2] - t0) / total * 100) + "%";
       seg.style.width = "max(4px, " + (len / total * 100) + "%)";
-      seg.style.transitionDelay = Math.round((p[2] - t0) / total * DRAW) + "ms";
-      seg.style.transitionDuration = Math.max(200, Math.round(len / total * DRAW)) + "ms";
+      seg.style.transitionDelay = Math.round((p[2] - t0) / total * DRAW * 0.8) + "ms";
+      seg.style.transitionDuration = Math.max(500, Math.round(len / total * DRAW)) + "ms";
       bar.appendChild(seg);
       var li = document.createElement("li");
+      li.style.animationDelay = (150 + i * 90) + "ms";
       li.innerHTML = '<i class="c-' + p[0] + '"></i>' + p[1] + '<span class="ms">' + fmt(len) + " ms</span>";
       legend.appendChild(li);
     });
@@ -330,26 +357,28 @@
     note.innerHTML = text + (link ? ' <a href="' + link + '">What happens in each step</a>.' : "");
   }
 
-  /* the packet: travels to the server and comes back as a page */
+  /* the packet: glides to the server and comes back as a page */
   var packet = document.getElementById("packet");
+  var GLIDE = "cubic-bezier(0.65, 0, 0.35, 1)";
   function sendPacket() {
     if (!packet || reduce || !packet.animate) return Promise.resolve();
-    var track = packet.parentElement;
-    var dist = Math.max(0, track.clientWidth - packet.offsetWidth);
+    var dist = Math.max(0, packet.parentElement.clientWidth - packet.offsetWidth);
     packet.setAttribute("data-pix", "packet"); paint(packet);
-    packet.style.opacity = "1";
-    var go = packet.animate(
+    packet.getAnimations().forEach(function (a) { a.cancel(); });
+    return packet.animate(
       [{ transform: "translate(0, -50%)" }, { transform: "translate(" + dist + "px, -50%)" }],
-      { duration: 950, easing: "steps(14, end)", fill: "forwards" });
-    return go.finished.then(function () {
-      return packet.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 0 }, { opacity: 1 }],
-        { duration: 420, easing: "steps(4, end)" }).finished;
-    }).then(function () {
-      packet.setAttribute("data-pix", "page"); paint(packet);
-      return packet.animate(
-        [{ transform: "translate(" + dist + "px, -50%)" }, { transform: "translate(0, -50%)" }],
-        { duration: 850, easing: "steps(12, end)", fill: "forwards" }).finished;
-    });
+      { duration: 1100, easing: GLIDE, fill: "forwards" }).finished
+      .then(function () {
+        return packet.animate([{ opacity: 1, transform: "translate(" + dist + "px, -50%)" }, { opacity: 0, transform: "translate(" + dist + "px, -50%) scale(0.6)" }],
+          { duration: 260, easing: "ease-in", fill: "forwards" }).finished;
+      }).then(function () {
+        packet.setAttribute("data-pix", "page"); paint(packet);
+        return packet.animate(
+          [{ opacity: 0, transform: "translate(" + dist + "px, -50%) scale(0.6)" },
+           { opacity: 1, transform: "translate(" + (dist * 0.92) + "px, -50%) scale(1)", offset: 0.15 },
+           { opacity: 1, transform: "translate(0, -50%) scale(1)" }],
+          { duration: 1100, easing: GLIDE, fill: "forwards" }).finished;
+      });
   }
 
   function firstDraw() {
@@ -359,9 +388,27 @@
     if (r) setNote(r.tls, true);
     sendPacket();
   }
-  if (document.getElementById("bar")) {
-    if (document.readyState === "complete") firstDraw();
-    else window.addEventListener("load", function () { setTimeout(firstDraw, 0); });
+
+  /* ---------- the page-load moment ----------
+     Wait for the fonts (so nothing jumps when they swap in), then let the hero
+     rise in order, then draw this visit's timings. */
+  var hero = document.querySelector(".hero");
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    if (hero) hero.classList.add("ready");
+    if (document.getElementById("bar")) setTimeout(firstDraw, reduce ? 0 : 650);
+  }
+  function whenLoaded(fn) {
+    if (document.readyState === "complete") fn();
+    else window.addEventListener("load", fn);
+  }
+  if (document.fonts && document.fonts.ready) {
+    Promise.race([document.fonts.ready, new Promise(function (ok) { setTimeout(ok, 1500); })])
+      .then(function () { whenLoaded(function () { requestAnimationFrame(start); }); });
+  } else {
+    whenLoaded(start);
   }
 
   /* "Send another request": a real request to the server, timed the same way */
@@ -374,12 +421,10 @@
       var trip = sendPacket();
       fetch(url, { cache: "no-store" }).then(function (res) { return res.text(); }).then(function () {
         var entries = performance.getEntriesByName(new URL(url, location.href).href);
-        var e = entries[entries.length - 1];
-        var r = drawTiming(e, "That request took %.");
+        var r = drawTiming(entries[entries.length - 1], "That request took %.");
         if (r) setNote(r.tls, false);
-      }).catch(function () {}).then(function () {
-        return trip;
-      }).then(function () { again.disabled = false; });
+      }).catch(function () {}).then(function () { return trip; })
+        .then(function () { again.disabled = false; });
     });
   }
 
@@ -398,21 +443,28 @@
     }).catch(function () {});
   }
 
-  /* ---------- inventory ---------- */
-  var card = document.getElementById("item-card");
-  var items = document.querySelectorAll(".slot");
-  function show(slot) {
-    if (!card) return;
-    items.forEach(function (s) { s.setAttribute("aria-pressed", s === slot ? "true" : "false"); });
-    card.querySelector(".item-name").textContent = slot.getAttribute("data-name");
-    card.querySelector(".item-desc").textContent = slot.getAttribute("data-desc");
+  /* ---------- workbench ---------- */
+  var note = document.getElementById("tool-note");
+  var tools = document.querySelectorAll(".tool");
+  var current = null;
+  function show(tool) {
+    if (!note || tool === current) return;
+    current = tool;
+    tools.forEach(function (t) { t.setAttribute("aria-pressed", t === tool ? "true" : "false"); });
+    var name = note.querySelector(".tool-name"), desc = note.querySelector(".tool-desc");
+    desc.style.opacity = "0";
+    setTimeout(function () {
+      name.textContent = tool.getAttribute("data-name");
+      desc.textContent = tool.getAttribute("data-desc");
+      desc.style.opacity = "1";
+    }, reduce ? 0 : 140);
   }
-  items.forEach(function (slot) {
-    slot.addEventListener("click", function () { show(slot); });
-    slot.addEventListener("mouseenter", function () { show(slot); });
-    slot.addEventListener("focus", function () { show(slot); });
+  tools.forEach(function (tool) {
+    tool.addEventListener("click", function () { show(tool); });
+    tool.addEventListener("mouseenter", function () { show(tool); });
+    tool.addEventListener("focus", function () { show(tool); });
   });
-  if (items.length) show(items[0]);
+  if (tools.length) show(tools[0]);
 
   /* ---------- the time in Bengaluru ---------- */
   var clock = document.getElementById("clock");

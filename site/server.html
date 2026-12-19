@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How this page reached you · Jagrit Singh Sheoran</title>
 <meta name="description" content="What my C++ HTTPS server does between you typing an address and the page appearing.">
-<meta name="theme-color" content="#16213a">
+<meta name="theme-color" content="#e9ece4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e110e" media="(prefers-color-scheme: dark)">
 <script>
   /* pick the theme before anything is drawn, so there is no flash */
   (function () {
@@ -16,7 +17,7 @@
     d.classList.add("js");
   })();
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2316213a'/%3E%3Cpath fill='%23d9a441' d='M9 3h3v8h-1v1H6v-1H5V9h2v1h2z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231f5135'/%3E%3Cpath fill='%23e07a3f' d='M9 3h3v8h-1v1H6v-1H5V9h2v1h2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono&display=swap">
@@ -26,8 +27,7 @@
 </head>
 <body>
 
-<header class="band hero">
-  <div class="sky" aria-hidden="true"></div>
+<header class="site-head">
   <div class="wrap">
     <nav class="topnav">
       <a href="/" class="monogram" aria-label="Home">JSS</a>
@@ -57,13 +57,19 @@
         </label>
       </div>
     </nav>
+  </div>
+</header>
 
-    <h1 class="page-title">How this page reached you</h1>
-    <p class="motto">What my server did between you typing the address and this page appearing.<span class="cursor" aria-hidden="true"></span></p>
+<section class="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
 
-    <section class="visit" aria-live="polite">
+    <h1 class="page-title intro-step">How this page reached you</h1>
+    <p class="motto intro-step" style="--delay: 140ms">What my server did between you typing the address and this page appearing.<span class="cursor" aria-hidden="true"></span></p>
+
+    <section class="visit intro-step" style="--delay: 260ms" aria-live="polite">
       <p class="visit-head" id="visit-head" data-headline="Your request for this page took %.">This page was served by an HTTPS server I wrote in C++.</p>
-      <div class="bar notched" id="bar" hidden></div>
+      <div class="bar" id="bar" hidden></div>
       <ul class="legend" id="legend"></ul>
       <div class="visit-foot">
         <button class="key" type="button" id="again"><span class="button_top">Send another request</span></button>
@@ -71,7 +77,7 @@
       </div>
     </section>
   </div>
-</header>
+</section>
 
 <main class="wrap">
   <div class="article">
@@ -172,7 +178,7 @@ Connection: <span data-h="connection">keep-alive</span></code></pre>
   </div>
 </main>
 
-<footer class="band">
+<footer class="outro" style="padding-top: 3rem">
   <div class="sky" aria-hidden="true"></div>
   <div class="wrap">
     <div class="bigmark" aria-hidden="true">JSS</div>
