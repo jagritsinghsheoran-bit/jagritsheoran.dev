@@ -32,8 +32,10 @@
     <nav class="topnav">
       <a href="/" class="key monogram" aria-label="Home"><span class="button_top">JSS</span></a>
       <div class="right">
+        <a class="navlink" href="#projects">Projects</a>
         <a class="navlink" href="/server.html">How this site works</a>
         <a class="navlink" href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf">Résumé</a>
+        <a class="navlink keep" href="#contact">Contact</a>
         <label class="mode-switch" title="Light or dark">
           <!-- From Uiverse.io by RiccardoRapelli - https://uiverse.io/RiccardoRapelli/jolly-chicken-91
                MIT License, Copyright (c) RiccardoRapelli (Riccardo Rapelli) -->
@@ -95,7 +97,7 @@
 <main class="wrap">
   <p class="intro reveal">I study computer science at Manipal Institute of Technology, Bengaluru, and spend most of my free time writing C++. Two things I’ve built so far:</p>
 
-  <article class="project">
+  <article class="project" id="projects">
     <div class="reveal">
       <h2 class="section-title">An HTTPS server, from scratch</h2>
       <p class="made">C++23 on the Linux socket API, with OpenSSL. October 2026 to now.</p>
@@ -117,45 +119,66 @@ Connection: <span data-h="connection">keep-alive</span></pre>
   <article class="project">
     <div class="reveal">
       <h2 class="section-title">A multithreaded file search engine</h2>
-      <p class="made">C++20, standard library only.</p>
-      <p>Full-text search over a folder of text files, ranked with BM25. Indexing is split across threads that each build a private index and merge at the end, so there are no locks. The parallel merge once dropped token totals and turned every score into 0; fixing that also made queries about 50 times faster.</p>
+      <p class="made">C++20, standard library only. A console app for Windows, release v0.2.0.</p>
+      <p>Point it at a folder of text files and it builds an index, then answers searches ranked by relevance (BM25, the scoring behind many search engines). Indexing is split across one thread per core; each builds its own index and they are merged at the end, so no locks are needed. On 10,000 files (100 MiB) that brought indexing from 3.2 s to 2.3 s.</p>
+      <p>The hardest bug: the parallel merge dropped the token totals, so every score came out as 0. Fixing it also made searches about 50 times faster.</p>
       <div class="keys">
         <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine"><span class="button_top">Source</span></a>
-        <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/releases/tag/v0.2.0"><span class="button_top">Release v0.2.0</span></a>
+        <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/releases/tag/v0.2.0"><span class="button_top">Download v0.2.0</span></a>
       </div>
     </div>
-    <figure class="specimen reveal" style="--delay: 120ms">
-<pre><span class="k">"socket"</span>     doc 12 <span class="d">×4</span>   doc 87 <span class="d">×1</span>   doc 140 <span class="d">×2</span>
-<span class="k">"thread"</span>     doc 3 <span class="d">×7</span>    doc 12 <span class="d">×2</span>
-<span class="k">"handshake"</span>  doc 87 <span class="d">×3</span></pre>
-      <figcaption>The heart of it, an inverted index: each word points to the files it appears in and how often. BM25 turns those counts into a ranking.</figcaption>
+    <figure class="specimen term reveal" style="--delay: 120ms" id="search-demo">
+      <div class="term-head"><span class="pixel-label">search-engine</span><button class="term-replay pixel-label" type="button" hidden>Replay</button></div>
+<pre><span class="t-l"><span class="k">search-engine&gt;</span> <span class="t-type">2</span></span><span class="t-l">Folder to index: <span class="t-type">C:\SearchEngineBenchmarkCorpus</span></span><span class="t-l d">Using 11 worker threads</span><span class="t-l"><span class="t-bar">[##############################] 100%  10000 / 10000</span></span><span class="t-l">Indexed 10000 documents in <span class="k">2.31 s</span>.</span><span class="t-l"> </span><span class="t-l"><span class="k">query&gt;</span> <span class="t-type">mutex deadlock</span></span><span class="t-l"> 1.  document_08340.txt   <span class="k">6.1868</span></span><span class="t-l"> 2.  document_05121.txt   <span class="k">6.1069</span></span><span class="t-l"> 3.  document_02246.txt   <span class="k">6.0937</span></span><span class="t-l d">   ...</span><span class="t-l">10.  document_01878.txt   <span class="k">5.8508</span></span><span class="t-l d">     ...and 3663 more</span></pre>
+      <figcaption>A real run from the project’s README: indexing the 10,000-file benchmark corpus, then a search.</figcaption>
     </figure>
   </article>
 
-  <section class="workbench">
+  <section class="workbench" id="workbench">
     <h2 class="section-title reveal">Workbench</h2>
-    <p class="reveal">The tools I actually use. Pick one to see what I use it for.</p>
-    <div class="tools reveal">
-      <button class="tool" type="button" data-name="C++23" data-desc="What everything here is written in. I learnt it properly by working through all of learncpp.com."><span class="px" data-pix="cpp" data-scale="3"></span><span class="pixel-label">C++</span></button>
-      <button class="tool" type="button" data-name="CMake" data-desc="Builds the server as four small libraries, plus a debug build with sanitizers and a fast release build."><span class="px" data-pix="hammer" data-scale="3"></span><span class="pixel-label">CMake</span></button>
-      <button class="tool" type="button" data-name="Clang and GCC" data-desc="Clang while I write the code, GCC 14 on the server that runs it."><span class="px" data-pix="gear" data-scale="3"></span><span class="pixel-label">Clang</span></button>
-      <button class="tool" type="button" data-name="Git" data-desc="Every stage of the server, from the first socket to TLS, is a commit you can read on GitHub."><span class="px" data-pix="branch" data-scale="3"></span><span class="pixel-label">Git</span></button>
-      <button class="tool" type="button" data-name="Linux" data-desc="The socket API the whole server is built on, and where it runs."><span class="px" data-pix="penguin" data-scale="3"></span><span class="pixel-label">Linux</span></button>
-      <button class="tool" type="button" data-name="OpenSSL" data-desc="Does the encryption. I wrote everything around it: loading the certificate, the handshake, reads and writes."><span class="px" data-pix="padlock" data-scale="3"></span><span class="pixel-label">OpenSSL</span></button>
-      <button class="tool" type="button" data-name="wrk" data-desc="How I measured 94,000 requests a second, and found a 36 ms stall caused by Nagle’s algorithm."><span class="px" data-pix="stopwatch" data-scale="3"></span><span class="pixel-label">wrk</span></button>
-      <button class="tool" type="button" data-name="AddressSanitizer and UBSan" data-desc="On in every debug build, so a memory bug stops the program at the exact line instead of hiding."><span class="px" data-pix="magnifier" data-scale="3"></span><span class="pixel-label">ASan</span></button>
-      <button class="tool next" type="button" data-name="epoll, next" data-desc="What I’m learning next: an event loop with epoll, to compare against the thread pool."><span class="px" data-pix="question" data-scale="3"></span><span class="pixel-label">Next</span></button>
-    </div>
-    <div class="tool-note" id="tool-note" aria-live="polite">
-      <p class="tool-name"></p>
-      <p class="tool-desc">Pick a tool to see what I use it for.</p>
+    <p class="reveal">What I work with, from writing the code to running it.</p>
+    <div class="bench">
+      <div class="bench-col reveal" style="--delay: 0ms">
+        <h3 class="pixel-label">Write</h3>
+        <ul>
+        <li class="tool"><span class="px" data-pix="cpp" data-scale="3"></span><div><h4>C++</h4><p>My main language: modern C++, 20 and 23. I learnt it properly by working through all of learncpp.com.</p></div></li>
+        <li class="tool"><span class="px" data-pix="editor" data-scale="3"></span><div><h4>Visual Studio and VS Code</h4><p>Visual Studio with MSVC for Windows projects, VS Code for everything else.</p></div></li>
+        </ul>
+      </div>
+      <div class="bench-col reveal" style="--delay: 80ms">
+        <h3 class="pixel-label">Build</h3>
+        <ul>
+        <li class="tool"><span class="px" data-pix="hammer" data-scale="3"></span><div><h4>CMake</h4><p>Describes how a project is built: a debug build with every check turned on, and a fast release build.</p></div></li>
+        <li class="tool"><span class="px" data-pix="gear" data-scale="3"></span><div><h4>GCC, Clang and MSVC</h4><p>The compilers I build with. Each one warns about different mistakes.</p></div></li>
+        </ul>
+      </div>
+      <div class="bench-col reveal" style="--delay: 160ms">
+        <h3 class="pixel-label">Check</h3>
+        <ul>
+        <li class="tool"><span class="px" data-pix="magnifier" data-scale="3"></span><div><h4>Sanitizers</h4><p>AddressSanitizer and UBSan in every debug build: a memory bug stops the program at the line that caused it.</p></div></li>
+        <li class="tool"><span class="px" data-pix="stopwatch" data-scale="3"></span><div><h4>wrk</h4><p>Load testing anything that speaks HTTP. Repeated runs and medians, not one lucky number.</p></div></li>
+        </ul>
+      </div>
+      <div class="bench-col reveal" style="--delay: 240ms">
+        <h3 class="pixel-label">Run</h3>
+        <ul>
+        <li class="tool"><span class="px" data-pix="penguin" data-scale="3"></span><div><h4>Linux</h4><p>Where servers live, and where I learnt the socket API.</p></div></li>
+        <li class="tool"><span class="px" data-pix="window" data-scale="3"></span><div><h4>Windows</h4><p>My everyday machine, and what the search engine ships for.</p></div></li>
+        <li class="tool"><span class="px" data-pix="branch" data-scale="3"></span><div><h4>Git and GitHub</h4><p>Every project, built up in small commits you can read.</p></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="facts">
-    <div class="reveal">
-      <h3>Now</h3>
-      <p>Running the server on a small VPS with a Let’s Encrypt certificate. Next, an <code>epoll</code> event loop to compare against the thread pool.</p>
+    <div class="now reveal">
+      <h3>Now <span class="stamp">December 2026</span></h3>
+      <dl>
+        <dt>Building</dt>
+        <dd>Putting my web server on the internet. It’s the HTTPS server above, written from scratch in C++. It is moving onto a small rented Linux machine (a VPS), with a free Let’s Encrypt certificate and a system service that restarts it if it ever crashes, so it can serve this site to everyone.</dd>
+        <dt>Next</dt>
+        <dd>A second way for the server to handle connections. Today a fixed pool of threads takes them in turn; I’ll rewrite that as one <code>epoll</code> event loop, the approach servers like nginx use, and benchmark the two against each other.</dd>
+      </dl>
     </div>
     <div class="reveal" style="--delay: 100ms">
       <h3>Studying</h3>
@@ -164,13 +187,14 @@ Connection: <span data-h="connection">keep-alive</span></pre>
   </section>
 </main>
 
-<footer class="outro">
+<footer class="outro" id="contact">
   <div class="sky" aria-hidden="true"></div>
   <div class="wrap">
     <div class="reveal">
       <h2><span>Let’s build</span><span>something.</span></h2>
       <p>If you want to talk about any of this, or work on something together, write to me. I read everything.</p>
       <p class="clock" id="clock"></p>
+      <div class="reach">
         <!-- arrow button: Uiverse.io by gharsh11032000, MIT (see style.css) -->
         <a class="go" href="mailto:jagritsinghsheoran@gmail.com">
           <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
@@ -178,6 +202,15 @@ Connection: <span data-h="connection">keep-alive</span></pre>
           <span class="circle"></span>
           <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path></svg>
         </a>
+        <button class="copy-mail" type="button" data-copy="jagritsinghsheoran@gmail.com" aria-label="Copy my email address">
+          <span class="copy-addr">jagritsinghsheoran@gmail.com</span>
+          <span class="copy-state" aria-hidden="true">
+            <svg class="i-copy" viewBox="0 0 24 24"><path d="M8 3h11v13h-2V5H8V3zM5 7h10v14H5V7zm2 2v10h6V9H7z"/></svg>
+            <svg class="i-done" viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>
+          </span>
+          <span class="copy-msg pixel-label" aria-live="polite"></span>
+        </button>
+        </div>
     </div>
     <ul class="contact reveal" style="--delay: 120ms" aria-label="Elsewhere">
       <li><a href="mailto:jagritsinghsheoran@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 5h20v14H2V5zm2 2v.6l8 5 8-5V7H4zm16 2.95-8 5-8-5V17h16V9.95z"/></svg><span class="pixel-label">Email</span></a></li>

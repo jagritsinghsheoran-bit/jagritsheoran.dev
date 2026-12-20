@@ -180,6 +180,34 @@
       "............###.",
       ".............##."
     ],
+    editor: [
+      "################",
+      "#oooooooooooooo#",
+      "################",
+      "#..............#",
+      "#.+++..####....#",
+      "#...+++..###...#",
+      "#.+++..#####...#",
+      "#..............#",
+      "#.####..++.....#",
+      "#..............#",
+      "#..............#",
+      "################"
+    ],
+    window: [
+      "################",
+      "#oooooooooo#+#+#",
+      "################",
+      "#......##......#",
+      "#......##......#",
+      "#......##......#",
+      "################",
+      "#......##......#",
+      "#......##......#",
+      "#......##......#",
+      "#......##......#",
+      "################"
+    ],
     question: [
       ".....######.....",
       "....##....##....",
@@ -436,28 +464,97 @@
     }).catch(function () {});
   }
 
-  /* ---------- workbench ---------- */
-  var note = document.getElementById("tool-note");
-  var tools = document.querySelectorAll(".tool");
-  var current = null;
-  function show(tool) {
-    if (!note || tool === current) return;
-    current = tool;
-    tools.forEach(function (t) { t.setAttribute("aria-pressed", t === tool ? "true" : "false"); });
-    var name = note.querySelector(".tool-name"), desc = note.querySelector(".tool-desc");
-    desc.style.opacity = "0";
-    setTimeout(function () {
-      name.textContent = tool.getAttribute("data-name");
-      desc.textContent = tool.getAttribute("data-desc");
-      desc.style.opacity = "1";
-    }, reduce ? 0 : 140);
+  /* ---------- the search engine replay ----------
+     The terminal holds the finished output, so it reads fine without JS or
+     with reduced motion. Otherwise it plays the run once when it scrolls into
+     view: commands are typed, the progress bar fills, results come in. */
+  var demo = document.getElementById("search-demo");
+  if (demo && !reduce && "IntersectionObserver" in window) {
+    var lines = demo.querySelectorAll(".t-l");
+    var replay = demo.querySelector(".term-replay");
+    var barEl = demo.querySelector(".t-bar");
+    var BAR_DONE = barEl.textContent;
+    var typed = demo.querySelectorAll(".t-type");
+    typed.forEach(function (t) { t.setAttribute("data-full", t.textContent); });
+    var run = 0;
+
+    var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
+    var typeInto = function (el, id) {
+      var full = el.getAttribute("data-full"), i = 0;
+      el.textContent = "";
+      el.classList.add("caret");
+      return new Promise(function (ok) {
+        (function next() {
+          if (id !== run) return ok();
+          if (i >= full.length) { el.classList.remove("caret"); return ok(); }
+          el.textContent = full.slice(0, ++i);
+          setTimeout(next, 45 + Math.random() * 45);
+        })();
+      });
+    };
+    var fillBar = function (id) {
+      var t0 = performance.now(), DUR = 1300;
+      return new Promise(function (ok) {
+        (function frame(now) {
+          if (id !== run) return ok();
+          var k = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - k, 2);
+          var n = Math.round(e * 30), docs = Math.round(e * 10000);
+          barEl.textContent = "[" + "#".repeat(n) + " ".repeat(30 - n) + "] " +
+            String(Math.round(e * 100)).padStart(3) + "%  " + String(docs).padStart(5) + " / 10000";
+          if (k < 1) requestAnimationFrame(frame); else { barEl.textContent = BAR_DONE; ok(); }
+        })(t0);
+      });
+    };
+
+    var play = function () {
+      var id = ++run;
+      replay.classList.remove("on");
+      demo.classList.add("playing");
+      lines.forEach(function (l) { l.classList.remove("shown"); });
+      typed.forEach(function (t) { t.textContent = ""; });
+      var show = function (i) { if (id === run) lines[i].classList.add("shown"); };
+      var p = wait(250);
+      lines.forEach(function (line, i) {
+        p = p.then(function () {
+          if (id !== run) return;
+          show(i);
+          var t = line.querySelector(".t-type");
+          if (t) return typeInto(t, id).then(function () { return wait(260); });
+          if (line.querySelector(".t-bar")) return fillBar(id).then(function () { return wait(150); });
+          return wait(i > 6 ? 110 : 200);
+        });
+      });
+      p.then(function () { if (id === run) { replay.hidden = false; replay.classList.add("on"); } });
+    };
+
+    var seen = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { seen.disconnect(); play(); }
+    }, { threshold: 0.45 });
+    demo.classList.add("playing"); /* hide the lines until it plays */
+    seen.observe(demo);
+    replay.addEventListener("click", play);
   }
-  tools.forEach(function (tool) {
-    tool.addEventListener("click", function () { show(tool); });
-    tool.addEventListener("mouseenter", function () { show(tool); });
-    tool.addEventListener("focus", function () { show(tool); });
+
+  /* ---------- copy the email address ---------- */
+  document.querySelectorAll(".copy-mail").forEach(function (btn) {
+    var msg = btn.querySelector(".copy-msg"), timer = null;
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      var done = function (ok) {
+        msg.textContent = ok ? "Copied" : "Select and copy it";
+        btn.classList.add("copied");
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.classList.remove("copied"); }, 1800);
+        if (!ok) { /* fall back to selecting the address so it can be copied by hand */
+          var r = document.createRange(); r.selectNodeContents(btn.querySelector(".copy-addr"));
+          var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else done(false);
+    });
   });
-  if (tools.length) show(tools[0]);
 
   /* ---------- landscape ----------
      A valley under the hero: mountains, hills, forest, a village with a windmill,
