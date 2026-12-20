@@ -352,7 +352,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
   font-size: 1.1rem;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--ink) 80%, var(--paper));
 }
 .legend li { display: flex; gap: 0.55rem; align-items: baseline; white-space: nowrap; animation: fadein 0.6s var(--soft) both; }
 .legend i { flex: none; width: 0.7rem; height: 0.7rem; transform: translateY(0.05rem); }
@@ -360,7 +360,28 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 @keyframes fadein { from { opacity: 0; transform: translateY(6px); } }
 
 .visit-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.75rem; }
-.visit-note { margin: 0; color: var(--muted); font-size: 1.15rem; max-width: var(--text); }
+/* the note sits over the landscape, so it gets its own soft plate and full-strength text */
+.visit-note {
+  margin: 0;
+  max-width: var(--text);
+  padding: 0.6rem 1rem 0.65rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rule) 70%, transparent);
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.visit-note a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+  white-space: nowrap;
+}
+.visit-note a::after { content: " →"; display: inline-block; transition: transform 0.4s var(--soft); }
+.visit-note a:hover::after { transform: translateX(3px); }
+:root[data-theme="dark"] .visit-note a { color: var(--accent-2); }
 
 .c-lookup { background: var(--ph-lookup); }
 .c-connect { background: var(--ph-connect); }

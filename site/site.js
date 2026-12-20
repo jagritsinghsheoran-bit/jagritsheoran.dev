@@ -236,19 +236,19 @@
       ".############...",
       "................"
     ],
-    gate: [
+    clang: [
       "................",
-      "....######......",
-      "....#ooooo##....",
-      "++++#oooooo#....",
-      "....#ooooooo#...",
-      "....#ooooooo#+++",
-      "....#ooooooo#...",
-      "++++#oooooo#....",
-      "....#ooooo##....",
-      "....######......",
-      "................",
-      "................"
+      ".....######.....",
+      "....#oooooo#....",
+      "...#oo####oo#...",
+      "...#oo#..#++#...",
+      "...#oo#..####...",
+      "...#oo#.........",
+      "...#oo#..####...",
+      "...#oo#..#++#...",
+      "...#oo####oo#...",
+      "....#oooooo#....",
+      ".....######....."
     ],
     question: [
       ".....######.....",
@@ -417,7 +417,7 @@
       : firstVisit
         ? "Your browser reused a connection it already had open, so there was no handshake this time."
         : "That one reused the open connection, so there was no handshake: the bar is the server reading your request and sending the page.";
-    note.innerHTML = text + (link ? ' <a href="' + link + '">What happens in each step</a>.' : "");
+    note.innerHTML = text + (link ? ' <a href="' + link + '">What happens in each step</a>' : "");
   }
 
   /* the packet: glides to the server and comes back as a page */
