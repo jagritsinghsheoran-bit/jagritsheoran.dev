@@ -312,12 +312,78 @@
     });
   }
 
-  /* ---------- pinned top bar: a hairline appears once you scroll ---------- */
+  /* ---------- scrolling: the top bar's hairline and the back-to-top button ----------
+     Neither listens to scroll events. Two invisible markers sit at the top of the
+     page, and the browser reports when they leave the screen; reading the scroll
+     position on every scroll event would make it lay the page out again each time. */
+  var lenis = null;
   var head = document.querySelector(".site-head");
-  if (head) {
-    var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 8); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+  var toTop = document.createElement("button");
+  toTop.type = "button";
+  toTop.className = "key to-top";
+  toTop.setAttribute("aria-label", "Back to the top");
+  toTop.title = "Back to the top";
+  toTop.innerHTML = '<span class="button_top"><svg viewBox="0 0 9 9" aria-hidden="true">' +
+    '<path d="M4 1h1v1h1v1h1v1h1v1H6v3H3V5H1V4h1V3h1V2h1z"/></svg></span>';
+  document.body.appendChild(toTop);
+  toTop.addEventListener("click", function () {
+    var land = function () {
+      var home = document.querySelector(".monogram");
+      if (home) home.focus({ preventScroll: true }); /* keyboard users carry on from the top */
+    };
+    if (lenis) lenis.scrollTo(0, { duration: 1.1, onComplete: land });
+    else { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); land(); }
+  });
+  var marker = function (height) {
+    var m = document.createElement("div");
+    m.setAttribute("aria-hidden", "true");
+    m.style.cssText = "position:absolute;top:0;left:0;width:1px;pointer-events:none;visibility:hidden;height:" + height;
+    document.body.appendChild(m);
+    return m;
+  };
+  if ("IntersectionObserver" in window) {
+    var nearTop = marker("8px"), firstScreen = marker("110vh");
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (head) head.classList.toggle("scrolled", !e.isIntersecting);
+      });
+    }).observe(nearTop);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { toTop.classList.toggle("on", !e.isIntersecting); });
+    }).observe(firstScreen);
+
+    /* animations in parts of the page you can't see are paused (see .offscreen) */
+    var offWatch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle("offscreen", !e.isIntersecting); });
+    });
+    document.querySelectorAll(".hero, .status.live, .term").forEach(function (el) { offWatch.observe(el); });
+
+    /* the top bar underlines the section you're reading: whichever one crosses
+       a line 40% of the way down the screen */
+    var spy = new Map();
+    document.querySelectorAll('.topnav a[href^="#"]').forEach(function (a) {
+      var target = document.querySelector(a.getAttribute("href"));
+      if (!target) return;
+      if (target.classList.contains("project")) {
+        document.querySelectorAll(".project").forEach(function (p) { spy.set(p, a); });
+      } else spy.set(target, a);
+    });
+    /* sections with no link of their own clear the underline */
+    document.querySelectorAll(".hero, .intro, .facts, .log").forEach(function (el) { if (!spy.has(el)) spy.set(el, null); });
+    if (spy.size) {
+      var current = null;
+      var spyWatch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var link = spy.get(e.target);
+          if (link === current) return;
+          if (current) current.removeAttribute("aria-current");
+          if (link) link.setAttribute("aria-current", "location");
+          current = link;
+        });
+      }, { rootMargin: "-40% 0px -59% 0px" });
+      spy.forEach(function (link, el) { spyWatch.observe(el); });
+    }
   }
 
   /* ---------- starfield (idea and animation from Uiverse.io by jaykdoe, MIT) ---------- */
@@ -350,7 +416,7 @@
 
   /* ---------- smooth scroll (Lenis) ---------- */
   if (!reduce && window.Lenis) {
-    new window.Lenis({ autoRaf: true, anchors: true });
+    lenis = new window.Lenis({ autoRaf: true, anchors: true });
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -683,10 +749,11 @@
   }
   function fbm(n, x, oct) { var s = 0, a = 1, t = 0; for (var o = 0; o < oct; o++) { s += a * n(x); t += a; x *= 2.07; a *= 0.5; } return s / t; }
 
-  function drawLand(cv, pal, W) {
+  /* Works out every pixel of the valley and returns them; it never touches the page,
+     so the same function can run on a background thread (see the worker below). */
+  function paintLand(pal, W) {
     var H = LAND_H, Y0 = HORIZON, x, y, i, k, dy, dx;
-    cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d"), img = ctx.createImageData(W, H), buf = new Uint32Array(img.data.buffer);
+    var buf = new Uint32Array(W * H);
     var P = {};
     Object.keys(pal).forEach(function (key) {
       var v = pal[key];
@@ -1150,8 +1217,7 @@
       var keep = (H - y) / 9;
       for (x = 0; x < W; x++) if (!dith(x, y, keep)) buf[y * W + x] = 0;
     }
-    ctx.putImageData(img, 0, 0);
-    return { hubX: mx, hubY: mb - mh - 1 };
+    return { pixels: buf, hubX: mx, hubY: mb - mh - 1 };
   }
 
   /* windmill sails: two frames, upright and diagonal, swapped in turn */
@@ -1221,35 +1287,71 @@
     clouds.setAttribute("aria-hidden", "true");
     if (landHero) landHero.insertBefore(clouds, landHero.firstChild);
 
-    var drawn = {};
-    var ensureDrawn = function (mode) {
-      if (drawn[mode] || !landWidth) return;
+    /* The valley takes tens of milliseconds to work out (hundreds on a slow phone),
+       so it is painted on a background thread: the page keeps scrolling and
+       animating while it happens. The worker is built from the same functions
+       as above, so nothing is downloaded twice. Without workers it is painted
+       here: the version on screen first, the other one when the browser is idle. */
+    var drawn = {}, hubSet = false;
+    var blit = function (mode, W, pixels, hubX, hubY) {
+      if (W !== landWidth) return; /* the window was resized while it was painting */
+      var cv = art[mode], c;
+      cv.width = W; cv.height = LAND_H;
+      c = cv.getContext("2d");
+      c.putImageData(new ImageData(new Uint8ClampedArray(pixels.buffer), W, LAND_H), 0, 0);
       drawn[mode] = true;
-      drawLand(art[mode], LAND[mode], landWidth);
+      if (!hubSet) {
+        hubSet = true;
+        sails.forEach(function (sail) {
+          sail.style.left = (hubX - 15) * landUnit + "px";
+          sail.style.top = (hubY - 15) * landUnit + "px";
+        });
+      }
     };
-    /* a theme switch before the idle draw: draw the new version first */
+    var worker = null;
+    try {
+      var src = '"use strict";var LAND_H=' + LAND_H + ",HORIZON=" + HORIZON + ",BAYER=" + JSON.stringify(BAYER) + ";\n" +
+        [rng, rgb, pack, unpack, mixc, hash2, noise1, noise2, fbm, paintLand].map(String).join("\n") +
+        "\nonmessage=function(e){var d=e.data,r=paintLand(d.pal,d.W);" +
+        "postMessage({mode:d.mode,W:d.W,pixels:r.pixels,hubX:r.hubX,hubY:r.hubY},[r.pixels.buffer]);};";
+      var workerUrl = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+      worker = new Worker(workerUrl);
+      worker.onmessage = function (e) { var d = e.data; blit(d.mode, d.W, d.pixels, d.hubX, d.hubY); };
+      worker.onerror = function () { worker = null; paintHere(); };
+    } catch (e) { worker = null; }
+    var paintNow = function (mode) {
+      if (drawn[mode] || !landWidth) return;
+      var res = paintLand(LAND[mode], landWidth);
+      blit(mode, landWidth, res.pixels, res.hubX, res.hubY);
+    };
+    var paintHere = function () {
+      var shown = root.getAttribute("data-theme") === "dark" ? "night" : "day", other = shown === "day" ? "night" : "day";
+      paintNow(shown);
+      if (window.requestIdleCallback) requestIdleCallback(function () { paintNow(other); }, { timeout: 5000 });
+      else setTimeout(function () { paintNow(other); }, 1500);
+    };
+    /* a theme switch before the second version is ready: paint it now */
     new MutationObserver(function () {
-      ensureDrawn(root.getAttribute("data-theme") === "dark" ? "night" : "day");
+      if (!worker) paintNow(root.getAttribute("data-theme") === "dark" ? "night" : "day");
     }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    var landUnit = 2;
     var layoutLand = function () {
       var dpr = window.devicePixelRatio || 1;
       var unit = Math.max(2, Math.round(2 * dpr)) / dpr; /* whole device pixels per art pixel */
       var W = Math.ceil(land.clientWidth / unit);
       if (W === landWidth) return;
       landWidth = W;
-      /* draw the version on screen now and the other one when the browser is idle */
-      var shown = root.getAttribute("data-theme") === "dark" ? "night" : "day", other = shown === "day" ? "night" : "day";
+      landUnit = unit;
       drawn = {};
-      var hub = drawLand(art[shown], LAND[shown], W);
-      drawn[shown] = true;
-      if (window.requestIdleCallback) requestIdleCallback(function () { ensureDrawn(other); }, { timeout: 5000 });
-      else setTimeout(function () { ensureDrawn(other); }, 1500);
+      hubSet = false;
+      if (worker) {
+        var shown = root.getAttribute("data-theme") === "dark" ? "night" : "day";
+        [shown, shown === "day" ? "night" : "day"].forEach(function (mode) {
+          worker.postMessage({ mode: mode, W: W, pal: LAND[mode] });
+        });
+      } else paintHere();
       ["day", "night"].forEach(function (mode) { art[mode].style.width = W * unit + "px"; art[mode].style.height = LAND_H * unit + "px"; });
-      sails.forEach(function (cv) {
-        cv.style.width = cv.style.height = 31 * unit + "px";
-        cv.style.left = (hub.hubX - 15) * unit + "px";
-        cv.style.top = (hub.hubY - 15) * unit + "px";
-      });
+      sails.forEach(function (cv) { cv.style.width = cv.style.height = 31 * unit + "px"; });
       land.style.height = LAND_H * unit + "px";
       land.style.setProperty("--horizon-at", (HORIZON / LAND_H * 100) + "%");
       if (landHero) landHero.style.setProperty("--land-clear", (LAND_H - (innerWidth < 600 ? 166 : 186)) * unit + "px");
@@ -1293,6 +1395,121 @@
     }
   }
 
+  /* "3 days ago", "yesterday", "just now" */
+  function ago(date) {
+    var s = (date.getTime() - Date.now()) / 1000, f = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+    var units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+    for (var i = 0; i < units.length; i++) {
+      if (Math.abs(s) >= units[i][1]) return f.format(Math.round(s / units[i][1]), units[i][0]);
+    }
+    return "just now";
+  }
+
+  /* ---------- recent commits ----------
+     The newest commits from both project repositories, merged by date. Like the
+     line above, the visitor's browser asks GitHub directly, only once the section
+     is near the screen, and keeps the answer for 30 minutes. If GitHub doesn't
+     answer, the placeholder rows give way to a short note and the links below. */
+  var commits = document.getElementById("commits");
+  if (commits && window.fetch && "IntersectionObserver" in window) {
+    var LOG_KEY = "log-v1", LOG_FRESH = 30 * 60 * 1000, SHOW = 7;
+    var REPOS = [
+      { name: "cpp-https-server", tag: "server", cls: "server" },
+      { name: "cpp-file-search-engine", tag: "search", cls: "search" }
+    ];
+    var waitRows = function () {
+      var widths = ["74%", "58%", "66%", "48%", "70%", "54%", "62%"];
+      for (var i = 0; i < SHOW; i++) {
+        var li = document.createElement("li");
+        li.className = "commit wait";
+        li.setAttribute("aria-hidden", "true");
+        li.style.setProperty("--w", widths[i]);
+        li.innerHTML = "<i></i><i></i><i></i><i></i>";
+        commits.appendChild(li);
+      }
+    };
+    var dayFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
+    var yearFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    var longFmt = new Intl.DateTimeFormat("en-IN", { dateStyle: "long", timeStyle: "short" });
+    var showLog = function (list) {
+      commits.innerHTML = "";
+      var thisYear = new Date().getFullYear();
+      list.forEach(function (c, i) {
+        var when = new Date(c.date);
+        var li = document.createElement("li");
+        li.className = "commit fresh";
+        li.style.setProperty("--delay", i * 50 + "ms");
+        var t = document.createElement("time");
+        t.dateTime = c.date;
+        t.textContent = (when.getFullYear() === thisYear ? dayFmt : yearFmt).format(when);
+        t.title = longFmt.format(when) + " (" + ago(when) + ")";
+        var repo = document.createElement("span");
+        repo.className = "repo " + c.cls;
+        repo.textContent = c.tag;
+        repo.title = c.repo;
+        var msg = document.createElement("a");
+        msg.className = "msg";
+        msg.href = c.url;
+        msg.textContent = c.message;
+        var sha = document.createElement("code");
+        sha.textContent = c.sha;
+        li.append(t, repo, msg, sha);
+        commits.appendChild(li);
+      });
+      commits.setAttribute("aria-busy", "false");
+    };
+    var logFailed = function () {
+      commits.innerHTML = "";
+      commits.setAttribute("aria-busy", "false");
+      var note = document.createElement("p");
+      note.className = "log-note";
+      note.textContent = "GitHub didn’t answer just now, so the list is empty.";
+      commits.parentNode.insertBefore(note, commits);
+    };
+    var loadLog = function () {
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem(LOG_KEY)); } catch (e) {}
+      if (cached && Date.now() - cached.at < LOG_FRESH) { showLog(cached.list); return; }
+      waitRows();
+      Promise.all(REPOS.map(function (r) {
+        return fetch("https://api.github.com/repos/jagritsinghsheoran-bit/" + r.name + "/commits?per_page=" + SHOW,
+          { headers: { Accept: "application/vnd.github+json" } })
+          .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+          .then(function (items) {
+            return items.map(function (c) {
+              return {
+                repo: r.name, tag: r.tag, cls: r.cls,
+                sha: c.sha.slice(0, 7),
+                date: c.commit.committer.date,
+                message: c.commit.message.split("\n")[0],
+                url: c.html_url
+              };
+            });
+          })
+          .catch(function () { return null; }); /* one repo failing still shows the other */
+      })).then(function (results) {
+        var ok = results.filter(Boolean);
+        if (!ok.length) { if (cached) showLog(cached.list); else logFailed(); return; }
+        /* newest first, but each project keeps at least two rows, so a busy week
+           on one doesn't push the other off the list */
+        var newest = function (a, b) { return a.date < b.date ? 1 : -1; };
+        var list = [], rest = [];
+        ok.forEach(function (items) { list = list.concat(items.slice(0, 2)); rest = rest.concat(items.slice(2)); });
+        list = list.concat(rest.sort(newest).slice(0, Math.max(0, SHOW - list.length))).sort(newest);
+        if (ok.length === REPOS.length) {
+          try { localStorage.setItem(LOG_KEY, JSON.stringify({ at: Date.now(), list: list })); } catch (e) {}
+        }
+        showLog(list);
+      });
+    };
+    var logWatch = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      logWatch.disconnect();
+      loadLog();
+    }, { rootMargin: "800px 0px" });
+    logWatch.observe(commits.closest(".log") || commits);
+  }
+
   /* ---------- last updated ----------
      The latest commit of this site's repository, from GitHub's public API.
      The visitor's browser asks GitHub directly (my server isn't involved),
@@ -1301,14 +1518,6 @@
   var rev = document.getElementById("rev");
   if (rev && window.fetch) {
     var REPO = "jagritsinghsheoran-bit/jagritsheoran.dev", KEY = "rev-v1", FRESH = 10 * 60 * 1000;
-    var ago = function (date) {
-      var s = (date.getTime() - Date.now()) / 1000, f = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-      var units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
-      for (var i = 0; i < units.length; i++) {
-        if (Math.abs(s) >= units[i][1]) return f.format(Math.round(s / units[i][1]), units[i][0]);
-      }
-      return "just now";
-    };
     var showRev = function (d) {
       var when = new Date(d.date);
       rev.href = d.url;

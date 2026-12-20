@@ -44,6 +44,7 @@
       <a href="/" class="key monogram" aria-label="Home"><span class="button_top">JSS</span></a>
       <div class="right">
         <a class="navlink" href="#projects">Projects</a>
+        <a class="navlink" href="#workbench">Workbench</a>
         <a class="navlink" href="/server.html">How this site works</a>
         <a class="navlink" href="/resume.pdf" download="Jagrit-Singh-Sheoran-Resume.pdf" title="Download résumé (PDF)" aria-label="Download résumé (PDF)">Résumé <span class="dl-tag">PDF ↓</span></a>
         <a class="navlink keep" href="#contact">Contact</a>
@@ -59,12 +60,16 @@
               <svg class="mode-ray lr-1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
               <svg class="mode-ray lr-2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
               <svg class="mode-ray lr-3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
-              <svg class="mode-cloud-dark cl-1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
-              <svg class="mode-cloud-dark cl-2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
-              <svg class="mode-cloud-dark cl-3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
-              <svg class="mode-cloud-light cl-4" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
-              <svg class="mode-cloud-light cl-5" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
-              <svg class="mode-cloud-light cl-6" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+              <div class="mode-clouds">
+                <svg class="mode-cloud-dark cl-1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+                <svg class="mode-cloud-dark cl-2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+                <svg class="mode-cloud-dark cl-3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+              </div>
+              <div class="mode-clouds back">
+                <svg class="mode-cloud-light cl-4" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+                <svg class="mode-cloud-light cl-5" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+                <svg class="mode-cloud-light cl-6" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+              </div>
             </div>
             <div class="mode-stars">
               <svg class="mode-star st-1" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
@@ -212,6 +217,13 @@ Connection: <span data-h="connection">keep-alive</span></pre>
       <h3>Studying</h3>
       <p>B.Tech in Computer Science and Engineering at Manipal Institute of Technology, Bengaluru, 2025 to 2029. CGPA 8.38 after three semesters.</p>
     </div>
+  </section>
+
+  <section class="log" id="log" aria-labelledby="log-title">
+    <h2 class="section-title reveal" id="log-title">Recent commits</h2>
+    <p class="reveal">The latest changes to my two projects, fetched from GitHub when you scroll here.</p>
+    <ol class="commits reveal" id="commits" aria-live="polite" aria-busy="true"></ol>
+    <p class="log-all reveal">Full histories on GitHub: <a href="https://github.com/jagritsinghsheoran-bit/cpp-https-server/commits/main">the server</a> and <a href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/commits/main">the search engine</a>.</p>
   </section>
 </main>
 

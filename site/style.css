@@ -148,6 +148,21 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 .topnav .right { display: flex; align-items: center; gap: 1.5rem; }
 .topnav a { text-decoration: none; }
 .topnav a:hover { color: var(--ink); }
+.topnav .navlink { position: relative; }
+.topnav .navlink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--soft);
+}
+.topnav .navlink[aria-current] { color: var(--ink); }
+.topnav .navlink[aria-current]::after { transform: scaleX(1); }
 .dl-tag {
   display: inline-block;
   margin-left: 0.3rem;
@@ -201,6 +216,9 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 .sky .s2 { width: 2px; height: 2px; animation-duration: 60s; }
 .sky .s3 { width: 3px; height: 3px; animation-duration: 90s; }
 .sky.paused i { animation-play-state: paused; }
+/* animations in a part of the page you can't see are paused: while you scroll,
+   the browser would otherwise update every one of them on every frame */
+.offscreen, .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
 @keyframes animStar {
   from { transform: translateY(0px); }
   to { transform: translateY(-1200px); }
@@ -539,10 +557,21 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   color: var(--ink);
 }
 .status i { width: 7px; height: 7px; background: var(--accent); flex: none; }
-.status.live i { background: #23b27a; box-shadow: 0 0 0 0 rgba(35, 178, 122, 0.5); animation: live 2.4s ease-out infinite; }
+/* the live dot sends out a ring; only the ring's size and opacity change, which
+   the graphics card does on its own (an animated box-shadow would repaint the
+   page on every frame) */
+.status.live i { position: relative; background: #23b27a; }
+.status.live i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(35, 178, 122, 0.5);
+  animation: live 2.4s ease-out infinite;
+}
+.status.live.paused i::after { animation-play-state: paused; }
 @keyframes live {
-  0% { box-shadow: 0 0 0 0 rgba(35, 178, 122, 0.45); }
-  70%, 100% { box-shadow: 0 0 0 7px rgba(35, 178, 122, 0); }
+  0% { transform: scale(1); opacity: 0.9; }
+  70%, 100% { transform: scale(3); opacity: 0; }
 }
 
 /* what it is built with */
@@ -676,7 +705,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 3rem;
-  padding: 3rem 0 4.5rem;
+  padding: 3rem 0 3.5rem;
   border-top: 1px solid var(--rule);
   margin-top: 3rem;
 }
@@ -687,6 +716,65 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 .now dt { font-family: var(--pixel); font-size: 0.95rem; color: var(--accent); padding-top: 0.2rem; }
 .now dd { margin: 0; font-size: 1.2rem; }
 .facts p { font-size: 1.2rem; }
+
+/* ---------- recent commits (filled in from GitHub by site.js) ---------- */
+
+.log { padding: 3rem 0 4.5rem; border-top: 1px solid var(--rule); }
+.log > p { color: var(--muted); max-width: var(--text); }
+.commits { list-style: none; margin: 1.5rem 0 1.25rem; padding: 0; border-top: 1px solid var(--rule); }
+.commits:empty { display: none; }
+.commit {
+  display: grid;
+  grid-template-columns: 5.5rem 4.75rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 0.7rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.commit time { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.commit .repo {
+  justify-self: start;
+  font-family: var(--pixel);
+  font-size: 0.8rem;
+  padding: 0.05rem 0.45rem 0.1rem;
+  border-radius: 4px;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.commit .repo.search { color: var(--green); }
+.commit .msg {
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.commit .msg:hover, .commit .msg:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+.commit code { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+/* placeholder rows while GitHub answers: still bars, nothing animates */
+.commit.wait i { display: block; height: 0.8rem; border-radius: 3px; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--rule); }
+.commit.wait i:nth-child(3) { width: var(--w, 70%); }
+.commit.wait i:nth-child(4) { width: 4.2rem; }
+.commit.fresh { animation: fadein 0.6s var(--soft) both; animation-delay: var(--delay, 0ms); }
+.log-note { color: var(--muted); font-style: italic; }
+.log-all { font-size: 1.1rem; color: var(--muted); }
+.log-all a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+
+/* ---------- back to the top (added by site.js once you scroll down) ---------- */
+
+.to-top {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  font-size: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.4s var(--soft), transform 0.6s var(--soft), visibility 0s linear 0.6s;
+}
+.to-top.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.to-top .button_top { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; }
+.to-top svg { width: 18px; height: 18px; fill: currentColor; shape-rendering: crispEdges; }
 
 /* ---------- closing section (always dark) ---------- */
 
@@ -936,8 +1024,10 @@ figure.chart figcaption { font-size: 1.05rem; font-style: italic; color: var(--m
 .mode-ray.lr-1 { left: -8px; top: -8px; width: 43px; height: 43px; }
 .mode-ray.lr-2 { left: -50%; top: -50%; width: 55px; height: 55px; }
 .mode-ray.lr-3 { left: -18px; top: -18px; width: 60px; height: 60px; }
-.mode-cloud-light { position: absolute; fill: #eee; animation: mode-cloud-move 6s infinite; }
-.mode-cloud-dark { position: absolute; fill: #ccc; animation: mode-cloud-move 6s 1s infinite; }
+.mode-clouds { position: absolute; inset: 0; animation: mode-cloud-move 6s infinite; }
+.mode-clouds.back { animation-delay: 1s; }
+.mode-cloud-light { position: absolute; fill: #eee; }
+.mode-cloud-dark { position: absolute; fill: #ccc; }
 .cl-1 { left: 30px; top: 15px; width: 40px; }
 .cl-2 { left: 44px; top: 10px; width: 20px; }
 .cl-3 { left: 18px; top: 24px; width: 30px; }
@@ -964,8 +1054,7 @@ figure.chart figcaption { font-size: 1.05rem; font-style: italic; color: var(--m
   100% { transform: scale(1); }
 }
 /* clouds only drift in light mode and stars only twinkle in dark mode */
-.mode-switch__input:checked + .mode-switch__slider .mode-cloud-light,
-.mode-switch__input:checked + .mode-switch__slider .mode-cloud-dark,
+.mode-switch__input:checked + .mode-switch__slider .mode-clouds,
 .mode-switch__input:not(:checked) + .mode-switch__slider .mode-star { animation-play-state: paused; }
 
 /* ---------- motion ---------- */
@@ -1008,6 +1097,7 @@ html.lenis, html.lenis body { height: auto; }
 .project { content-visibility: auto; contain-intrinsic-size: auto 520px; }
 .workbench { content-visibility: auto; contain-intrinsic-size: auto 760px; }
 .facts { content-visibility: auto; contain-intrinsic-size: auto 280px; }
+.log { content-visibility: auto; contain-intrinsic-size: auto 560px; }
 .outro { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
 
 /* ---------- small screens, reduced motion, print ---------- */
@@ -1036,6 +1126,11 @@ html.lenis, html.lenis body { height: auto; }
   .now dl { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .now dd { margin-bottom: 0.75rem; }
   .copy-mail { font-size: 1rem; }
+  .commit { grid-template-columns: auto auto minmax(0, 1fr); gap: 0.3rem 0.75rem; }
+  .commit .msg { grid-column: 1 / -1; grid-row: 2; font-size: 1.05rem; }
+  .commit code { justify-self: end; }
+  .commit.wait i:nth-child(3) { grid-column: 1 / -1; grid-row: 2; }
+  .to-top { right: 1rem; bottom: 1rem; }
   .scene { gap: 0 0.6rem; }
   .contact li { flex-basis: calc(50% - 0.45rem); }
 }
@@ -1046,6 +1141,6 @@ html.lenis, html.lenis body { height: auto; }
   @view-transition { navigation: none; }
 }
 @media print {
-  .project, .workbench, .facts { content-visibility: visible; }
-  .sky, .visit, .scene, .site-head, .outro, .land { display: none !important; }
+  .project, .workbench, .facts, .log { content-visibility: visible; }
+  .sky, .visit, .scene, .site-head, .outro, .land, .to-top { display: none !important; }
 }
