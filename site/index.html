@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jagrit Singh Sheoran</title>
-<meta name="description" content="Jagrit Singh Sheoran, computer science student at Manipal Institute of Technology, Bengaluru. This site is served by an HTTPS server he wrote in C++.">
+<meta name="description" content="Jagrit Singh Sheoran, computer science student at Manipal Institute of Technology, Bengaluru. This site is served by an HTTPS server I wrote in C++.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jagrit Singh Sheoran">
+<meta property="og:title" content="Jagrit Singh Sheoran">
+<meta property="og:description" content="Jagrit Singh Sheoran, computer science student at Manipal Institute of Technology, Bengaluru. This site is served by an HTTPS server I wrote in C++.">
+<meta property="og:url" content="https://jagritsheoran.dev/">
+<meta property="og:image" content="https://jagritsheoran.dev/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jagrit Singh Sheoran, in pixel letters, above a pixel-art valley with a lake and a village.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1118" media="(prefers-color-scheme: dark)">
 <script>
@@ -99,9 +110,13 @@
 
   <article class="project" id="projects">
     <div class="reveal">
+      <div class="proj-meta"><time datetime="2026-10">Oct 2026 – now</time><span class="status live"><i aria-hidden="true"></i>Live: serving this page</span></div>
       <h2 class="section-title">An HTTPS server, from scratch</h2>
-      <p class="made">C++23 on the Linux socket API, with OpenSSL. October 2026 to now.</p>
+      <p class="made">C++23 on the Linux socket API, with OpenSSL.</p>
       <p>A static file server where I wrote the HTTP/1.1 parser, the file handling and the thread pool myself; the encryption comes from OpenSSL. With 4 worker threads it serves about 94,000 small files a second. It is serving this page.</p>
+      <ul class="tags" aria-label="Built with">
+        <li>C++23</li><li>POSIX sockets</li><li>OpenSSL</li><li>HTTP/1.1</li><li>Thread pool</li><li>CMake</li><li>Linux</li>
+      </ul>
       <div class="keys">
         <a class="key" href="/server.html"><span class="button_top">How it works</span></a>
         <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-https-server"><span class="button_top">Source</span></a>
@@ -118,10 +133,14 @@ Connection: <span data-h="connection">keep-alive</span></pre>
 
   <article class="project">
     <div class="reveal">
+      <div class="proj-meta"><time datetime="2026-10-16">16 – 24 Oct 2026</time><span class="status"><i aria-hidden="true"></i>Released v0.2.0</span></div>
       <h2 class="section-title">A multithreaded file search engine</h2>
-      <p class="made">C++20, standard library only. A console app for Windows, release v0.2.0.</p>
+      <p class="made">C++20, standard library only. A console app for Windows.</p>
       <p>Point it at a folder of text files and it builds an index, then answers searches ranked by relevance (BM25, the scoring behind many search engines). Indexing is split across one thread per core; each builds its own index and they are merged at the end, so no locks are needed. On 10,000 files (100 MiB) that brought indexing from 3.2 s to 2.3 s.</p>
       <p>The hardest bug: the parallel merge dropped the token totals, so every score came out as 0. Fixing it also made searches about 50 times faster.</p>
+      <ul class="tags" aria-label="Built with">
+        <li>C++20</li><li>std::jthread</li><li>Inverted index</li><li>BM25</li><li>MSVC</li><li>Windows</li>
+      </ul>
       <div class="keys">
         <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine"><span class="button_top">Source</span></a>
         <a class="key" href="https://github.com/jagritsinghsheoran-bit/cpp-file-search-engine/releases/tag/v0.2.0"><span class="button_top">Download v0.2.0</span></a>
@@ -230,6 +249,7 @@ Connection: <span data-h="connection">keep-alive</span></pre>
     <div class="bigmark" aria-hidden="true">JSS</div>
     <div class="footline">
       <span>Served by my own HTTPS server, with no framework and no build step.</span>
+      <a class="rev" id="rev" href="https://github.com/jagritsinghsheoran-bit/jagritsheoran.dev/commits/main" hidden><i aria-hidden="true"></i><span class="rev-text"></span></a>
       <a href="/server.html">How this site works</a>
     </div>
   </div>

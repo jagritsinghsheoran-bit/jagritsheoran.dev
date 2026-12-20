@@ -1293,6 +1293,63 @@
     }
   }
 
+  /* ---------- last updated ----------
+     The latest commit of this site's repository, from GitHub's public API.
+     The visitor's browser asks GitHub directly (my server isn't involved),
+     and the answer is kept for 10 minutes so repeat visits don't ask again.
+     If GitHub can't be reached the line simply stays hidden. */
+  var rev = document.getElementById("rev");
+  if (rev && window.fetch) {
+    var REPO = "jagritsinghsheoran-bit/jagritsheoran.dev", KEY = "rev-v1", FRESH = 10 * 60 * 1000;
+    var ago = function (date) {
+      var s = (date.getTime() - Date.now()) / 1000, f = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+      var units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+      for (var i = 0; i < units.length; i++) {
+        if (Math.abs(s) >= units[i][1]) return f.format(Math.round(s / units[i][1]), units[i][0]);
+      }
+      return "just now";
+    };
+    var showRev = function (d) {
+      var when = new Date(d.date);
+      rev.href = d.url;
+      rev.title = d.message + "\n" + when.toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" });
+      var text = rev.querySelector(".rev-text");
+      text.textContent = "Updated " + ago(when) + " · rev " + d.count + " · ";
+      var sha = document.createElement("span");
+      sha.className = "sha";
+      sha.textContent = d.sha;
+      text.appendChild(sha);
+      rev.hidden = false;
+      requestAnimationFrame(function () { rev.classList.add("in"); });
+    };
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (cached && Date.now() - cached.at < FRESH) {
+      showRev(cached);
+    } else {
+      fetch("https://api.github.com/repos/" + REPO + "/commits?per_page=1", { headers: { Accept: "application/vnd.github+json" } })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          /* with one commit per page, the number of the last page is the number of commits */
+          var last = /[?&]page=(\d+)>; rel="last"/.exec(res.headers.get("Link") || "");
+          return res.json().then(function (list) {
+            var c = list[0];
+            var d = {
+              at: Date.now(),
+              sha: c.sha.slice(0, 7),
+              date: c.commit.committer.date,
+              message: c.commit.message.split("\n")[0],
+              url: c.html_url,
+              count: last ? Number(last[1]) : list.length
+            };
+            try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+            showRev(d);
+          });
+        })
+        .catch(function () { if (cached) showRev(cached); });
+    }
+  }
+
   /* ---------- the time in Bengaluru ---------- */
   var clock = document.getElementById("clock");
   if (clock && window.Intl) {
