@@ -190,17 +190,10 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 .house { display: block; line-height: 0; }
 .house svg { display: block; shape-rendering: crispEdges; }
 .house .h-ink { fill: currentColor; }
-.house .h-roof { fill: var(--accent); }
-.house .h-roof2 { fill: var(--accent-2); }
-.house .h-wall { fill: var(--px-light); }
-.house .h-door { fill: #8a5a3c; }
-.house .h-chim { fill: var(--muted); }
-.house .h-grass { fill: var(--green); }
-.house .h-roof3 { fill: color-mix(in srgb, var(--accent) 70%, #0a1118); }
-.house .h-smoke { fill: var(--muted); opacity: 0.55; }
-.house .h-flower { fill: #ff9fb8; }
-.house .h-win { fill: var(--house-win, #7fa9c4); transition: fill 0.4s ease; }
-.home-key:hover .h-win, .home-key:focus-visible .h-win { fill: #ffd166; }
+.house .h-light { fill: var(--px-light); }
+.house .h-acc { fill: var(--accent); }
+.house .h-win { fill: var(--px-light); transition: fill 0.4s ease; }
+.home-key:hover .h-win, .home-key:focus-visible .h-win { fill: var(--accent); }
 .key.home-key.solo .button_top { padding: 0.3em 0.6em 0.34em; }
 
 /* ---------- the hero (follows the theme, so switching shows at once) ---------- */
@@ -1162,6 +1155,9 @@ html.lenis, html.lenis body { height: auto; }
 .facts { content-visibility: auto; contain-intrinsic-size: auto 280px; }
 .log { content-visibility: auto; contain-intrinsic-size: auto 560px; }
 .outro { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+/* Skipping a section also clips whatever draws outside its edges, which cut off
+   the left side of a button's glow; this leaves room for it. */
+.project, .workbench, .facts, .log { overflow-clip-margin: 2.5rem; }
 
 /* ---------- small screens, reduced motion, print ---------- */
 
