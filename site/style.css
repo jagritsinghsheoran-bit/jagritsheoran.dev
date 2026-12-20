@@ -29,6 +29,12 @@
 
   --key-face: #f6faf9;
   --key-edge: #13232b;
+  /* hover glow: soft layered light in the accent colour */
+  --glow: #1384cf;
+  --glow-shadow:
+    0 0 0 1px color-mix(in srgb, var(--glow) 30%, transparent),
+    0 0 14px 0 color-mix(in srgb, var(--glow) 30%, transparent),
+    0 10px 30px -6px color-mix(in srgb, var(--glow) 50%, transparent);
   --key-text: #13232b;
 
   --ph-lookup: #9ccbe0;
@@ -66,6 +72,11 @@
   --specimen: #111b24;
   --key-face: #172530;
   --key-edge: #04080c;
+  --glow: #5aa6d6;
+  --glow-shadow:
+    0 0 0 1px color-mix(in srgb, var(--glow) 35%, transparent),
+    0 0 16px 0 color-mix(in srgb, var(--glow) 38%, transparent),
+    0 10px 36px -6px color-mix(in srgb, var(--glow) 32%, transparent);
   --key-text: #dfeaec;
   --ph-lookup: #46627e;
   --ph-connect: #3d7fc0;
@@ -451,6 +462,32 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 .key:hover .button_top, .key:focus-visible .button_top { transform: translateY(-0.33em); }
 .key:active .button_top { transform: translateY(0); transition-duration: 0.06s; }
 .key:disabled { cursor: progress; }
+
+/* ---------- hover glow ----------
+   Each button carries its glow on a layer of its own, drawn once and kept
+   invisible; hovering only fades that layer in. Changing an opacity is done
+   by the graphics card, so the glow costs nothing per frame (animating the
+   shadow itself would repaint the button on every frame of the fade).
+   Only on devices with a real pointer, so a tap on a phone doesn't leave it lit. */
+.key, .copy-mail, .contact a { position: relative; isolation: isolate; }
+.key::before, .copy-mail::before, .contact a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--glow-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--soft);
+}
+/* the key's face rises 0.33em when hovered, so its glow reaches up to meet it */
+.key::before { top: -0.33em; border-radius: var(--button_radius); }
+@media (hover: hover) {
+  .key:hover::before, .copy-mail:hover::before, .contact a:hover::before { opacity: 1; }
+}
+.key:focus-visible::before, .copy-mail:focus-visible::before, .contact a:focus-visible::before { opacity: 1; }
+.key:disabled::before { opacity: 0; }
 .keys { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.25rem; }
 
 /* From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/loud-chicken-53
@@ -474,7 +511,7 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   background-color: transparent;
   border-radius: 100px;
   color: var(--go);
-  box-shadow: 0 0 0 2px var(--go);
+  box-shadow: 0 0 0 2px var(--go), 0 10px 30px -8px transparent;
   cursor: pointer;
   overflow: hidden;
   text-decoration: none;
@@ -504,7 +541,11 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .go .text { position: relative; z-index: 1; transform: translateX(-12px); transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
-.go:hover, .go:focus-visible { box-shadow: 0 0 0 12px transparent; color: var(--go-ink); border-radius: 12px; }
+.go:hover, .go:focus-visible {
+  box-shadow: 0 0 0 12px transparent, 0 10px 30px -8px color-mix(in srgb, var(--go) 55%, transparent);
+  color: var(--go-ink);
+  border-radius: 12px;
+}
 .go:hover .arr-1, .go:focus-visible .arr-1 { transform: translateX(72px); }
 .go:hover .arr-2, .go:focus-visible .arr-2 { transform: none; }
 .go:hover .text, .go:focus-visible .text { transform: translateX(12px); }
@@ -756,8 +797,9 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
 .commit.wait i:nth-child(4) { width: 4.2rem; }
 .commit.fresh { animation: fadein 0.6s var(--soft) both; animation-delay: var(--delay, 0ms); }
 .log-note { color: var(--muted); font-style: italic; }
-.log-all { font-size: 1.1rem; color: var(--muted); }
-.log-all a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+.log-all { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.log-all p { margin: 0; font-size: 1.1rem; color: var(--muted); }
+.log-all .keys { margin-top: 0; }
 
 /* ---------- back to the top (added by site.js once you scroll down) ---------- */
 
@@ -789,6 +831,11 @@ code, pre { font-family: var(--mono); font-weight: 400; font-size: 0.72em; }
   --star-alpha: 0.6;
   --key-face: #172530;
   --key-edge: #04080c;
+  --glow: #5aa6d6;
+  --glow-shadow:
+    0 0 0 1px color-mix(in srgb, var(--glow) 35%, transparent),
+    0 0 16px 0 color-mix(in srgb, var(--glow) 38%, transparent),
+    0 10px 36px -6px color-mix(in srgb, var(--glow) 32%, transparent);
   --key-text: #dfeaec;
 }
 :root[data-theme="dark"] .outro { background: #0e1820; border-top: 1px solid var(--rule); }
