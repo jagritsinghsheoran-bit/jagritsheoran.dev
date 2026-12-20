@@ -328,7 +328,7 @@
   document.body.appendChild(toTop);
   toTop.addEventListener("click", function () {
     var land = function () {
-      var home = document.querySelector(".monogram");
+      var home = document.querySelector(".home-key");
       if (home) home.focus({ preventScroll: true }); /* keyboard users carry on from the top */
     };
     if (lenis) lenis.scrollTo(0, { duration: 1.1, onComplete: land });
